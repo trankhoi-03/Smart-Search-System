@@ -12,6 +12,8 @@ import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -25,6 +27,7 @@ import static com.project.smartsearchsystem.utils.RecommendationUtils.distinctBy
 
 @Service
 public class BookServiceImpl implements BookService {
+    private static final Logger log = LoggerFactory.getLogger(BookServiceImpl.class);
 
     private final BookUtils bookUtils;
     private final SearchHistoryRepository historyRepository;
@@ -111,12 +114,12 @@ public class BookServiceImpl implements BookService {
             return new ExternalSearchResults(List.of(), List.of());
         }
 
-        System.out.println(">>> Sending to APIs: '" + query + "'");
+        log.info("Starting external book search");
         CompletableFuture<List<GoogleBookDto>> google = CompletableFuture.supplyAsync(() -> {
                     return googleBookService.searchGoogleBooks(query);
                 }).orTimeout(5, TimeUnit.SECONDS)
                 .exceptionally(ex -> {
-                    System.err.println("Google Search failed: " + ex.getMessage());
+                    log.warn("Google Books search failed", ex);
                     return Collections.emptyList();
                 });
 
@@ -125,8 +128,7 @@ public class BookServiceImpl implements BookService {
                 })
                 .orTimeout(15, TimeUnit.SECONDS)
                 .exceptionally(ex -> {
-                    System.err.println("Open Library failed: " + ex.getMessage());
-                    ex.printStackTrace();
+                    log.warn("Open Library search failed", ex);
                     return Collections.emptyList();
                 });
 
@@ -150,9 +152,11 @@ public class BookServiceImpl implements BookService {
 
         // 2. Semantic Search
         List<Book> localSemantic = searchLocalSemantic(apiQuery, queryVector);
+        log.debug("Semantic search completed: resultCount={}", localSemantic.size());
 
         // 3. Keyword Search
         List<Book> localKeyword = searchLocalKeyword(normalizedQuery);
+        log.debug("Keyword search completed: resultCount={}", localKeyword.size());
 
         Map<Integer, Book> uniqueBooksMap = new HashMap<>();
         for (Book book : localKeyword) uniqueBooksMap.put(book.getId(), book);
@@ -160,6 +164,7 @@ public class BookServiceImpl implements BookService {
 
         // Re-Rank the unified list using Hybrid Scoring (Vector + Keyword Boost)
         List<Book> finalLocalList = reRankLocal(new ArrayList<>(uniqueBooksMap.values()), queryVector, query, apiQuery);
+        log.debug("Hybrid ranking completed: resultCount={}", finalLocalList.size());
 
         boolean hasStrongLocalMatch = false;
 
@@ -174,21 +179,21 @@ public class BookServiceImpl implements BookService {
             double alpha = 0.70;
             double topScore = (alpha * normalizedKeywordScore) + ((1 - alpha) * vectorScore);
 
-            System.out.println("Top Local Book Score: " + topScore + " (" + topBook.getTitle() + ") ");
 
+            log.debug("Top local book score={}", topScore);
             if (topScore >= 0.85) {
                 hasStrongLocalMatch = true;
             }
         }
         if (hasStrongLocalMatch && finalLocalList.size() >= 10) {
-            System.out.println("Local match perfect! Skipping external APIs");
+            log.info("Strong local match found; skipping external APIs");
             return new BookSearchResponse(finalLocalList);
         }
 
-        System.out.println("Local database missing true match. Firing external APIs...");
+        log.info("No strong local match found; querying external APIs");
 
         if (!hasStrongLocalMatch) {
-            System.out.println("Clearing weak local results to prevent user confusion.");
+            log.debug("Clearing weak local results before returning external results");
             finalLocalList.clear();
         }
 
@@ -215,7 +220,7 @@ public class BookServiceImpl implements BookService {
             Cache searchCache = cacheManager.getCache("searchResults");
             if (searchCache != null) {
                 searchCache.evict(query);
-                System.out.println("Cache cleared for '" + query + "' because new books were saved locally");
+                log.debug("Search cache cleared after external books were persisted");
             }
         });
 
@@ -254,10 +259,10 @@ public class BookServiceImpl implements BookService {
                     Cache amazonCache = cacheManager.getCache("amazonResults");
                     if (amazonCache != null) {
                         amazonCache.evict(query);
-                        System.out.println("Amazon cache cleared for '" + query + "'");
+                        log.debug("Amazon cache cleared after persistence");
                     }
                 } catch (Exception e) {
-                    System.err.println("Failed to save Amazon books to DB: " + e.getMessage());
+                    log.warn("Failed to persist Amazon books", e);
                 }
             });
             return finalRankedAmazonList;
@@ -280,7 +285,7 @@ public class BookServiceImpl implements BookService {
                 book.setEmbedding(vector);
                 bookRepository.save(book);
 
-                System.out.println("Vectorized book: " + book.getTitle());
+                log.debug("Generated embedding for bookId={}", book.getId());
             }
         }
     }
@@ -307,7 +312,7 @@ public class BookServiceImpl implements BookService {
 
         // If description is missing, use Title + Author
         if (!hasDescription) {
-            System.out.println("No description found. Using title + author for embedding");
+            log.debug("Book description missing; using title and author for embedding");
             textToVectorized = newBook.getTitle() + " by " + newBook.getAuthor();
         }
 
@@ -316,7 +321,7 @@ public class BookServiceImpl implements BookService {
                 float[] vector = embeddingService.createEmbedding(textToVectorized);
                 newBook.setEmbedding(vector);
             } catch (Exception e) {
-                System.err.println("Failed to generate embedding: " + e.getMessage());
+                log.warn("Failed to generate book embedding", e);
             }
         }
 
@@ -335,7 +340,7 @@ public class BookServiceImpl implements BookService {
         // 4. SAVE OR UPDATE
         if (existingBook.isPresent()) {
             Book bookToUpdate = existingBook.get();
-            System.out.println("Duplicate found: Updating ID " + bookToUpdate.getId());
+            log.debug("Duplicate book found; updating bookId={}", bookToUpdate.getId());
 
             // A. Smart Merge: Only update if we have better data
 
@@ -361,7 +366,7 @@ public class BookServiceImpl implements BookService {
             return bookRepository.save(bookToUpdate);
         } else {
             // 5. INSERT NEW BOOK (The "Python" case)
-            System.out.println("No duplicate found. Creating new book: " + newBook.getTitle());
+            log.debug("No duplicate book found; creating new record");
 
             if (newBook.getDescription() == null) {
                 newBook.setDescription("No description available.");
@@ -382,7 +387,7 @@ public class BookServiceImpl implements BookService {
             return;
         }
 
-        System.out.println("Starting Data Hydration: Saving external results in DB");
+        log.info("Starting external book data hydration");
         List<Book> booksToSave = new ArrayList<>();
 
         for (ExternalBookSource externalBook : sources) {
@@ -402,10 +407,10 @@ public class BookServiceImpl implements BookService {
         }
         if (!booksToSave.isEmpty()) {
             bookRepository.saveAll(booksToSave);
-            System.out.println("Data Hydration Complete: Saved " + booksToSave.size() + " new books to database.");
+            log.info("External book data hydration completed: savedCount={}", booksToSave.size());
         }
         else {
-            System.out.println("Data Hydration Skipped: No new unique books found");
+            log.debug("External book data hydration skipped; no new unique books");
         }
     }
 
@@ -462,7 +467,7 @@ public class BookServiceImpl implements BookService {
 
             return new ChatResponseDto(aiReply, contextBooks);
         } catch (Exception e) {
-            System.err.println("AI Chat error: " + e.getMessage());
+            log.warn("AI recommendation chat failed", e);
             return new ChatResponseDto("Sorry, I'm having trouble thinking right now. Try searching normally for now!", List.of());
         }
     }
@@ -480,20 +485,20 @@ public class BookServiceImpl implements BookService {
     @Cacheable(value = "bookSummaries", key = "#title + '-' + #author")
     public String generateBookSummary(String title, String author, String imageUrl) {
 
-        System.out.println("CACHE MISS: Asking Gemini to write a summary for " + title);
+        log.debug("Book summary cache miss; requesting AI summary");
         String finalAuthor = author;
 
         boolean isAuthorMissing = (author == null || author.trim().isEmpty() || author.equals("N/A") || author.equals("Unknown Author"));
 
         if (isAuthorMissing && imageUrl != null && !imageUrl.isEmpty()) {
             try {
-                System.out.println("Author is missing. Asking Gemini Vision to read the book cover");
+                log.debug("Book author missing; requesting vision-based author extraction");
 
                 String extractedCoverText = visionService.extractTextFromImageUrl(imageUrl);
 
                 finalAuthor = "an unknown author. However, the book cover contains this text: " + extractedCoverText;
             } catch (Exception e) {
-                System.err.println("Vision extraction failed, falling back to basic prompt.");
+                log.warn("Vision extraction failed; falling back to basic summary prompt", e);
                 finalAuthor = "an unknown author";
             }
         }

@@ -53,23 +53,23 @@ public class AmazonServiceImpl implements AmazonService {
         List<AmazonBookDto> results = new ArrayList<>();
         try {
             String url = "https://www.amazon.com/s?k=" + URLEncoder.encode(userInput, StandardCharsets.UTF_8) + "&i=stripbooks";
-            System.out.println("Request URL: " + url);
+            log.debug("Amazon search request prepared");
 
             driver.get(url);
 
             if (!waitForMainSlot(driver)) {
-                System.out.println("Failed to load main content after retries.");
+                log.warn("Amazon main search content did not load after retries");
                 return results;
             }
 
             Thread.sleep(3000);
 
-            System.out.println("Page title: " + driver.getTitle());
+            log.debug("Amazon search page loaded");
 
             List<WebElement> bookItems = driver.findElements(
                     By.cssSelector("div.s-main-slot div[data-component-type='s-search-result']")
             );
-            System.out.println("Found " + bookItems.size() + " book items");
+            log.debug("Amazon search items found: count={}", bookItems.size());
 
             for (WebElement book : bookItems) {
                 try {
@@ -99,7 +99,7 @@ public class AmazonServiceImpl implements AmazonService {
                             }
                         }
                     } catch (Exception e) {
-                        System.out.println("Failed to extract title: " + e.getMessage());
+                        log.debug("Failed to extract Amazon book title", e);
                     }
 
                     // Get the author(s)
@@ -124,7 +124,7 @@ public class AmazonServiceImpl implements AmazonService {
                             }
                         }
                     } catch (Exception e) {
-                        System.out.println("Failed to extract authors: " + e.getMessage());
+                        log.debug("Failed to extract Amazon book author", e);
                     }
 
                     // Get ISBN
@@ -135,16 +135,16 @@ public class AmazonServiceImpl implements AmazonService {
                     try {
                         imageUrl = book.findElements(By.cssSelector("img.s-image")).getFirst().getDomAttribute("src");
                     } catch (Exception e) {
-                        System.out.println("Failed to extract image: " + e.getMessage());
+                        log.debug("Failed to extract Amazon book image", e);
                     }
                     results.add(new AmazonBookDto(title, author, isbn, imageUrl));
                 } catch (Exception e) {
-                    System.out.println("Error processing book item: " + e.getMessage());
+                    log.warn("Failed to process Amazon book item", e);
                 }
             }
             return results;
         } catch (Exception e) {
-            System.out.println("General error in searchAmazonBooks: " + e.getMessage());
+            log.warn("Amazon book search failed", e);
             return List.of();
         }
     }
@@ -164,7 +164,7 @@ public class AmazonServiceImpl implements AmazonService {
                 wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("div.s-main-slot")));
                 return true;
             } catch (Exception e) {
-                System.out.println("Attempt " + (attempts + 1) + " failed. Retrying...");
+                log.debug("Amazon page load attempt failed; retrying attempt={}", attempts + 1, e);
                 attempts++;
                 driver.navigate().refresh();
                 try {

@@ -9,6 +9,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 import java.util.ArrayList;
@@ -18,6 +20,7 @@ import java.util.Map;
 
 @Service
 public class ImageSearchService {
+    private static final Logger log = LoggerFactory.getLogger(ImageSearchService.class);
 
     @Value("${serper.api.key}")
     private String apiKey;
@@ -65,7 +68,7 @@ public class ImageSearchService {
                 }
             }
         } catch (Exception e) {
-            System.err.println("Error fetching images from Serper API: " + e.getMessage());
+            log.warn("Serper image search failed", e);
         }
         return imageResults;
     }

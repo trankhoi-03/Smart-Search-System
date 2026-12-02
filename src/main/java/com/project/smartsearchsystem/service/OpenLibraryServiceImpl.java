@@ -8,6 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.URI;
 import java.net.URLEncoder;
@@ -22,6 +24,7 @@ import static com.project.smartsearchsystem.utils.BookUtils.sanitizeForOpenLibra
 @Service
 @Transactional
 public class OpenLibraryServiceImpl implements OpenLibraryService {
+    private static final Logger log = LoggerFactory.getLogger(OpenLibraryServiceImpl.class);
     private final RestTemplate restTemplate = new RestTemplate();
     private static final String OPEN_LIBRARY_API = "https://openlibrary.org/search.json?title=";
 
@@ -36,10 +39,10 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
             String requestUrl = OPEN_LIBRARY_API + modifiedQuery + "&limit=20&fields=*";
             URI uri = URI.create(requestUrl);
 
-            System.out.println("🔗 [OPEN LIBRARY] REQUEST URL: " + requestUrl);
+            log.debug("Open Library request prepared");
 
             ResponseEntity<String> response = restTemplate.getForEntity(uri, String.class);
-            System.out.println("📡 [OPEN LIBRARY] HTTP status: " + response.getStatusCode());
+            log.debug("Open Library response received: status={}", response.getStatusCode());
 
             if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
                 return List.of();
@@ -48,7 +51,7 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
             JSONObject json = new JSONObject(response.getBody());
             int numFound = json.optInt("num_found", -1);
             JSONArray docs = json.optJSONArray("docs");
-            System.out.println("📊 [OPEN LIBRARY] num_found=" + numFound + " | docs.length=" + (docs != null ? docs.length() : 0));
+            log.debug("Open Library response parsed: totalFound={}, documentCount={}", numFound, docs != null ? docs.length() : 0);
 
             if (docs == null || docs.isEmpty()) {
                 return List.of();
@@ -113,12 +116,12 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
 
                     results.add(dto);
 
-                    System.out.println("🟢 [OL] ADDED: " + title
+                    log.debug("Open Library item added: title={}", title
                             + " | key=" + key
                             + " | cover_i=" + doc.optInt("cover_i"));
 
                 } catch (Exception e) {
-                    System.err.println("⚠️ [OL] Skipped bad item #" + i + " (" + e.getClass().getSimpleName() + ": " + e.getMessage() + ")");
+                    log.warn("Skipping invalid Open Library item at index={}", i, e);
                 }
             }
             // ============================================================
@@ -127,16 +130,7 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
                 enrichWithDescriptions(results, workKeys);
             }
 
-            // Your existing debug + deduplication
-            System.out.println("================ OPEN LIBRARY DEBUG ================");
-            System.out.println("Query: " + query);
-            System.out.println("Books Found (Raw): " + results.size());
-            for (int i = 0; i < results.size(); i++) {
-                OpenLibraryBookDto b = results.get(i);
-                System.out.printf("[%d] %s | Author: %s | Editions: %d%n",
-                        i, b.getTitle(), b.getAuthor(), b.getEditionCount());
-            }
-            System.out.println("====================================================");
+            log.debug("Open Library search completed: resultCount={}", results.size());
 
             // Deduplicate (keep the highest edition count)
             return new ArrayList<>(results.stream()
@@ -149,8 +143,7 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
                     .values());
 
         } catch (Exception e) {
-            System.err.println("❌ Open Library search failed completely: " + e.getMessage());
-            e.printStackTrace();
+            log.warn("Open Library search failed completely", e);
             return results;        // ← return partial results instead of empty
         }
     }
@@ -202,7 +195,7 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
                 }
             }
         } catch (Exception e) {
-            System.err.println("Failed to batch fetch OpenLibrary descriptions: " + e.getMessage());
+            log.warn("Failed to batch fetch Open Library descriptions", e);
             // Do nothing, just leave descriptions empty
         }
     }

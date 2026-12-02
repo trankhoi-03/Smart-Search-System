@@ -9,10 +9,13 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 @Service
 public class QueryService {
+    private static final Logger log = LoggerFactory.getLogger(QueryService.class);
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Value("${gemini.api.key}")
@@ -28,7 +31,7 @@ public class QueryService {
 
         // Very short queries → fast path (no LLM cost)
         if (query.split("\\s+").length <= 1) {
-            System.out.println("Very short query. Using regex cleaner.");
+            log.debug("Using deterministic query cleaner for short query");
             return cleanQueryForAPI(query);
         }
 
@@ -85,23 +88,22 @@ public class QueryService {
                                     .trim();
 
                             if (enhanced.length() < 3) {
-                                System.out.println("LLM returned empty/useless output → fallback");
+                                log.debug("LLM returned empty or unusable rewrite; using fallback");
                                 return cleanQueryForAPI(query);
                             }
 
-                            System.out.println("LLM Smart Rewrite: '" + rawQuery + "' → '" + enhanced + "'");
+                            log.debug("LLM query rewrite completed: inputLength={}, outputLength={}", rawQuery.length(), enhanced.length());
                             return enhanced;
                         }
                     }
                 }
             }
         } catch (Exception e) {
-            System.err.println("LLM enhancement failed: " + e.getMessage());
-            // e.printStackTrace(); // uncomment only when debugging
+            log.warn("LLM query enhancement failed; using deterministic fallback", e);
         }
 
         // Ultimate fallback
-        System.out.println("Falling back to regex cleaner.");
+        log.debug("Using deterministic query-cleaning fallback");
         return cleanQueryForAPI(query);
     }
 
@@ -133,7 +135,7 @@ public class QueryService {
                 }
             }
         } catch (Exception e) {
-            System.err.println("Gemini call failed: "  + e.getMessage());
+            log.warn("Gemini conversational call failed", e);
         }
         return "Sorry, I'm having a brain freeze right now. Can you try rephrasing";
     }
@@ -166,7 +168,7 @@ public class QueryService {
                 }
             }
         } catch (Exception e) {
-            System.err.println("Gemini text generation failed: "  + e.getMessage());
+            log.warn("Gemini text generation failed", e);
             // Throw an exception so the BookController's catch block can return a proper 500 error!
             throw new RuntimeException("Failed to reach Gemini AI");
         }

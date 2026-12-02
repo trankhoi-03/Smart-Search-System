@@ -11,6 +11,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.List;
@@ -20,6 +22,7 @@ import java.util.Map;
 @RequestMapping("/books")
 @CrossOrigin(origins = "*")
 public class BookController {
+    private static final Logger log = LoggerFactory.getLogger(BookController.class);
 
     private final JwtTokenProvider jwtTokenProvider;
     private final BookService localBookService;
@@ -82,7 +85,7 @@ public class BookController {
             return ResponseEntity.ok(response);
 
         } catch (Exception e) {
-            e.printStackTrace(); // Always good for debugging!
+            log.error("Failed to generate book summary", e);
             Map<String, String> errorResponse = new HashMap<>();
             errorResponse.put("error", "The AI librarian is currently reading. Please try again later.");
             return ResponseEntity.status(500).body(errorResponse);

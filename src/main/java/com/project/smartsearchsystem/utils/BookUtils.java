@@ -6,6 +6,8 @@ import com.project.smartsearchsystem.service.EmbeddingService;
 import org.json.JSONArray;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -13,6 +15,7 @@ import java.util.stream.Collectors;
 
 @Component
 public class BookUtils {
+    private static final Logger log = LoggerFactory.getLogger(BookUtils.class);
 
     private final EmbeddingService embeddingService;
 
@@ -58,11 +61,11 @@ public class BookUtils {
                 .replace(".net", "dotnet");
 
         boolean isAmbiguousLanguage = sanitized.contains("c sharp") ||
-                                      sanitized.contains("c plus plus") ||
-                                      lowerQuery.equals("c");
+                sanitized.contains("c plus plus") ||
+                lowerQuery.equals("c");
 
         if (isAmbiguousLanguage && !sanitized.contains("programming")) {
-            System.out.println("Ambiguous tech term detected. Injecting context author");
+            log.debug("Ambiguous technology term detected; injecting programming context");
             sanitized = sanitized + "programming";
         }
 
@@ -79,6 +82,45 @@ public class BookUtils {
         book.setImage(source.getImageUrl());
         book.setSource(source.getSource());
         return book;
+    }
+
+
+    private static boolean passesLexicalFilter(String lowerQuery, String lowerTitle) {
+
+        // C++ Trap
+        if (lowerQuery.contains("c++")) {
+            return lowerTitle.contains("c++") || lowerTitle.contains("cpp");
+        }
+
+        // C# Trap
+        if (lowerQuery.contains("c#")) {
+            return lowerTitle.contains("c#") || lowerTitle.contains("c sharp");
+        }
+
+        // Standalone "C" Trap
+        if (lowerQuery.equals("c programming") || lowerQuery.equals("c")) {
+            boolean hasIsolatedC = lowerTitle.matches(".*\\bc\\b.*");
+            boolean isContaminated = lowerTitle.contains("c++")
+                    || lowerTitle.contains("c#")
+                    || lowerTitle.contains("objective-c");
+            return hasIsolatedC && !isContaminated;
+        }
+
+        // Go Trap
+        if (lowerQuery.contains("go programming") || lowerQuery.equals("go")) {
+            return lowerTitle.matches(".*\\bgo\\b.*") || lowerTitle.contains("golang");
+        }
+
+        // .NET Trap
+        if (lowerQuery.contains(".net") || lowerQuery.equals("net")) {
+            return lowerTitle.contains(".net")
+                    || lowerTitle.contains("net framework")
+                    || lowerTitle.contains("asp.net")
+                    || lowerTitle.contains("vb.net")
+                    || lowerTitle.contains("c#");
+        }
+
+        return true; // Do not match any trap → pass it
     }
 
     public static String normalize(String userInput) {
@@ -125,7 +167,7 @@ public class BookUtils {
 
             // The Domain Blacklist! Prevent generic publisher words from stealing the query.
             List<String> authorBlacklist = Arrays.asList("programming", "language", "languages", "academy", "press", "publications",
-                                                        "development", "software", "guide", "tutorial");
+                    "development", "software", "guide", "tutorial");
 
             for (String aw : authorWords) {
                 // Check if it's > 2 chars, in the query, AND NOT in the blacklist!
@@ -164,7 +206,7 @@ public class BookUtils {
             if (!extra.matches(".*\\b\\d+\\b.*")) {
                 return ((t.length() <= 8 && q.length() > 20) ? 9000 : 11000) + authorBonus;
             } else {
-                System.out.println("Tier 3 Protector: Caught version number '" + extra + "' for title '" + t + "'. Dropping to Tier 4.");
+                log.debug("Version number detected in title matching; using lower ranking tier");
             }
         }
 
@@ -249,44 +291,10 @@ public class BookUtils {
                 .map(book -> {
                     String lowerTitle = book.getTitle().toLowerCase();
 
-                    // 1. Lexical Traps (Return -1.0 to guarantee elimination)
-                    if (lowerQuery.contains("c++") && !lowerTitle.contains("c++") && !lowerTitle.contains("cpp")) {
+                    // 1. Lexical Filter
+                    if (!passesLexicalFilter(lowerQuery, lowerTitle)) {
+                        log.debug("Lexical filter removed a candidate");
                         return new ScoredExternal<>(book, -1.0);
-                    }
-                    if (lowerQuery.contains("c#") && !lowerTitle.contains("c#") && !lowerTitle.contains("c sharp")) {
-                        return new ScoredExternal<>(book, -1.0);
-                    }
-
-                    // The Strict "C" Trap
-                    if (lowerQuery.equals("c programming") || lowerQuery.equals("c")) {
-                        boolean hasIsolatedC = lowerTitle.matches(".*\\bc\\b.*");
-                        if (!hasIsolatedC || lowerTitle.contains("c++") || lowerTitle.contains("c#") || lowerTitle.contains("objective-c")) {
-                            System.out.println("Lexical Filter: Dropping '" + book.getTitle() + "' (Not purely C)");
-                            return new ScoredExternal<>(book, -1.0);
-                        }
-                    }
-
-                    // The "Go" Trap
-                    if (lowerQuery.contains("go programming") || lowerQuery.equals("go")) {
-                        boolean hasGo = lowerTitle.matches(".*\\bgo\\b.*") || lowerTitle.contains("golang");
-                        if (!hasGo) {
-                            System.out.println("Lexical Filter: Dropping '" + book.getTitle() + "' (Missing Go)");
-                            return new ScoredExternal<>(book, -1.0);
-                        }
-                    }
-
-                    // The .NET Trap
-                    if (lowerQuery.contains(".net") || lowerQuery.equals("net")) {
-                        boolean isActualDotNet = lowerTitle.contains(".net")
-                                || lowerTitle.contains("net framework")
-                                || lowerTitle.contains("asp.net")
-                                || lowerTitle.contains("vb.net")
-                                || lowerTitle.contains("c#");
-
-                        if (!isActualDotNet) {
-                            System.out.println("Lexical Filter: Dropping '" + book.getTitle() + "' (Not a .NET book)");
-                            return new ScoredExternal<>(book, -1.0);
-                        }
                     }
 
                     // 2. Base Scores
@@ -300,8 +308,7 @@ public class BookUtils {
                     double normalizedKeyword = Math.min(Math.max(rawKeywordScore / 15000.0, 0.0), 1.0);
                     double finalScore = (alpha * normalizedKeyword) + ((1.0 - alpha) * vectorScore);
 
-                    System.out.printf("Title: %-45s | Vector: %.4f | Keyword Norm: %.4f | Final Hybrid: %.4f%n",
-                            book.getTitle(), vectorScore, normalizedKeyword, finalScore);
+                    log.trace("Hybrid candidate scored: vectorScore={}, keywordScore={}, finalScore={}", vectorScore, normalizedKeyword, finalScore);
 
                     return new ScoredExternal<>(book, finalScore);
                 })
@@ -361,10 +368,7 @@ public class BookUtils {
 
     public static <T extends SearchableItem> List<T> reRankExternal(List<T> items, float[] queryVector, String originalQuery, String apiQuery) {
 
-        System.out.println("\n=== STARTING HYBRID RE-RANKING ===");
-        System.out.println("Target API Query: '" + apiQuery + "'");
-        System.out.println("Total candidates received from API: " + items.size());
-        System.out.println("------------------------------------------------");
+        log.debug("Starting hybrid external reranking: candidateCount={}", items.size());
 
         double alpha = 0.70; // Consistent 70/30 split
 
@@ -383,17 +387,14 @@ public class BookUtils {
                     double combinedScore = (alpha * normalizedKeyword) + ((1.0 - alpha) * semanticScore);
 
                     // 3. PRINT THE MATH FOR EACH BOOK
-                    System.out.printf("Candidate: '%s'%n", title);
-                    System.out.printf("  -> Semantic: %.4f | Keyword Norm: %.4f | Combined: %.4f%n",
-                            semanticScore, normalizedKeyword, combinedScore);
+                    log.trace("External candidate scored: semanticScore={}, keywordScore={}, combinedScore={}", semanticScore, normalizedKeyword, combinedScore);
 
                     return new ScoredExternal<>(item, combinedScore);
                 })
                 .sorted(Comparator.comparingDouble(s -> -s.similarity())) // Sort High to Low
                 .toList();
 
-        System.out.println("------------------------------------------------");
-        System.out.println("TOP 10 FINAL RANKINGS");
+        log.debug("External hybrid reranking completed");
 
         // 4. Print the final sorted winners
         List<T> finalResults = scoredList.stream()
@@ -401,14 +402,10 @@ public class BookUtils {
                 .filter(scored -> scored.similarity() >= 0.05)
                 .limit(10)
                 .peek(scored -> {
-                    System.out.printf("WINNER: '%s' (Score: %.4f)%n",
-                            scored.item().getTitle(),
-                            scored.similarity());
+                    log.trace("External reranking winner selected: score={}", scored.similarity());
                 })
                 .map(ScoredExternal::item)
                 .collect(Collectors.toList());
-
-        System.out.println("=== END HYBRID RE-RANKING ===\n");
 
         return finalResults;
     }
@@ -425,21 +422,18 @@ public class BookUtils {
         List<OpenLibraryBookDto> openLibCandidates = rawResults.openLibrary().stream().limit(30).toList();
 
         // DEBUG
-        System.out.println("DEBUG: Google Books returned " + googleCandidates.size() + " raw items.");
-        System.out.println("DEBUG: Open Library returned " + openLibCandidates.size() + " raw items.");
+        log.debug("External candidates selected: googleCount={}, openLibraryCount={}", googleCandidates.size(), openLibCandidates.size());
 
         if (!googleCandidates.isEmpty()) {
-            System.out.println("DEBUG: Top Raw Item: " + googleCandidates.getFirst().getTitle());
             float[] topItemVector = embedExternalBooks(googleCandidates.getFirst());
             double score = cosineSimilarity(normalizedVector, topItemVector);
-            System.out.println("DEBUG: Top Item Semantic Score: " + score);
+            log.trace("Top Google Books candidate semantic score={}", score);
         }
 
         if (!openLibCandidates.isEmpty()) {
-            System.out.println("DEBUG: Top Open Library Item: " + openLibCandidates.getFirst().getTitle());
             float[] topItemVector = embedExternalBooks(openLibCandidates.getFirst());
             double score = cosineSimilarity(normalizedVector, topItemVector);
-            System.out.println("DEBUG: Top Item Semantic Score: " + score);
+            log.trace("Top Open Library candidate semantic score={}", score);
         }
 
 

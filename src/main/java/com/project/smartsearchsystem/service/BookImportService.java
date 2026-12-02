@@ -9,6 +9,8 @@ import com.project.smartsearchsystem.entity.Book;
 import com.project.smartsearchsystem.repository.BookRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -18,6 +20,7 @@ import java.util.Objects;
 
 @Service
 public class BookImportService {
+    private static final Logger log = LoggerFactory.getLogger(BookImportService.class);
 
     private final BookRepository bookRepository;
 
@@ -33,7 +36,7 @@ public class BookImportService {
         int failedRows = 0;
         int currentLineNumber = 1; // Track line numbers for your error report
 
-        System.out.println("Starting import from: " + classpathFilePath);
+        log.info("Starting book import from classpath resource={}", classpathFilePath);
 
         RFC4180Parser rfc4180Parser = new RFC4180ParserBuilder().build();
 
@@ -84,7 +87,7 @@ public class BookImportService {
                 } catch (CsvValidationException e) {
                     // 4. Track the exact line that caused the error and CONTINUE
                     failedRows++;
-                    System.err.println("Skipping malformed data near line " + currentLineNumber + ": " + e.getMessage());
+                    log.warn("Skipping malformed CSV data near line={}", currentLineNumber, e);
                 }
             }
 
@@ -94,12 +97,10 @@ public class BookImportService {
                 totalImported += batch.size();
             }
 
-            System.out.println("Import phase complete!");
-            System.out.println("Total books saved to database: " + totalImported);
-            System.out.println("Total malformed rows skipped: " + failedRows);
+            log.info("Book import completed: imported={}, malformedRows={}", totalImported, failedRows);
 
         } catch (Exception e) {
-            System.err.println("A fatal error occurred during CSV setup: " + e.getMessage());
+            log.error("Fatal error during CSV book import setup", e);
         }
     }
 }

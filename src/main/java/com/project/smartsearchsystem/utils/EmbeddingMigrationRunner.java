@@ -11,11 +11,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
 @Component
 public class EmbeddingMigrationRunner implements ApplicationRunner {
+    private static final Logger log = LoggerFactory.getLogger(EmbeddingMigrationRunner.class);
 
     private final BookRepository bookRepository;
     private final EmbeddingService embeddingService;
@@ -24,7 +27,7 @@ public class EmbeddingMigrationRunner implements ApplicationRunner {
     // YOUR PERFECT CONFIGURATION
     private static final boolean FORCE_RE_MIGRATION = false;
     private static final boolean RUN_CSV_IMPORT = false;
-    private static final int BATCH_SIZE = 300;
+    private static final int BATCH_SIZE = 500;
 
     public EmbeddingMigrationRunner(BookRepository bookRepository,
                                     EmbeddingService embeddingService,
@@ -37,30 +40,30 @@ public class EmbeddingMigrationRunner implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) throws Exception {
-        System.out.println("Embedding migration runner started...");
+        log.info("Embedding migration runner started");
 
         if (RUN_CSV_IMPORT) {
-            System.out.println("Starting CSV Data Import phase...");
+            log.info("Starting CSV data import phase");
             bookImportService.importBooksFromCsv("BooksDataset.csv");
         } else {
-            System.out.println("Skipping CSV Import phase...");
+            log.debug("Skipping CSV import phase");
         }
 
         boolean shouldRun = FORCE_RE_MIGRATION || args.containsOption("re-migrate");
         if (!shouldRun) return;
 
-        System.out.println("Fetching exactly ONE batch of up to " + BATCH_SIZE + " books...");
+        log.info("Fetching embedding migration batch: batchSize={}", BATCH_SIZE);
 
         // Fetch only the first 100 books that need embeddings, sorted by ID
         Pageable pageRequest = PageRequest.of(0, BATCH_SIZE, Sort.by(Sort.Direction.ASC, "id"));
         List<Book> batchToMigrate = bookRepository.findByEmbeddingIsNull(pageRequest).getContent();
 
         if (batchToMigrate.isEmpty()) {
-            System.out.println("🎉 All books have embeddings! Migration is completely finished.");
+            log.info("Embedding migration complete; no books require embeddings");
             return;
         }
 
-        System.out.println("Generating embeddings for " + batchToMigrate.size() + " books...");
+        log.info("Generating embeddings: batchCount={}", batchToMigrate.size());
         int processedThisBatch = 0;
         int totalFailed = 0;
 
@@ -77,7 +80,7 @@ public class EmbeddingMigrationRunner implements ApplicationRunner {
                 processedThisBatch++;
 
                 if (processedThisBatch % 10 == 0) {
-                    System.out.println("  -> Batch progress: " + processedThisBatch + " / " + batchToMigrate.size());
+                    log.debug("Embedding migration progress: processed={} total={}", processedThisBatch, batchToMigrate.size());
                 }
 
                 // API PROTECTION: Pause for half a second.
@@ -85,14 +88,13 @@ public class EmbeddingMigrationRunner implements ApplicationRunner {
 
             } catch (Exception e) {
                 totalFailed++;
-                System.err.println("Failed for book ID " + book.getId() + ": " + e.getMessage());
+                log.warn("Failed to generate embedding for bookId={}", book.getId(), e);
             }
         }
 
         // Save the single batch
         bookRepository.saveAll(batchToMigrate);
-        System.out.println("Saved 1 batch of " + processedThisBatch + " books.");
-        System.out.println("Embedding process stopped. The application is now fully ready!");
+        log.info("Embedding migration batch saved: processed={}, failed={}", processedThisBatch, totalFailed);
     }
 
     private String buildTextToEmbed(Book book) {

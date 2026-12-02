@@ -18,6 +18,9 @@ public interface BookRepository extends JpaRepository<Book, Integer> {
 
     Optional<Book> findBookByTitleAndAuthor(String title, String author);
 
+    // Trong BookRepository.java
+    List<Book> findByTitleContainingIgnoreCase(String keyword);
+
     @Query(value = """
         SELECT *, 
                ts_rank(

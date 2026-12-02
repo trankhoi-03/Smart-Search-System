@@ -1,0 +1,13 @@
+# Copy these names into your environment before starting the backend.
+# Do not put real secrets in this file.
+
+# Database
+DB_PASSWORD=replace-with-your-postgres-password
+
+# JWT: use a random secret of at least 32 bytes (256 bits)
+JWT_SECRET=replace-with-a-random-256-bit-secret
+
+# External services
+GEMINI_API_KEY=replace-with-your-gemini-api-key
+GOOGLE_SEARCH_ENGINE_ID=replace-with-your-google-search-engine-id
+SERPER_API_KEY=replace-with-your-serper-api-key

@@ -9,6 +9,8 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
@@ -16,6 +18,7 @@ import java.util.Date;
 
 @Component
 public class JwtTokenProvider {
+    private static final Logger log = LoggerFactory.getLogger(JwtTokenProvider.class);
 
     private final UserRepository userRepository;
     @Value("${jwt.secret}")
@@ -69,13 +72,13 @@ public class JwtTokenProvider {
 
             return true;
         } catch (MalformedJwtException ex) {
-            System.out.println("Invalid JWT token");
+            log.debug("Invalid JWT token", ex);
         } catch (ExpiredJwtException ex) {
-            System.out.println("Expired JWT token");
+            log.debug("Expired JWT token", ex);
         } catch (UnsupportedJwtException ex) {
-            System.out.println("Unsupported JWT token");
+            log.debug("Unsupported JWT token", ex);
         } catch (IllegalArgumentException ex) {
-            System.out.println("JWT claims string is empty");
+            log.debug("JWT claims string is empty", ex);
         }
         return false;
     }
@@ -93,7 +96,7 @@ public class JwtTokenProvider {
                     .map(User::getId)
                     .orElse(null);
         } catch (Exception e) {
-            System.err.println("Failed to extract user ID from token: " + e.getMessage());
+            log.debug("Failed to extract user ID from JWT token", e);
             return null;
         }
     }

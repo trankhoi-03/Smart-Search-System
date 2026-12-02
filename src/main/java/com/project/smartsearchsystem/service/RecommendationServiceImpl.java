@@ -8,6 +8,8 @@ import com.project.smartsearchsystem.entity.Book;
 import com.project.smartsearchsystem.utils.RecommendationUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +20,7 @@ import static com.project.smartsearchsystem.utils.RecommendationUtils.distinctBy
 
 @Service
 public class RecommendationServiceImpl implements RecommendationService {
+    private static final Logger log = LoggerFactory.getLogger(RecommendationServiceImpl.class);
 
     private final RecommendationUtils recommendationUtils;
     private final GoogleBookService googleBookService;
@@ -39,7 +42,7 @@ public class RecommendationServiceImpl implements RecommendationService {
         // 1. Generate a "Related Search Query"
         // We want to search for the *Subject*, not the exact full title
         String searchQuery = recommendationUtils.generateRelatedQuery(title);
-        System.out.println("Generating recommendations for query: " + searchQuery);
+        log.info("Generating external recommendations");
 
         CompletableFuture<List<GoogleBookDto>> googleTask = CompletableFuture.supplyAsync(() ->
             googleBookService.searchGoogleBooks(searchQuery)
@@ -64,9 +67,9 @@ public class RecommendationServiceImpl implements RecommendationService {
             recommendationUtils.addCandidates(candidates, openLibTask.get());
             recommendationUtils.addCandidates(candidates, amazonTask.get());
 
-            System.out.println("Found " + candidates.size() + " raw candidates.");
+            log.debug("External recommendation candidates collected: count={}", candidates.size());
         } catch (Exception e) {
-            System.err.println("Error fetching external recommendations: " + e.getMessage());
+            log.warn("External recommendation fetch failed", e);
             return List.of();
         }
 

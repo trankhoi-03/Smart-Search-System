@@ -1,0 +1,3679 @@
+[ {
+  "query_id" : "Q001",
+  "query" : "c++ programming",
+  "group" : "A",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "0136631967",
+    "title" : "C++ programming",
+    "author" : "Steven Holzner",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0321958322",
+    "title" : "C++ Programming Language, The",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0131182668",
+    "title" : "C++ programming and fundamental concepts",
+    "author" : "Arthur E. Anderson",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780201563658",
+    "title" : "C++ programming style",
+    "author" : "Tom Cargill",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1337117560",
+    "title" : "C++ Programming: Program Design Including Data Structures (MindTap Course List)",
+    "author" : "D. Malik",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0078818818",
+    "title" : "C++ programming for Windows",
+    "author" : "Anthony Porter",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1337102083",
+    "title" : "C++ Programming: From Problem Analysis to Program Design (MindTap Course List)",
+    "author" : "D. Malik",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1423241738",
+    "title" : "C++ Programming Language: a QuickStudy Laminated Reference (Quickstudy Reference Guide)",
+    "author" : "Scott Smith",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1840789719",
+    "title" : "C++ Programming in easy steps, 6th edition",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0201700735",
+    "title" : "The C++ Programming Language: Special Edition (3rd Edition)",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "C++ programming language-reference manual",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0133522857",
+    "title" : "The C++ Programming Language",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "382731660X",
+    "title" : "The C++ Programming Language",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0763705373",
+    "title" : "Programming in C++",
+    "author" : "Nell B. Dale",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Practical C++ programming",
+    "author" : "Steve Oualline",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9780201604641",
+    "title" : "C++ network programming",
+    "author" : "Douglas C. Schmidt",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1943872961",
+    "title" : "Murach's C++ Programming",
+    "author" : "Mary Delamater",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780201550511",
+    "title" : "Turbo C++ programming",
+    "author" : "Ben Ezzell",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Practical C++ Programming (Nutshell Handbooks)",
+    "author" : "By Oualline, Steve",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "The C++ Programming Language",
+    "author" : "By Stroustrup, Bjarne",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q002",
+  "query" : "c++ for beginners",
+  "group" : "A",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "8129707659",
+    "title" : "Object-oriented programming with C++",
+    "author" : "M. P. Bhave",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9364924819",
+    "title" : "Object-Oriented Programming with C++",
+    "author" : "Mrs.Jayamala R, Mr.C.Sriram, Mr.B.Anbarasu, Mrs.Buvaneswari P",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8120344626",
+    "title" : "OBJECT-ORIENTED PROGRAMMING WITH C++, SECOND EDITION",
+    "author" : "SOMASHEKARA, M. T., GURU, D. S., NAGENDRASWAMY, H. S., MANJUNATHA, K. S.",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1447102894",
+    "title" : "An Introduction to Object-Oriented Programming in C++",
+    "author" : "Graham M. Seed",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0470843993",
+    "title" : "Object-oriented programming in C++",
+    "author" : "Nicolai M. Josuttis, Nicolai Josuttis",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9788131705773",
+    "title" : "Object-Oriented Programming with C++",
+    "author" : "Mahesh Bhave, Sunil Patekar",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0122329333",
+    "title" : "Object-oriented programming with C++",
+    "author" : "Raimund K. Ege, Ege",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0672323087",
+    "title" : "Object-Oriented Programming in C++",
+    "author" : "Robert Lafore",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780071072830",
+    "title" : "Object-oriented Programming with C++",
+    "author" : "E. Balagurusamy",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9389949181",
+    "title" : "Object Oriented Programming with C++, 8th Edition",
+    "author" : "E BALAGURUSAMY",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0672323087",
+    "title" : "Object Oriented Programming in C++",
+    "author" : "Robert Lafore, Waite Group",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0B8T151FH",
+    "title" : "Deciphering Object-Oriented Programming with C++: A practical, in-depth guide to implementing object-oriented design principles to create robust code",
+    "author" : "Dorothy R. Kirk",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "B0CY2YD9C8",
+    "title" : "MASTERING OBJECT-ORIENTED PROGRAMMING (OOPs) IN 4 LANGUAGES (C++ vs C# vs Java vs Python): A Practical Crash Course for Interviews : Understanding Similarities and Differences across 4 languages",
+    "author" : "AADI",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "N/A",
+    "title" : "C++ Primer (2nd Edition)",
+    "author" : "By Lippman, Stanley B.",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "109811311X",
+    "title" : "C++ Software Design",
+    "author" : "Klaus Iglberger",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Power Programming...Turbo C++",
+    "author" : "By Rao, Valluru and Rao, Hayagriva",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Practical C++ Programming (Nutshell Handbooks)",
+    "author" : "By Oualline, Steve",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "0470415568",
+    "title" : "Data structures and algorithms in C++",
+    "author" : "Michael T. Goodrich",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "0470383275",
+    "title" : "Data Structures and Algorithms in C++",
+    "author" : "Michael T. Goodrich , Roberto Tamassia, et al.",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9780534949747",
+    "title" : "Data structures and algorithms in C++",
+    "author" : "Adam Drozdek",
+    "source" : "local",
+    "relevance" : "1"
+  } ]
+}, {
+  "query_id" : "Q003",
+  "query" : "effective c++",
+  "group" : "A",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "N/A",
+    "title" : "Effective C++: 50 Specific Ways to Improve Your Programs and Designs",
+    "author" : "By Meyers, Scott",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn": "0201924889",
+    "title": "More Effective C++: 35 New Ways to Improve Your Programs and Designs",
+    "author": "Scott Meyers",
+    "source": "manual",
+    "relevance": "3"
+  }, {
+      "isbn": "0321334876",
+      "title": "Effective C++: 55 Specific Ways to Improve Your Programs and Designs",
+      "author": "Scott Meyers",
+      "source": "manual",
+      "relevance": "3"
+  }, {
+      "isbn": "1491903996",
+      "title": "Effective Modern C++: 42 Specific Ways to Improve Your Use of C++11 and C++14",
+      "author": "Scott Meyers",
+      "source": "manual",
+      "relevance": "3"
+  } ]
+}, {
+  "query_id" : "Q004",
+  "query" : "c# programming",
+  "group" : "A",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9781535216999",
+    "title" : "Object Oriented Programming C Sharp for You",
+    "author" : "Jon Bargas",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781535216883",
+    "title" : "Dive in Object Oriented Programming C Sharp",
+    "author" : "Mia Dennis",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9798404374025",
+    "title" : "Introduction to Programming in C-Sharp",
+    "author" : "Femi Stephen",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781535217057",
+    "title" : "Art of Object Oriented Programming C Sharp",
+    "author" : "Benjamin Archer",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780735613706",
+    "title" : "Programming Microsoft Windows with C[sharp]",
+    "author" : "Charles Petzold",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0735619492",
+    "title" : "Extreme programming adventures in C [sharp]",
+    "author" : "Ron Jeffries",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781535216944",
+    "title" : "Object Oriented Programming C Sharp for Beginners",
+    "author" : "Rebecca Foster",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1539862704",
+    "title" : "Object Oriented Programming C Sharp for Students",
+    "author" : "Pat Turner",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1535216921",
+    "title" : "Object Oriented Programming C Sharp for Starters",
+    "author" : "Eleanor Joyce",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "153521693X",
+    "title" : "Object Oriented Programming C Sharp for Techies",
+    "author" : "Alisha Austin",
+    "source" : "open_library",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q005",
+  "query" : "c# design patterns",
+  "group" : "A",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "B0CY2YD9C8",
+    "title" : "MASTERING OBJECT-ORIENTED PROGRAMMING (OOPs) IN 4 LANGUAGES (C++ vs C# vs Java vs Python): A Practical Crash Course for Interviews : Understanding Similarities and Differences across 4 languages",
+    "author" : "AADI",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1788390601",
+    "title" : "Practical Test-Driven Development using C# 7",
+    "author" : "John Callaway, Clayton Hunt",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1788299922",
+    "title" : "C# and .NET Core Test-Driven Development",
+    "author" : "Ayobami Adewole",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "C# Fundamentals",
+    "author" : "Adam Seebeck",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1803248270",
+    "title" : "C# Data Structures and Algorithms: Harness the power of C# to build a diverse range of efficient applications",
+    "author" : "Marcin Jamro",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B09B3D639C",
+    "title" : "Coding for Absolute Beginners: Master the Basics of Computer Programming with Python, Java, SQL, C, C++, C#, HTML, and CSS",
+    "author" : "Andrew Warner",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1285856872",
+    "title" : "C# Programming: From Problem Analysis to Program Design",
+    "author" : "Barbara Doyle",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1787910385",
+    "title" : "C# Programming in easy steps: Master C# fundamentals!",
+    "author" : "Mike McGrath",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1423250974",
+    "title" : "C# Programming Advanced: a QuickStudy Laminated Reference Guide",
+    "author" : "Robin Nixon",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1423250494",
+    "title" : "C# Programming: a QuickStudy Laminated Reference Guide",
+    "author" : "Hugh Gleaves",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1840789735",
+    "title" : "C# Programming in easy steps",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B00HNSGM9A",
+    "title" : "The C# Programming Yellow Book",
+    "author" : "Rob Miles",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1098141784",
+    "title" : "Head First C#: A Learner's Guide to Real-World Programming with C# and .NET",
+    "author" : "Andrew Stellman, Jennifer Greene",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1484278682",
+    "title" : "Pro C# 10 with .NET 6: Foundational Principles and Practices in Programming",
+    "author" : "Andrew Troelsen, Phil Japikse",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B0BYKGPXMB",
+    "title" : "Murach's C# Programming Book (8th Edition) Comprehensive Guide for Windows Forms Apps & Database Development - Self-Paced Learning for Beginners & Professional Developers",
+    "author" : "Joel Murach",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1098158369",
+    "title" : "Programming C# 12: Build Cloud, Web, and Desktop Applications",
+    "author" : "Ian Griffiths",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "8177228323",
+    "title" : "C# 2008 Programming: Covers .Net 3.5 Black Book, Platinum Ed",
+    "author" : "Kogent Solutions Inc",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "Introduction to C# Using .NET",
+    "author" : "Robert J. Oberg",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1785884379",
+    "title" : "Mastering C# and .NET Framework",
+    "author" : "Marino Posadas",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q006",
+  "query" : ".net framework",
+  "group" : "A",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "6209573169",
+    "title" : ".Net Framework",
+    "author" : "Harini V, Dhineshkumar P",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0596005059",
+    "title" : ".NET Framework Essentials: Introducing the .NET Framework",
+    "author" : "Thuan Thai, Hoang Lam",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0C8T3ZMHV",
+    "title" : ".Net Framework : 100+ professional notes",
+    "author" : "Zubair Chowhan",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "Applied Microsoft.NET Framework Programming",
+    "author" : "Jeffrey Richter",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "073561444X",
+    "title" : "The Microsoft.net Framework",
+    "author" : "Microsoft Corporation",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1785884379",
+    "title" : "Mastering C# and .NET Framework",
+    "author" : "Marino Posadas",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B01JCOH82M",
+    "title" : "C# 6.0 and the .NET 4.6 Framework",
+    "author" : "ANDREW TROELSEN, Philip Japikse",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1449615503",
+    "title" : "Computing with C# and the .NET Framework: .",
+    "author" : "Arthur Gittleman",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1484241916",
+    "title" : "Pro .NET Framework with the Base Class Library",
+    "author" : "Roger Villela",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B08F5HS8RW",
+    "title" : "Framework Design Guidelines: Conventions, Idioms, and Patterns for Reusable .NET Libraries (Addison-Wesley Microsoft Technology)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1789132789",
+    "title" : "Modern Full-Stack Web Development with ASP.NET Core: A project-based guide to building web applications with ASP.NET Core 9 and JavaScript frameworks",
+    "author" : "Alexandre Malavasi",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "B0GDQPP8L5",
+    "title" : "Practical AI Agents with Microsoft Agent Framework: A hands-on guide for .NET developers",
+    "author" : "Matteo D'Avena",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781484224779",
+    "title" : "Building Web Applications with Visual Studio 2017: Using .NET Core and Modern JavaScript Frameworks",
+    "author" : "Philip Japikse, Kevin Grossnicklaus, Ben Dewey",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B0GSV4BL69",
+    "title" : "Entity Framework Core Fundamentals: Building Data-Driven Applications with .NET 10",
+    "author" : "Adam Seebeck",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0201770180",
+    "title" : "Programming in the .NET Environment",
+    "author" : "Damien Watkins, Mark J. Hammond, Brad Abrams",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Developing Applications with Visual Studio.NET",
+    "author" : "By Grimes, Richard",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "Introduction to Visual Basic Using .NET",
+    "author" : "Dana L. Wyatt, Robert J. Oberg",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Applied Microsoft® .NET Framework Programming (Developer Reference)",
+    "author" : "By Richter, Jeffrey",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8120337263",
+    "title" : "Programming With C# .Net",
+    "author" : "Sathiaseelan & Sasikaladevi, Sathiaseelan J.g.r., sasikaladevi N.",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B0DFTVSQQV",
+    "title" : "Essential C# .NET For Absolute Beginners: A Comprehensive Guide To Mastering C# .NET Fundamentals For Beginners (The Essential python workbooks Book 17)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q007",
+  "query" : "asp.net core",
+  "group" : "A",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "1789132789",
+    "title" : "Modern Full-Stack Web Development with ASP.NET Core: A project-based guide to building web applications with ASP.NET Core 9 and JavaScript frameworks",
+    "author" : "Alexandre Malavasi",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "180512210X",
+    "title" : "ASP.NET Core 8 and Angular",
+    "author" : "Valerio De Sanctis",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0BHM67GTY",
+    "title" : "Building real life web apps with Angular 14 and ASP.NET Core 6",
+    "author" : "Haris Tsetsekas",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0DSFRGGDP",
+    "title" : "ASP.NET core 8 with angular 14 (PRODEV WEB & APP SERIES)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781786465689",
+    "title" : "ASP.NET Core and Angular 2",
+    "author" : "Valerio De Sanctis",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B07H4GZSLH",
+    "title" : "Learn Professional Programming in .Net Using C#, Visual Basic, and Asp.Net",
+    "author" : "Adalat Khan",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B016YWJ9MM",
+    "title" : "ASP.NET: Programming Success in a Day: Beginners Guide to Fast, Easy and Efficient Learning of ASP.NET Programming",
+    "author" : "Sam Key, Millian Quinteros",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0764576100",
+    "title" : "Professional ASP.NET 2.0",
+    "author" : "Bill Evjen",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B0GHYKV4FG",
+    "title" : ".NET Aspire Orchestration for ASP.NET Core 10 : Mastering Cloud-Native Patterns, Seamless Observability, and High-Performance Microservices (The Caelum Protocol)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1633438627",
+    "title" : "ASP.NET Core in Action, Third Edition",
+    "author" : "Andrew Lock",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Developing Microsoft ASP.NET Server Controls and Components (Pro-Developer)",
+    "author" : "By Kothari, Nikhil and Datye, Vandana",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q008",
+  "query" : "c# and .net",
+  "group" : "A",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "B0CY2YD9C8",
+    "title" : "MASTERING OBJECT-ORIENTED PROGRAMMING (OOPs) IN 4 LANGUAGES (C++ vs C# vs Java vs Python): A Practical Crash Course for Interviews : Understanding Similarities and Differences across 4 languages",
+    "author" : "AADI",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1788390601",
+    "title" : "Practical Test-Driven Development using C# 7",
+    "author" : "John Callaway, Clayton Hunt",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1788299922",
+    "title" : "C# and .NET Core Test-Driven Development",
+    "author" : "Ayobami Adewole",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "C# Fundamentals",
+    "author" : "Adam Seebeck",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1803248270",
+    "title" : "C# Data Structures and Algorithms: Harness the power of C# to build a diverse range of efficient applications",
+    "author" : "Marcin Jamro",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B09B3D639C",
+    "title" : "Coding for Absolute Beginners: Master the Basics of Computer Programming with Python, Java, SQL, C, C++, C#, HTML, and CSS",
+    "author" : "Andrew Warner",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "B09B3D639C",
+    "title" : "Sponsored Ad - Coding for Absolute Beginners: Master the Basics of Computer Programming with Python, Java, SQL, C, C++, C#, HTML, and CSS",
+    "author" : "Andrew Warner",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1285856872",
+    "title" : "C# Programming: From Problem Analysis to Program Design",
+    "author" : "Barbara Doyle",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1787910385",
+    "title" : "C# Programming in easy steps: Master C# fundamentals!",
+    "author" : "Mike McGrath",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1423250974",
+    "title" : "C# Programming Advanced: a QuickStudy Laminated Reference Guide",
+    "author" : "Robin Nixon",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1423250494",
+    "title" : "C# Programming: a QuickStudy Laminated Reference Guide",
+    "author" : "Hugh Gleaves",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1840789735",
+    "title" : "C# Programming in easy steps",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "B00HNSGM9A",
+    "title" : "The C# Programming Yellow Book",
+    "author" : "Rob Miles",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1098141784",
+    "title" : "Head First C#: A Learner's Guide to Real-World Programming with C# and .NET",
+    "author" : "Andrew Stellman, Jennifer Greene",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1484278682",
+    "title" : "Pro C# 10 with .NET 6: Foundational Principles and Practices in Programming",
+    "author" : "Andrew Troelsen, Phil Japikse",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0BYKGPXMB",
+    "title" : "Murach's C# Programming Book (8th Edition) Comprehensive Guide for Windows Forms Apps & Database Development - Self-Paced Learning for Beginners & Professional Developers",
+    "author" : "Joel Murach",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1098158369",
+    "title" : "Programming C# 12: Build Cloud, Web, and Desktop Applications",
+    "author" : "Ian Griffiths",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "8177228323",
+    "title" : "C# 2008 Programming: Covers .Net 3.5 Black Book, Platinum Ed",
+    "author" : "Kogent Solutions Inc",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "Introduction to C# Using .NET",
+    "author" : "Robert J. Oberg",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1785884379",
+    "title" : "Mastering C# and .NET Framework",
+    "author" : "Marino Posadas",
+    "source" : "local",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q009",
+  "query" : "c programming",
+  "group" : "B",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "1000460568",
+    "title" : "C Programming",
+    "author" : "Sisir Kumar Jena",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1548548391",
+    "title" : "C Programming Absolute Beginner's Guide (3rd Edition)",
+    "author" : "Greg Perry, dean Miller",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "C Programming Absolute Beginner's Guide, Third Edition",
+    "author" : "Gregory Rolan Perry, Dean Miller",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0133414248",
+    "title" : "C Programming Absolute Beginner's Guide",
+    "author" : "Greg Perry, Dean Miller",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9688802050",
+    "title" : "The C Programming Language",
+    "author" : "Brian W. Kernighan, Dennis M. Ritchie",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "111974024X",
+    "title" : "C Programming For Dummies",
+    "author" : "Dan Gookin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "C Programming made easy!",
+    "author" : "Shaikh Nooruddin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8131732096",
+    "title" : "C Programming: Test Your Skills",
+    "author" : "Kamthane Ashok",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8122407854",
+    "title" : "Programming In C",
+    "author" : "D Ravichandran",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1789348633",
+    "title" : "Learn C Programming",
+    "author" : "Jeff Szuhay",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0131774298",
+    "title" : "Expert C Programming",
+    "author" : "Peter Van der Linden",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Programming in C (Hayden books C library)",
+    "author" : "By Kochan, Stephen G.",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Applications Programming in ANSI C",
+    "author" : "By Johnsonbaugh, Richard and Kalin, Martin",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q010",
+  "query" : "c",
+  "group" : "B",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9780911537024",
+    "title" : "C-Programming Standards & Guidelines",
+    "author" : "Thomas Plum",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0894333003",
+    "title" : "Invitation to \"C\"/Programming Language",
+    "author" : "Lawrence L. McNitt",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781549601477",
+    "title" : "Low Level C-Programming for Designers 2017",
+    "author" : "Lars Bengtsson, Mia Lindh, Lennart Lindh",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "171982066X",
+    "title" : "Low Level C-Programming for Designers 2018",
+    "author" : "Lars Bengtsson, Mia Lindh, Lennart Lindh",
+    "source" : "open_library",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q011",
+  "query" : "go programming",
+  "group" : "B",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9781453636671",
+    "title" : "Go Programming",
+    "author" : "John P. Baugh",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1119786215",
+    "title" : "Go Programming Language for Dummies",
+    "author" : "Wei-Meng Lee",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1803246308",
+    "title" : "Go Programming - From Beginner to Professional",
+    "author" : "Samantha Coyle",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "N/A",
+    "title" : "The Go Programming Language",
+    "author" : "Alan A. A. Donovan, Brian W. Kernighan",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1793121230",
+    "title" : "Go Programming for Network Operations",
+    "author" : "Tom McAllen",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1783988037",
+    "title" : "Go Programming Blueprints",
+    "author" : "Mat Ryer",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781786462473",
+    "title" : "Go Programming Blueprints - Second Edition",
+    "author" : "Mat Ryer",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1789804701",
+    "title" : "Go Programming Cookbook",
+    "author" : "Aaron Torres",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780132918992",
+    "title" : "The Go programming language phrasebook",
+    "author" : "David Chisnall",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781657954519",
+    "title" : "Go Programming Language",
+    "author" : "Go Publishing",
+    "source" : "open_library",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q012",
+  "query" : "golang",
+  "group" : "B",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9781032312316",
+    "title" : "Golang",
+    "author" : "Sufyan Bin Uzayr",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781000806236",
+    "title" : "GoLang",
+    "author" : "Sufyan bin Uzayr",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798427627689",
+    "title" : "Golang Programming, in 8 Hours, for Beginners, Quick Start Guide",
+    "author" : "Dart R. Swift, Pandas C. Perl, Ray Yao",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1119773822",
+    "title" : "Practical Golang",
+    "author" : "Amit Saha",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781032315911",
+    "title" : "Mastering Golang",
+    "author" : "Sufyan Bin Uzayr",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781788625104",
+    "title" : "Hands-On Software Architecture with Golang",
+    "author" : "Jyotiswarup Raiturkar",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781080944002",
+    "title" : "From Ruby to Golang",
+    "author" : "Joel Bryan Juliano",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1838550240",
+    "title" : "Hands-On Software Engineering with Golang",
+    "author" : "Achilleas Anagnostopoulos",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781804619261",
+    "title" : "Domain-Driven Design with Golang",
+    "author" : "Matthew Boyle",
+    "source" : "open_library",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q013",
+  "query" : "rust programming",
+  "group" : "B",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "1779661711",
+    "title" : "Rust Programming",
+    "author" : "Herkimer Throckmorton",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1787910342",
+    "title" : "Rust Programming in easy steps",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0CW18FQHZ",
+    "title" : "Rust Programming: A Fast-Track Guide: Learn the fundamentals of Rust programming language",
+    "author" : "R. Parvin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0GDQ5FDGP",
+    "title" : "Rust Programming for Beginners: The Complete Guide to Mastering Rust in 30 Days with Hands-On Projects, Quizzes, and Practice Exercises",
+    "author" : "Ryan Cooper",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798847013475",
+    "title" : "Rust Programming Language",
+    "author" : "Morris MASTEJ",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1493226878",
+    "title" : "Rust Programming: A Practical Guide to Fast, Efficient, and Safe Code with Ownership, Concurrency, and Web Programming (Rheinwerk Computing)",
+    "author" : "Nouman Azam",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798837294051",
+    "title" : "Rust Programming Guide for Beginners",
+    "author" : "John Stern",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1718503105",
+    "title" : "The Rust Programming Language, 2nd Edition",
+    "author" : "Steve Klabnik, Carol Nichols",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1718504446",
+    "title" : "The Rust Programming Language, 3rd Edition",
+    "author" : "Steve Klabnik , Carol Nichols , et al.",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781718500440",
+    "title" : "The Rust Programming Language",
+    "author" : "Steve Klabnik, Carol Nichols, Carol Nichols",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "N/A",
+    "title" : "The Rust Programming Language (Covers Rust 2018)",
+    "author" : " Steve Klabnik, Carol Nichols",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781789531749",
+    "title" : "Rust Programming Cookbook",
+    "author" : "Claus Matzinger",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "111971298X",
+    "title" : "Beginning Rust Programming",
+    "author" : "Ric Messier",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9798473825282",
+    "title" : "Programming Rust",
+    "author" : "Stanley Harris",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1492052590",
+    "title" : "Programming Rust: Fast, Safe Systems Development",
+    "author" : "Jim Blandy , Jason Orendorff, et al.",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781800560963",
+    "title" : "Practical System Programming for Rust Developers",
+    "author" : "Prabhu Eshwarla",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1718501854",
+    "title" : "Rust for Rustaceans: Idiomatic Programming for Experienced Developers",
+    "author" : "Jon Gjengset",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1805128132",
+    "title" : "Asynchronous Programming in Rust: Learn asynchronous programming by building working examples of futures, green threads, and runtimes",
+    "author" : "Carl Fredrik Samson",
+    "source" : "local",
+    "relevance" : "1"
+  } ]
+}, {
+  "query_id" : "Q014",
+  "query" : "swift programming",
+  "group" : "B",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "0134398017",
+    "title" : "Swift programming",
+    "author" : "Matthew Mathias",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798697658772",
+    "title" : "Swift Programming",
+    "author" : "NlN lnc, Alexander Aronowitz",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781548785611",
+    "title" : "Programming Swift",
+    "author" : "Os Os Swift",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798419817432",
+    "title" : "Swift Programming Language for Beginners",
+    "author" : "Ben Davies",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798351314815",
+    "title" : "Swift Programming for IOS Development",
+    "author" : "Simon Ryan",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1516821238",
+    "title" : "Swift Programming Cookbook",
+    "author" : "Aidan Gilbert",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "013403757X",
+    "title" : "Programming in Swift",
+    "author" : "Stephen G. Kochan, Patrick Mick",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1119009324",
+    "title" : "Beginning Swift programming",
+    "author" : "Wei-Meng Lee",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780133961201",
+    "title" : "Learning Swift Programming",
+    "author" : "Jacob Schatz",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0134431596",
+    "title" : "Learning Swift 2 Programming",
+    "author" : "Jacob Schatz",
+    "source" : "open_library",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q015",
+  "query" : "clean code",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9780135398579",
+    "title" : "Clean Code",
+    "author" : "Robert Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "6044013103",
+    "title" : "Clean Code",
+    "author" : "Robert Cecil Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780132350884",
+    "title" : "Clean Code",
+    "author" : "Robert C. Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8131747220",
+    "title" : "Clean Code",
+    "author" : "Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1838982973",
+    "title" : "Clean Code in C#",
+    "author" : "Jason Alls",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0135398576",
+    "title" : "Clean Code: A Handbook of Agile Software Craftsmanship (Robert C. Martin Series)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0GSVD2JFS",
+    "title" : "Clean Code: Refactoring, Patterns, Testen und Techniken für sauberen Code - Deutsche Ausgabe (German Edition)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0132350882",
+    "title" : "Clean Code: A Handbook of Agile Software Craftsmanship",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781837636341",
+    "title" : "Clean Code in PHP",
+    "author" : "Carsten Windler, Alexandre Daubois",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781789957297",
+    "title" : "Clean Code in JavaScript",
+    "author" : "James Padolsey",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9783527716340",
+    "title" : "Clean Code fur Dummies",
+    "author" : "Jürgen Lampe",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B00MIF2ANK",
+    "title" : "Clean Code - Refactoring, Patterns, Testen und Techniken für: Deutsche Ausgabe (German Edition)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "3527823921",
+    "title" : "Clean Code Für Dummies",
+    "author" : "Jürgen Lampe",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781800560215",
+    "title" : "Clean Code in Python",
+    "author" : "Mariano Anaya",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "2326003136",
+    "title" : "Clean code : Coffret Deluxe: 4 volumes",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1789957648",
+    "title" : "Clean Code in JavaScript: Develop reliable, maintainable, and robust JavaScript",
+    "author" : "James Padolsey",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1098144724",
+    "title" : "Clean Code Cookbook: Recipes to Improve the Design and Quality of your Code",
+    "author" : "Maximiliano Contieri",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B0CSXTNBNF",
+    "title" : "Clean Code Principles And Patterns: Python Edition",
+    "author" : "Petri Silén",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781098144722",
+    "title" : "Clean Code Cookbook",
+    "author" : "Maximiliano Contieri",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1837635196",
+    "title" : "Clean Code with C#: Refactor your legacy C# code base and improve application performance using best practices",
+    "author" : "Jason Alls",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q016",
+  "query" : "design patterns",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "2841800547",
+    "title" : "Design Patterns",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "3827328241",
+    "title" : "Design Patterns",
+    "author" : "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0201633612",
+    "title" : "Design Patterns: Elements of Reusable Object-Oriented Software",
+    "author" : "Erich Gamma , Richard Helm , et al.",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1839210443",
+    "title" : "Node. js Design Patterns",
+    "author" : "Mario Casciaro, Luciano Mammino",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Rugs: Designs, Patterns, Projects",
+    "author" : "By Huff, Mary Elizabeth Johnson",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "149207800X",
+    "title" : "Head First Design Patterns: Building Extensible and Maintainable Object-Oriented Software 2nd Edition",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B01GYCUFKC",
+    "title" : "By Gamma, Erich ( Author ) [ { Design Patterns: Elements of Reusable Object-Oriented Software (Addison-Wesley Professional Computing (Hardcover)) } ]Nov-1994 Hardcover",
+    "author" : "Erich Gamma",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B07VP5Z48T",
+    "title" : "[Erich Gamma} (Design Patterns: Elements of Reusable Object-Oriented Software)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B07DFGW1R5",
+    "title" : "[By Erich Gamma ] Design Patterns: Elements of Reusable Object-Oriented Software (Paperback)【2018】 by Erich Gamma (Author) (Paperback)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1839214112",
+    "title" : "Node.js Design Patterns: Design and implement production-grade Node.js applications using proven patterns and techniques",
+    "author" : "Mario Casciaro, Luciano Mammino",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B0CQ8BQ8GN",
+    "title" : "Angular Design Patterns and Best Practices: Create scalable and adaptable applications that grow to meet evolving user needs",
+    "author" : "Alvaro Camillo Neto , William Grasel, et al.",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1803238941",
+    "title" : "Node.js Design Patterns: Level up your Node.js skills and design production-grade applications using proven techniques",
+    "author" : "Luciano Mammino, Mario Casciaro",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1779699875",
+    "title" : "The Untold Journey of Erich Gamma: Design Patterns Unleashed - Unauthorized",
+    "author" : "Abdul Saleh",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1789615852",
+    "title" : "Python 3 Object-Oriented Programming: Build robust and maintainable software with object-oriented design patterns in Python 3.8",
+    "author" : "Dusty Phillips",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Prize Country Quilts: Designs, Patterns, Projects",
+    "author" : "By Huff, Mary Elizabeth Johnson",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "B08F5HS8RW",
+    "title" : "Framework Design Guidelines: Conventions, Idioms, and Patterns for Reusable .NET Libraries (Addison-Wesley Microsoft Technology)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Patterns in Java, Volume 1, A Catalog of Reusable Design Patterns Illustrated with UML",
+    "author" : "By Grand, Mark",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Core J2Ee Patterns: Best Practices and Design Strategies",
+    "author" : "By Malks, Dan, Crupi, John, and Alur, Deepak",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q017",
+  "query" : "the pragmatic programmer",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9781000852523",
+    "title" : "Pragmatic Programmer for Machine Learning",
+    "author" : "Marco Scutari, Mauro Malvestio",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0135957036",
+    "title" : "The Pragmatic Programmer",
+    "author" : "Andy Hunt, David Thomas, Dave Thomas, David . Thomas",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1981410171",
+    "title" : "Pragmatic Programmers",
+    "author" : "George Bowlin",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798350084528",
+    "title" : "Summary of David Thomas's the Pragmatic Programmer",
+    "author" : "Irb Media",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1680502468",
+    "title" : "Programming Clojure (The Pragmatic Programmers)",
+    "author" : "Alex Miller, Stuart Halloway, Aaron Bedra",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780976694076",
+    "title" : "Best of Ruby Quiz (Pragmatic Programmers)",
+    "author" : "James Gray",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780977616602",
+    "title" : "Rails Recipes (Pragmatic Programmers)",
+    "author" : "Chad Fowler",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781708516307",
+    "title" : "Walkthrough, Database-Driven Programming with Python GUI for Pragmatic Programmers",
+    "author" : "Rismon Sianipar, Vivian Siahaan",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1708564691",
+    "title" : "Walkthrough, Database-Driven Programming with Java GUI for Pragmatic Programmers",
+    "author" : "Rismon Hasiholan Sianipar, Vivian Siahaan",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781937785307",
+    "title" : "Programming Groovy 2: Dynamic Productivity for the Java Developer (Pragmatic Programmers)",
+    "author" : "Venkat Subramaniam",
+    "source" : "open_library",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q018",
+  "query" : "introduction to algorithms",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "026225946X",
+    "title" : "Introduction to Algorithms",
+    "author" : "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780262046305",
+    "title" : "Introduction to Algorithms",
+    "author" : "Thomas H. Cormen & Charles E. Leiserson",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0073523402",
+    "title" : "Algorithms",
+    "author" : "Sanjoy Dasgupta , Christos Papadimitriou , et al.",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1423245636",
+    "title" : "Algorithms: A Quickstudy Laminated Reference Guide (2)",
+    "author" : "Babak Ahmadi",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780321573513",
+    "title" : "Algorithms",
+    "author" : "Robert Sedgewick",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "Mathematics, the Science of Algorithms",
+    "author" : "James Byrnie Shaw",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0201896834",
+    "title" : "The art of computer programming : [the classic work newly updated and revised]. 1. Fundamental algorithms : [the classic work newly uptaded and revised]",
+    "author" : "Donald Ervin Knuth",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0999282980",
+    "title" : "Algorithms Illuminated: Omnibus Edition",
+    "author" : "Tim Roughgarden",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0201896834",
+    "title" : "The Art of Computer Programming, Vol. 1: Fundamental Algorithms, 3rd Edition",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9788177588262",
+    "title" : "Data structures and algorithms",
+    "author" : "Alfred V. Aho, John E. Hopcroft, Jeffrey D. Ullman",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "4048694022",
+    "title" : "The Art of Computer Programming Volume 1 Fundamental Algorithms Third Edition 日本語版",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0615459811",
+    "title" : "Data Structures and Algorithms Made Easy",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0470383275",
+    "title" : "Data Structures and Algorithms in C++",
+    "author" : "Michael T. Goodrich , Roberto Tamassia, et al.",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9783540760474",
+    "title" : "Data structures and algorithms",
+    "author" : "Iain T. Adamson",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1119869986",
+    "title" : "Algorithms For Dummies (For Dummies (Computer/Tech))",
+    "author" : "John Paul Mueller, Luca Massaron",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1774697661",
+    "title" : "Data Structures and Algorithms",
+    "author" : "Shubham Gupta",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9788193245279",
+    "title" : "Data Structures and Algorithms Made Easy: Data Structures and Algorithmic Puzzles, Fifth Edition",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0201038048",
+    "title" : "Art of Computer Programming, The: Combinatorial Algorithms, Volume 4A, Part 1",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0201498405",
+    "title" : "Data structures and algorithm analysis in C",
+    "author" : "Mark Allen Weiss",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781718904507",
+    "title" : "Data Structures and Algorithms",
+    "author" : "Rudolph Russell",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q019",
+  "query" : "machine learning",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "100086717X",
+    "title" : "Machine Learning",
+    "author" : "T V Geetha, S Sendhilkumar",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8126578513",
+    "title" : "Machine Learning",
+    "author" : "Vincy Joseph Anuradha Srinivasaraghavan",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780262337588",
+    "title" : "Machine learning",
+    "author" : "Ethem Alpaydin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "Machine Learning",
+    "author" : "Claude Sammut, Achim Günther Hoffmann, Achim Hoffmann",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B08RR7GC3C",
+    "title" : "Machine Learning for Absolute Beginners: A Plain English Introduction (Third Edition) (Learn Machine Learning for Beginners)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781942878933",
+    "title" : "Machine Learning by Tutorials",
+    "author" : "raywenderlich Tutorial Team, Alexis Gallagher, Matthijs Hollemans, Audrey Tam, Chris LaPollo",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781549617218",
+    "title" : "Machine Learning For Absolute Beginners",
+    "author" : "Oliver Theobald",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B074ZQRXSJ",
+    "title" : "Machine Learning for Beginners: A Plain English Introduction to Artificial Intelligence and Machine Learning",
+    "author" : "John Slavio",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1119724066",
+    "title" : "Machine Learning For Dummies",
+    "author" : "John Paul Mueller, Luca Massaron",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0FPMD4LT5",
+    "title" : "Machine Learning for Beginners (Machine Learning Books Series Book 1)",
+    "author" : "Manish Soni",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1796758205",
+    "title" : "Machine Learning for Beginners",
+    "author" : "Travis Goleman",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0D4JRNWFS",
+    "title" : "Machine Learning for Beginners: A Comprehensive Guide to Mastering Algorithms, Data Science, and Artificial Intelligence",
+    "author" : "Ryan Knight",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0DV3WWMBD",
+    "title" : "Machine Learning and Artificial Intelligence: Concepts, Algorithms and Models",
+    "author" : "Reza Rawassizadeh",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8126579900",
+    "title" : "Machine Learning using Python",
+    "author" : "Manaranjan Pradhan and U Dinesh Kumar",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B07335JNW1",
+    "title" : "Machine Learning For Absolute Beginners: A Plain English Introduction (Second Edition) (Learn AI & Python for Beginners)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0CL4P6SNR",
+    "title" : "Machine Learning for Beginners: Build and deploy Machine Learning systems using Python - 2nd Edition",
+    "author" : "Dr. Harsh Bhasin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1788621425",
+    "title" : "Machine Learning for Mobile",
+    "author" : "Revathi Gopalakrishnan, Avinash Venkateswarlu",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1092801561",
+    "title" : "Machine Learning for Beginners 2019",
+    "author" : "Matt Henderson",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B07WN1TV57",
+    "title" : "Machine Learning with Python: A Practical Beginners’ Guide (Learn Machine Learning for Beginners Book 2)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781736049129",
+    "title" : "Machine Learning System Design Interview",
+    "author" : "Ali Aminian, Alex Xu",
+    "source" : "local",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q020",
+  "query" : "deep learning",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "1667169971",
+    "title" : "Deep Learning",
+    "author" : "Samuel Reed",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0521835682",
+    "title" : "Deep learning",
+    "author" : "Stellan Ohlsson",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780262346832",
+    "title" : "The deep learning revolution",
+    "author" : "Terrence J. Sejnowski",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781638352044",
+    "title" : "Deep Learning with Python",
+    "author" : "Francois Chollet",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781617296864",
+    "title" : "Deep Learning with Python, Second Edition",
+    "author" : "François Chollet",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780137470259",
+    "title" : "Learning Deep Learning",
+    "author" : "Magnus Ekman",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1617293709",
+    "title" : "Grokking Deep Learning",
+    "author" : "Andrew Trask",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781491925614",
+    "title" : "Fundamentals of Deep Learning",
+    "author" : "Nikhil Buduma",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "3031296419",
+    "title" : "Neural Networks and Deep Learning",
+    "author" : "Charu C. Aggarwal",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781492041948",
+    "title" : "Generative Deep Learning",
+    "author" : "David Foster",
+    "source" : "open_library",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q021",
+  "query" : "data structures and algorithms",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9781718904507",
+    "title" : "Data Structures and Algorithms",
+    "author" : "Rudolph Russell",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9788177588262",
+    "title" : "Data structures and algorithms",
+    "author" : "Alfred V. Aho, John E. Hopcroft, Jeffrey D. Ullman",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9783540760474",
+    "title" : "Data structures and algorithms",
+    "author" : "Iain T. Adamson",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1774697661",
+    "title" : "Data Structures and Algorithms",
+    "author" : "Shubham Gupta",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0470383275",
+    "title" : "Data Structures and Algorithms in C++",
+    "author" : "Michael T. Goodrich , Roberto Tamassia, et al.",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0615459811",
+    "title" : "Data Structures and Algorithms Made Easy",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9788193245279",
+    "title" : "Data Structures and Algorithms Made Easy: Data Structures and Algorithmic Puzzles, Fifth Edition",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1118290275",
+    "title" : "Data Structures and Algorithms in Python",
+    "author" : "Michael T. Goodrich , Roberto Tamassia , et al.",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "819324527X",
+    "title" : "Data Structures and Algorithms Made Easy: Data Structures and Algorithmic Puzzles",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1468101277",
+    "title" : "Data Structures and Algorithms Made Easy in Java",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8192107558",
+    "title" : "Data Structures and Algorithms Made Easy in Java: Data Structure and Algorithmic Puzzles",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781118549186",
+    "title" : "Data Structures and Algorithms in Python",
+    "author" : "Michael T. Goodrich, Roberto Tamassia, Michael H Goldwasser",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780471383673",
+    "title" : "Data structures and algorithms in Java",
+    "author" : "Michael T. Goodrich, Roberto Tamassia",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781118771334",
+    "title" : "Data Structures and Algorithms in Java",
+    "author" : "Michael T. Goodrich, Roberto Tamassia, Michael H Goldwasser",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780534375973",
+    "title" : "Data Structures and Algorithms in C++",
+    "author" : "Adam Drozdek",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780534949747",
+    "title" : "Data structures and algorithms in C++",
+    "author" : "Adam Drozdek",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0672324539",
+    "title" : "Data Structures and Algorithms in Java",
+    "author" : "Robert Lafore",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0201000237",
+    "title" : "Data Structures and Algorithms (Addison-Wesley Series in Computer Science and Information Pr)",
+    "author" : "Alfred Aho",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1449373968",
+    "title" : "Data Structures And Algorithms With Javascript",
+    "author" : "Michael McMillan",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9788126562176",
+    "title" : "Data Structures and Algorithms in Python",
+    "author" : "WILEY INDIA",
+    "source" : "local",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q022",
+  "query" : "refactoring improving the design of existing code",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "B0GSVD2JFS",
+    "title" : "Clean Code: Refactoring, Patterns, Testen und Techniken für sauberen Code - Deutsche Ausgabe (German Edition)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B00MIF2ANK",
+    "title" : "Clean Code - Refactoring, Patterns, Testen und Techniken für: Deutsche Ausgabe (German Edition)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0470858923",
+    "title" : "Refactoring in large software projects",
+    "author" : "Martin Lippert, Stephen Roock",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0321603508",
+    "title" : "Refactoring",
+    "author" : "Jay Fields",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0128013974",
+    "title" : "Refactoring for Software Design Smells",
+    "author" : "Girish Suryanarayana, Ganesh Samarthyam, Tushar Sharma",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0321213351",
+    "title" : "Refactoring to Patterns",
+    "author" : "Joshua Kerievsky",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780321213358",
+    "title" : "Refactoring to patterns",
+    "author" : "Joshua Kerievsky",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780321630179",
+    "title" : "Refactoring Databases",
+    "author" : "Scott W. Ambler, Pramod Sadalage",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780321109293",
+    "title" : "Refactoring workbook",
+    "author" : "William C. Wake",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Refactoring UI",
+    "author" : "Adam Wathan, Steve Schoger",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780321552044",
+    "title" : "Refactoring HTML",
+    "author" : "Elliotte Rusty Harold",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9798986326009",
+    "title" : "Refactoring to Services",
+    "author" : "Skylar Watson",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B0D8L4WWF2",
+    "title" : "Refactoring with C++: Explore modern ways of developing maintainable and efficient applications",
+    "author" : "Dmitry Danilov",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B08L5PBTTV",
+    "title" : "Refactoring at Scale: Regaining Control of Your Codebase",
+    "author" : "Maude Lemaire",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0201485672",
+    "title" : "Refactoring: Improving the Design of Existing Code (Addison-wesley Object Technology Series)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0321213351",
+    "title" : "Refactoring to Patterns",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0134757599",
+    "title" : "Refactoring: Improving the Design of Existing Code (2nd Edition) (Addison-Wesley Signature Series (Fowler))",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B06XK1V629",
+    "title" : "Refactoring JavaScript: Turning Bad Code Into Good Code",
+    "author" : "Evan Burchard",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1835089984",
+    "title" : "Refactoring with C#: Safely improve .NET applications and pay down technical debt with Visual Studio, .NET 8, and C# 12",
+    "author" : "Matt Eland",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B001QAP36E",
+    "title" : "Refactoring Databases: Evolutionary Database Design (Addison-Wesley Signature Series (Fowler))",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q023",
+  "query" : "python machine learning",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "1119545633",
+    "title" : "Python Machine Learning",
+    "author" : "Wei-Meng Lee",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1801098018",
+    "title" : "Python Machine Learning",
+    "author" : "Tony F. Charles",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781783555130",
+    "title" : "Python machine learning",
+    "author" : "Sebastian Raschka",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798362721305",
+    "title" : "Python Machine Learning for Beginners",
+    "author" : "Noah George",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798621456092",
+    "title" : "Python Machine Learning for Beginners",
+    "author" : "Ken Douglas",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1783555130",
+    "title" : "Python Machine Learning, 1st Edition",
+    "author" : "Sebastian Raschka",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781725929982",
+    "title" : "Python machine learning from scratch",
+    "author" : "Jonathan Adam",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B084LR1Z69",
+    "title" : "Python Machine Learning: Learn Python in a Week and Master It. An Hands-On Introduction to Artificial Intelligence Coding, a Project-Based Guide with Practical Exercises (7 Days Crash Course, Book 2)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1835085628",
+    "title" : "Python Machine Learning By Example: Unlock machine learning best practices with real-world use cases",
+    "author" : "Yuxi (Hayden) Liu",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1787125939",
+    "title" : "Python Machine Learning - Second Edition: Machine Learning and Deep Learning with Python, scikit-learn, and TensorFlow",
+    "author" : "Sebastian Raschka, Vahid Mirjalili",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1789955750",
+    "title" : "Python Machine Learning: Machine Learning and Deep Learning with Python, scikit-learn, and TensorFlow 2, 3rd Edition",
+    "author" : "Raschka , Sebastian , et al.",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798727978429",
+    "title" : "Python Machine Learning : Scikit-Learn Tutorial",
+    "author" : "Danilo Stannard",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8126579900",
+    "title" : "Machine Learning using Python",
+    "author" : "Manaranjan Pradhan and U Dinesh Kumar",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781686658495",
+    "title" : "Machine Learning with Python",
+    "author" : "Oliver Theobald",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8850335245",
+    "title" : "MACHINE LEARNING CON PYTHON",
+    "author" : "Sebastian Raschka, Vahid Mirjalili",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1078103453",
+    "title" : "Machine Learning Python",
+    "author" : "Nexcod Publishing",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1449369413",
+    "title" : "Introduction to Machine Learning with Python",
+    "author" : "Andreas C. Mueller, Sarah Guido",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B07WN1TV57",
+    "title" : "Machine Learning with Python: A Practical Beginners’ Guide (Learn Machine Learning for Beginners Book 2)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B08B14JHTL",
+    "title" : "Machine Learning with Python: The Absolute Guide for Beginner's and Faster Way To Learn python machine learning (Intermediate, Advanced, To Expert Concepts)",
+    "author" : "Steven Samelson",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B09BNYDH5F",
+    "title" : "Machine Learning With Python For Beginners: A Step-By-Step Guide with Hands-On Projects (Learn Coding Fast with Hands-On Project Book 7)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q024",
+  "query" : "java concurrency in practice",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "N/A",
+    "title" : "Java concurrency in practice",
+    "author" : "Brian Gomez",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9788131713396",
+    "title" : "Java Concurrency in Practice",
+    "author" : "Brian Goetz, Tim Peierls, Joshua Bloch and Joseph Bowbeer",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9332576521",
+    "title" : "Java Concurrency In Practice",
+    "author" : "Brian F. Goetz",
+    "source" : "open_library",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q025",
+  "query" : "database systems design",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9781285196145",
+    "title" : "Database Systems Design Implementation And Management",
+    "author" : "Carlos Coronel",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1305627482",
+    "title" : "Database Systems: Design, Implementation, & Management",
+    "author" : "Carlos Coronel, Steven Morris",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0760010900",
+    "title" : "Database Systems Design, Implementation, and Management",
+    "author" : "Peter Rob",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1337688827",
+    "title" : "Database Systems Design, Implementation, and Management, Loose-Leaf Version",
+    "author" : "Carlos Coronel, Steven Morris",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781111969608",
+    "title" : "Database Systems: Design, Implementation, and Management (with Premium WebSite Printed Access Card and Essential Textbook Resources Printed Access Card)",
+    "author" : "Carlos Coronel, Steven Morris, Peter Rob",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780735606340",
+    "title" : "Designing relational database systems",
+    "author" : "Rebecca Riordan",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Systems design in a database environment",
+    "author" : "Ken S. Brathwaite",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780877091158",
+    "title" : "Database systems management and design",
+    "author" : "Philip J. Pratt, Joseph J. Adamski",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1292061189",
+    "title" : "Database Systems - A Practical Approach to Design, Implementation, and Management",
+    "author" : "Thomas M. Connolly",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780749220259",
+    "title" : "Using Database Management Systems / Database Design and Use",
+    "author" : "M. Newton",
+    "source" : "open_library",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q026",
+  "query" : "computer networks",
+  "group" : "C",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9780131756052",
+    "title" : "Computer networks",
+    "author" : "Uyless Black",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "3319194194",
+    "title" : "Computer Networks",
+    "author" : "Andrzej Kwiecien, Piotr Gaj, Piotr Stera",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "013123627X",
+    "title" : "Computer networks and internets",
+    "author" : "Douglas E. Comer, Douglas E Comer, Ralph E. Droms",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0357504402",
+    "title" : "Data Communication and Computer Networks",
+    "author" : "Jill West",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0131389106",
+    "title" : "Computer and Communication Networks",
+    "author" : "Nader F. Mir",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780619015299",
+    "title" : "Data Communications and Computer Networks",
+    "author" : "Curt M. White",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780201403619",
+    "title" : "Data communications, computer networks, and open systems",
+    "author" : "Fred Halsall",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "8131790541",
+    "title" : "Computer networking",
+    "author" : "James F. Kurose, Keith W. Ross",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1292153598",
+    "title" : "Computer Networking",
+    "author" : "James F. Kurose, Keith W. Ross",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1118602005",
+    "title" : "Computing networks",
+    "author" : "Pascale Vicat-Blanc",
+    "source" : "open_library",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q027",
+  "query" : "robert martin clean code",
+  "group" : "D",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9780135398579",
+    "title" : "Clean Code",
+    "author" : "Robert Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "6044013103",
+    "title" : "Clean Code",
+    "author" : "Robert Cecil Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780132911221",
+    "title" : "Robert C. Martin Clean Code Collection (Collection)",
+    "author" : "Robert C. Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0132928477",
+    "title" : "The Robert C. Martin Clean Code Collection (Collection)",
+    "author" : "Robert Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "7115216878",
+    "title" : "code clean of the Road(Chinese Edition)",
+    "author" : "( MEI )Robert C. Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780132350884",
+    "title" : "Clean Code",
+    "author" : "Robert C. Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0134494326",
+    "title" : "Clean Architecture",
+    "author" : "Robert C. Martin",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "013578199X",
+    "title" : "Clean Agile",
+    "author" : "Robert C. Martin",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B00666M59G",
+    "title" : "The Robert C. Martin Clean Code Collection (Collection) (Robert C. Martin Series)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0135398576",
+    "title" : "Clean Code: A Handbook of Agile Software Craftsmanship (Robert C. Martin Series)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "013691571X",
+    "title" : "Clean Craftsmanship: Disciplines, Standards, and Ethics (Robert C. Martin Series)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798330019014",
+    "title" : "Summary of Robert C. Martin's Clean Architecture",
+    "author" : "Irb Media",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0134494164",
+    "title" : "Clean Architecture: A Craftsman's Guide to Software Structure and Design (Robert C. Martin Series)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "8131747220",
+    "title" : "Clean Code",
+    "author" : "Martin",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781718502185",
+    "title" : "Art of Clean Code",
+    "author" : "Christian Mayer",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1718502184",
+    "title" : "The Art of Clean Code: Best Practices to Eliminate Complexity and Simplify Your Life",
+    "author" : "Christian Mayer",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1838982973",
+    "title" : "Clean Code in C#",
+    "author" : "Jason Alls",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "B08X7MNTCX",
+    "title" : "The Clean Coder: A Code of Conduct for Professional Programmers",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781789957297",
+    "title" : "Clean Code in JavaScript",
+    "author" : "James Padolsey",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "B0DVLRCQ3H",
+    "title" : "Clean Apex Code: Software Design for Salesforce Developers",
+    "author" : "Pablo Gonzalez",
+    "source" : "local",
+    "relevance" : "1"
+  } ]
+}, {
+  "query_id" : "Q028",
+  "query" : "martin fowler refactoring",
+  "group" : "D",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "B0GSVD2JFS",
+    "title" : "Clean Code: Refactoring, Patterns, Testen und Techniken für sauberen Code - Deutsche Ausgabe (German Edition)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "B00MIF2ANK",
+    "title" : "Clean Code - Refactoring, Patterns, Testen und Techniken für: Deutsche Ausgabe (German Edition)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "0470858923",
+    "title" : "Refactoring in large software projects",
+    "author" : "Martin Lippert, Stephen Roock",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "0321603508",
+    "title" : "Refactoring",
+    "author" : "Jay Fields",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "0128013974",
+    "title" : "Refactoring for Software Design Smells",
+    "author" : "Girish Suryanarayana, Ganesh Samarthyam, Tushar Sharma",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0321213351",
+    "title" : "Refactoring to Patterns",
+    "author" : "Joshua Kerievsky",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780321213358",
+    "title" : "Refactoring to patterns",
+    "author" : "Joshua Kerievsky",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780321630179",
+    "title" : "Refactoring Databases",
+    "author" : "Scott W. Ambler, Pramod Sadalage",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9780321109293",
+    "title" : "Refactoring workbook",
+    "author" : "William C. Wake",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Refactoring UI",
+    "author" : "Adam Wathan, Steve Schoger",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780321552044",
+    "title" : "Refactoring HTML",
+    "author" : "Elliotte Rusty Harold",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9798986326009",
+    "title" : "Refactoring to Services",
+    "author" : "Skylar Watson",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B0D8L4WWF2",
+    "title" : "Refactoring with C++: Explore modern ways of developing maintainable and efficient applications",
+    "author" : "Dmitry Danilov",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B08L5PBTTV",
+    "title" : "Refactoring at Scale: Regaining Control of Your Codebase",
+    "author" : "Maude Lemaire",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0201485672",
+    "title" : "Refactoring: Improving the Design of Existing Code (Addison-wesley Object Technology Series)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0321213351",
+    "title" : "Refactoring to Patterns",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0134757599",
+    "title" : "Refactoring: Improving the Design of Existing Code (2nd Edition) (Addison-Wesley Signature Series (Fowler))",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B06XK1V629",
+    "title" : "Refactoring JavaScript: Turning Bad Code Into Good Code",
+    "author" : "Evan Burchard",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1835089984",
+    "title" : "Refactoring with C#: Safely improve .NET applications and pay down technical debt with Visual Studio, .NET 8, and C# 12",
+    "author" : "Matt Eland",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B001QAP36E",
+    "title" : "Refactoring Databases: Evolutionary Database Design (Addison-Wesley Signature Series (Fowler))",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q029",
+  "query" : "donald knuth algorithms",
+  "group" : "D",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "0133992314",
+    "title" : "MMIX Supplement, The: Supplement to The Art of Computer Programming Volumes 1, 2, 3 by Donald E. Knuth",
+    "author" : "Martin Ruckert",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "0201896834",
+    "title" : "The Art of Computer Programming: Vol 1. Fundamental Algorithms. 3rd Ed: Fundamental algorithms",
+    "author" : "Donald Ervin Knuth",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0201896834",
+    "title" : "The art of computer programming : [the classic work newly updated and revised]. 1. Fundamental algorithms : [the classic work newly uptaded and revised]",
+    "author" : "Donald Ervin Knuth",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "4048694022",
+    "title" : "The Art of Computer Programming Volume 1 Fundamental Algorithms Third Edition 日本語版",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0201896834",
+    "title" : "The Art of Computer Programming, Vol. 1: Fundamental Algorithms, 3rd Edition",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B07NCCJ52K",
+    "title" : "The Art of Computer Programming THREE VOLUMES 1 thru 3 (Seminumerical Algorithms, Sorting and Searching, Fundamental Algorithms) 2nd Ed.",
+    "author" : "Donald E. Knuth",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0201038048",
+    "title" : "Art of Computer Programming, The: Combinatorial Algorithms, Volume 4A, Part 1",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B0015XDFIA",
+    "title" : "The Art of Computer Programming. Vol. 1/Fundamental Algorithms. Vol. 2/Seminumerical Algorithms. Vol. 3/Sorting and Searching (3 Vol. Complete Set)",
+    "author" : "Donald E Knuth",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9783540760474",
+    "title" : "Data structures and algorithms",
+    "author" : "Iain T. Adamson",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1774697661",
+    "title" : "Data Structures and Algorithms",
+    "author" : "Shubham Gupta",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0615459811",
+    "title" : "Data Structures and Algorithms Made Easy",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9788193245279",
+    "title" : "Data Structures and Algorithms Made Easy: Data Structures and Algorithmic Puzzles, Fifth Edition",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1468101277",
+    "title" : "Data Structures and Algorithms Made Easy in Java",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781118549186",
+    "title" : "Data Structures and Algorithms in Python",
+    "author" : "Michael T. Goodrich, Roberto Tamassia, Michael H Goldwasser",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780471383673",
+    "title" : "Data structures and algorithms in Java",
+    "author" : "Michael T. Goodrich, Roberto Tamassia",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1449373968",
+    "title" : "Data Structures And Algorithms With Javascript",
+    "author" : "Michael McMillan",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0470415568",
+    "title" : "Data structures and algorithms in C++",
+    "author" : "Michael T. Goodrich",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0470383275",
+    "title" : "Data Structures and Algorithms in C++",
+    "author" : "Michael T. Goodrich , Roberto Tamassia, et al.",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1118290275",
+    "title" : "Data Structures and Algorithms in Python",
+    "author" : "Michael T. Goodrich , Roberto Tamassia , et al.",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "819324527X",
+    "title" : "Data Structures and Algorithms Made Easy: Data Structures and Algorithmic Puzzles",
+    "author" : "Narasimha Karumanchi",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q030",
+  "query" : "andrew ng machine learning",
+  "group" : "D",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "100086717X",
+    "title" : "Machine Learning",
+    "author" : "T V Geetha, S Sendhilkumar",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "Machine Learning",
+    "author" : "Claude Sammut, Achim Günther Hoffmann, Achim Hoffmann",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1260456854",
+    "title" : "Applied Machine Learning",
+    "author" : "M. Gopal",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1788621425",
+    "title" : "Machine Learning for Mobile",
+    "author" : "Revathi Gopalakrishnan, Avinash Venkateswarlu",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1119602912",
+    "title" : "Machine Learning for iOS Developers",
+    "author" : "Abhishek Mishra",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "2832511910",
+    "title" : "Neurorobotics explores machine learning",
+    "author" : "Fei Chen, Jose De Jesus Rubio, Mu-Yen Chen",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "Unknown",
+    "title" : "AWS certification guide - AWS Certified Machine Learning - Specialty",
+    "author" : "Cybellium",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1439839433",
+    "title" : "Data Mining and Machine Learning in Cybersecurity",
+    "author" : "Sumeet Dua, Xian Du",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1000792269",
+    "title" : "An Introduction to Electronic Warfare; from the First Jamming to Machine Learning Techniques",
+    "author" : "Chi-Hao Cheng, James Tsui",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "8126578513",
+    "title" : "Machine Learning",
+    "author" : "Vincy Joseph Anuradha Srinivasaraghavan",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780262337588",
+    "title" : "Machine learning",
+    "author" : "Ethem Alpaydin",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781783555130",
+    "title" : "Python machine learning",
+    "author" : "Sebastian Raschka",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781549617218",
+    "title" : "Machine Learning For Absolute Beginners",
+    "author" : "Oliver Theobald",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1119724066",
+    "title" : "Machine Learning For Dummies",
+    "author" : "John Paul Mueller, Luca Massaron",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781736049129",
+    "title" : "Machine Learning System Design Interview",
+    "author" : "Ali Aminian, Alex Xu",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1801819319",
+    "title" : "Machine Learning with Pytorch and Scikit-Learn",
+    "author" : "Sebastian Raschka, Yuxi (Hayden) Liu, Vahid Mirjalili, Dmytro Dzhulgakov",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781839216787",
+    "title" : "Machine Learning for Algorithmic Trading",
+    "author" : "Stefan Jansen",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "026201243X",
+    "title" : "Introduction to machine learning",
+    "author" : "Ethem Alpaydin",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1449369413",
+    "title" : "Introduction to Machine Learning with Python",
+    "author" : "Andreas C. Mueller, Sarah Guido",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B08RR7GC3C",
+    "title" : "Machine Learning for Absolute Beginners: A Plain English Introduction (Third Edition) (Learn Machine Learning for Beginners)",
+    "author" : "N/A",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q031",
+  "query" : "bjarne stroustrup c++",
+  "group" : "D",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "0321958322",
+    "title" : "C++ Programming Language, The",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0201700735",
+    "title" : "The C++ Programming Language: Special Edition (3rd Edition)",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0133522857",
+    "title" : "The C++ Programming Language",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "N/A",
+    "title" : "C++ programming language-reference manual",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "382731660X",
+    "title" : "The C++ Programming Language",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0134998030",
+    "title" : "A Tour of C++",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0201543303",
+    "title" : "Design and Evolution of C++, The",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0135229472",
+    "title" : "The Design and Evolution of C++",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9356060134",
+    "title" : "Pearson C++ Programming Language",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "B00C01RB2M",
+    "title" : "Programmation: Principes et pratique avec C++ de Bjarne Stroustrup (2012)",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0321543726",
+    "title" : "Programming: Principles and Practice Using C++",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0138308683",
+    "title" : "Programming: Principles and Practice Using C++ (C++ In-depth)",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0321992784",
+    "title" : "Programming: Principles and Practice Using C++ (2nd Edition)",
+    "author" : "Bjarne Stroustrup",
+    "source" : "local",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9788131705773",
+    "title" : "Object-Oriented Programming with C++",
+    "author" : "Mahesh Bhave, Sunil Patekar",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1447102894",
+    "title" : "An Introduction to Object-Oriented Programming in C++",
+    "author" : "Graham M. Seed",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Beginning Visual C++ 6",
+    "author" : "By Horton, Ivor",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9364924819",
+    "title" : "Object-Oriented Programming with C++",
+    "author" : "Mrs.Jayamala R, Mr.C.Sriram, Mr.B.Anbarasu, Mrs.Buvaneswari P",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "N/A",
+    "title" : "Teach Yourself Borland C++ Builder in 14 Days",
+    "author" : "By Reisdorph, Kent",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9780201563658",
+    "title" : "C++ programming style",
+    "author" : "Tom Cargill",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9780071072830",
+    "title" : "Object-oriented Programming with C++",
+    "author" : "E. Balagurusamy",
+    "source" : "local",
+    "relevance" : "1"
+  } ]
+}, {
+  "query_id" : "Q032",
+  "query" : "scott meyers effective c++",
+  "group" : "D",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "N/A",
+    "title" : "Effective C++: 50 Specific Ways to Improve Your Programs and Designs",
+    "author" : "By Meyers, Scott",
+    "source" : "local",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q033",
+  "query" : "gang of four design patterns",
+  "group" : "D",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9798755588317",
+    "title" : "Gang of Four Design Patterns Simplified",
+    "author" : "Vijay Raja",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781786461728",
+    "title" : "Angular Design Patterns: Implement the Gang of Four patterns in your apps with Angular",
+    "author" : "Mathieu Nayrolles",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn": "0201633612",
+    "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+    "author": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+    "source": "manual",
+    "relevance": "2"
+  }, {
+      "isbn": "9780201633610",
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "author": "Gang of Four",
+      "source": "manual",
+      "relevance": "2"
+  } ]
+}, {
+  "query_id" : "Q034",
+  "query" : "kernighan ritchie c programming",
+  "group" : "D",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9688802050",
+    "title" : "The C Programming Language",
+    "author" : "Brian W. Kernighan, Dennis M. Ritchie",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9357760121",
+    "title" : "Programming for Problem Solving (C Programming)",
+    "author" : "Mrs.M.Lavanya",
+    "source" : "local",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q035",
+  "query" : "python 3",
+  "group" : "E",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "6052118067",
+    "title" : "Python 3",
+    "author" : "Onur Sevli",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1430216670",
+    "title" : "Python 3 for absolute beginners",
+    "author" : "Tim Hall",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1393986870",
+    "title" : "Python 3 Programming",
+    "author" : "Timothy C. Needham",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781849511261",
+    "title" : "Python 3 object oriented programming",
+    "author" : "Dusty Phillips",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798663340946",
+    "title" : "Learn Python-3",
+    "author" : "Hasanraza ANSARI",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1430224150",
+    "title" : "Dive into Python 3",
+    "author" : "Mark Pilgrim",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781501522093",
+    "title" : "Beginning Python 3 with Claude 3",
+    "author" : "Oswald Campesato",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780321680563",
+    "title" : "Programming in Python 3",
+    "author" : "Mark Summerfield",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798564078764",
+    "title" : "Fácil Aprendizagem Python 3",
+    "author" : "yang hu",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1590282752",
+    "title" : "Python Programming: An Introduction to Computer Science, 3rd Ed.",
+    "author" : "John Zelle",
+    "source" : "open_library",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q036",
+  "query" : "java 17",
+  "group" : "E",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "1484270797",
+    "title" : "Java 17 for Absolute Beginners",
+    "author" : "Iuliana Cosmina",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9788418971372",
+    "title" : "Java 17 Programación Avanzada",
+    "author" : "José María Vegas Gertrudix",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1484273702",
+    "title" : "Java 17 Quick Syntax Reference",
+    "author" : "Mikael Olsson",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781484279625",
+    "title" : "Java 17 Recipes",
+    "author" : "Josh Juneau, Luciano Manelli",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1484271343",
+    "title" : "More Java 17",
+    "author" : "Kishori Sharan, Peter Späth",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1484272676",
+    "title" : "Definitive Guide to Modern Java Clients with JavaFX 17",
+    "author" : "Stephen Chin, Johan Vos, James Weaver, Gail Anderson, Paul Anderson",
+    "source" : "open_library",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1803245735",
+    "title" : "Learn Java 17 Programming",
+    "author" : "Nick Samoylov",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1484273060",
+    "title" : "Beginning Java 17 Fundamentals",
+    "author" : "Kishori Sharan, Adam L. Davis",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0137993641",
+    "title" : "OCP Oracle Certified Professional Java SE 17 Developer (1Z0-829) Programmer's Guide",
+    "author" : "Khalid Mughal, Vasily Strelnikov",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0135446031",
+    "title" : "OCP Oracle Certified Professional Java SE 21 Developer (Exam 1Z0-830) Java SE 17 Developer (Exam 1Z0-829) Programmer's Guide",
+    "author" : "Khalid Mughal, Vasily Strelnikov",
+    "source" : "open_library",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q037",
+  "query" : "spring boot 3",
+  "group" : "E",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "1493224751",
+    "title" : "Spring Boot 3 and Spring Framework 6",
+    "author" : "Christian Ullenboom",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798868801129",
+    "title" : "Spring Boot 3 Recipes",
+    "author" : "Marten Deinum",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1484292936",
+    "title" : "Pro Spring Boot 3",
+    "author" : "Felipe Gutierrez",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781484287910",
+    "title" : "Beginning Spring Boot 3",
+    "author" : "Siva Prasad Reddy Katamreddy, Sai Subramanyam Upadhyayula",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798643893974",
+    "title" : "Hacking with Spring Boot 2. 3",
+    "author" : "Greg Turnquist",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1484297563",
+    "title" : "Learn Microservices with Spring Boot 3",
+    "author" : "Moisés Macero García, Tarun Telang",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1803244569",
+    "title" : "Modern API Development with Spring 6 and Spring Boot 3",
+    "author" : "Sourabh Sharma",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781835089491",
+    "title" : "Spring Boot 3.0 Cookbook",
+    "author" : "Felip Miguel Puig",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798868811302",
+    "title" : "Pro Spring Boot 3 with Kotlin",
+    "author" : "Peter Späth, Felipe Gutierrez",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781803249896",
+    "title" : "Learning Spring Boot 3. 0",
+    "author" : "Greg L. Turnquist, Dave Syer, Mark Heckler, Josh Long",
+    "source" : "open_library",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q038",
+  "query" : "react 18",
+  "group" : "E",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "180324660X",
+    "title" : "React 18 Design Patterns and Best Practices, 4e",
+    "author" : "Carlos Santana Roldán",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1803233109",
+    "title" : "React 18 Design Patterns and Best Practices",
+    "author" : "Carlos Santana Roldan",
+    "source" : "open_library",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q039",
+  "query" : "angular 16",
+  "group" : "E",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "1638354456",
+    "title" : "Pro Angular 16",
+    "author" : "Adam Freeman",
+    "source" : "open_library",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q040",
+  "query" : "python 3 machine learning",
+  "group" : "E",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9781683924951",
+    "title" : "Python 3 for Machine Learning",
+    "author" : "Oswald Campesato",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781501520112",
+    "title" : "Python 3 and Machine Learning Using ChatGPT / GPT-4",
+    "author" : "Oswald Campesato",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798627142432",
+    "title" : "Machine Learning with Python : 3 in 1",
+    "author" : "Alexander Cane",
+    "source" : "open_library",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781788623223",
+    "title" : "Building Machine Learning Systems with Python: Explore machine learning and deep learning techniques for building intelligent systems using scikit-learn and TensorFlow, 3rd Edition",
+    "author" : "Luis Pedro Coelho, Willi Richert, Matthieu Brucher",
+    "source" : "open_library",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781708413026",
+    "title" : "Machine Learning with Python : 3 Books in 1",
+    "author" : "Travis Booth",
+    "source" : "open_library",
+    "relevance" : "1"
+  } ]
+}, {
+  "query_id" : "Q041",
+  "query" : "learn python",
+  "group" : "F",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "Unknown",
+    "title" : "Learn Python",
+    "author" : "Damon Parker",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B0DC6DYPV2",
+    "title" : "Learn Python Programming: A comprehensive, up-to-date, and definitive guide to learning Python",
+    "author" : "Fabrizio Romano, Heinrich Kruger",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "B088TQSJYW",
+    "title" : "Learn Python Fast: 2 Books in 1: Python Machine Learning and Data Science. The complete starter guide for total beginners + practical exercises",
+    "author" : "Computer Programming Academy",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1977070973",
+    "title" : "Learn Python for Web Application Development",
+    "author" : "R. Dharani",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798663340946",
+    "title" : "Learn Python-3",
+    "author" : "Hasanraza ANSARI",
+    "source" : "local",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9798362721305",
+    "title" : "Python Machine Learning for Beginners",
+    "author" : "Noah George",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1119545633",
+    "title" : "Python Machine Learning",
+    "author" : "Wei-Meng Lee",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1783555130",
+    "title" : "Python Machine Learning, 1st Edition",
+    "author" : "Sebastian Raschka",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781686658495",
+    "title" : "Machine Learning with Python",
+    "author" : "Oliver Theobald",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "8850335245",
+    "title" : "MACHINE LEARNING CON PYTHON",
+    "author" : "Sebastian Raschka, Vahid Mirjalili",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "1801098018",
+    "title" : "Python Machine Learning",
+    "author" : "Tony F. Charles",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9798621456092",
+    "title" : "Python Machine Learning for Beginners",
+    "author" : "Ken Douglas",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9798627142432",
+    "title" : "Machine Learning with Python : 3 in 1",
+    "author" : "Alexander Cane",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781683924951",
+    "title" : "Python 3 for Machine Learning",
+    "author" : "Oswald Campesato",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781725929982",
+    "title" : "Python machine learning from scratch",
+    "author" : "Jonathan Adam",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "8126579900",
+    "title" : "Machine Learning using Python",
+    "author" : "Manaranjan Pradhan and U Dinesh Kumar",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781708413026",
+    "title" : "Machine Learning with Python : 3 Books in 1",
+    "author" : "Travis Booth",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781638352044",
+    "title" : "Deep Learning with Python",
+    "author" : "Francois Chollet",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781783555130",
+    "title" : "Python machine learning",
+    "author" : "Sebastian Raschka",
+    "source" : "local",
+    "relevance" : "1"
+  }, {
+    "isbn" : "9781617296864",
+    "title" : "Deep Learning with Python, Second Edition",
+    "author" : "François Chollet",
+    "source" : "local",
+    "relevance" : "1"
+  } ]
+}, {
+  "query_id" : "Q042",
+  "query" : "best java book",
+  "group" : "F",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9781475169171",
+    "title" : "Java Game Programming Book",
+    "author" : "Michael Curry",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9781530948208",
+    "title" : "Another Introduction to Programming with Java Book",
+    "author" : "Tim Talbot",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1566047668",
+    "title" : "Official Netscape Java 1.1 programming book",
+    "author" : "Daniel I. Joshi",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9788177226249",
+    "title" : "Java Server Programming Black Book, J2EE 1.4 ed, w/CD",
+    "author" : "SOFTWARE TEAM DREAMTECH",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9798408135820",
+    "title" : "Zero to Mastery in Java Programming- No. 1 Java Book for Beginners, This Amazing Java Book Covers a-Z about Programming in Java, Also Comes with Java Tricks You Should Definietly Know, Latest Edition",
+    "author" : "Vei Publishing, Rajiv Jain",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1108910076",
+    "title" : "Cambridge IGCSE(tm) and o Level Computer Science Programming Book for Java with Digital Access (2 Years)",
+    "author" : "Dave Duddell",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "0131021494",
+    "title" : "Introduction to Java Programming with JBuilder 4 (Book with 2 CD-ROMs)",
+    "author" : "Y. Daniel Liang",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780763724634",
+    "title" : "A Laboratory Course for Programming in Java (Jones and Bartlett Books in Computer Science.) (Jones and Bartlett Books in Computer Science.)",
+    "author" : "Nell B. Dale",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1118769953",
+    "title" : "Beginning Java Programming Coding Skills Kit (InnerWorkings Software + Wrox Book)",
+    "author" : "Michael Ernest",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "1886801916",
+    "title" : "Graphics Programming With Java Second Edition/Book and Cd-Rom (Graphics Series)",
+    "author" : "Roger T. Stevens",
+    "source" : "open_library",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q043",
+  "query" : "programming",
+  "group" : "F",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "9780937175644",
+    "title" : "Programming Perl",
+    "author" : "Larry Wall, Tom Christiansen, Jon Orwant, Christiansen, WALL",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1259004619",
+    "title" : "Programming in ANSI C",
+    "author" : "E. Balagurusamy",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780134498034",
+    "title" : "Programming Pearls",
+    "author" : "Jon Bentley",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9789353162344",
+    "title" : "Programming with Java",
+    "author" : "E. Balagurusamy",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0596529422",
+    "title" : "Programming Python",
+    "author" : "Mark Lutz",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781418836405",
+    "title" : "C++ Programming",
+    "author" : "D. S. Malik",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0393979504",
+    "title" : "C programming",
+    "author" : "K. N. King",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0201896850",
+    "title" : "The art of computer programming",
+    "author" : "Donald Knuth",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9780131158177",
+    "title" : "The C Programming Language",
+    "author" : "Brian W. Kernighan, Dennis MacAlistair Ritchie",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0321563840",
+    "title" : "The C++ programming language",
+    "author" : "Bjarne Stroustrup",
+    "source" : "open_library",
+    "relevance" : "3"
+  } ]
+}, {
+  "query_id" : "Q044",
+  "query" : "head first java",
+  "group" : "F",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "N/A",
+    "title" : "Java Head",
+    "author" : "Joseph Hergesheimer",
+    "source" : "open_library",
+    "relevance" : "2"
+  }, {
+    "isbn" : "9780596009205",
+    "title" : "Head first Java",
+    "author" : "Kathy Sierra, Bert Bates",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1449331440",
+    "title" : "Head First Java",
+    "author" : "Kathy Sierra, Bert Bates",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0006133959",
+    "title" : "South by Java Head",
+    "author" : "Alistair MacLean",
+    "source" : "open_library",
+    "relevance" : "2"
+  } ]
+}, {
+  "query_id" : "Q045",
+  "query" : "algorithms data structure python",
+  "group" : "F",
+  "relevant_books" : [ ],
+  "candidates" : [ {
+    "isbn" : "150237871X",
+    "title" : "Algorithms & data structures in Python",
+    "author" : "Srinivasan Jagannathan",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781836208549",
+    "title" : "Algorithms and Data Structures with Python",
+    "author" : "Cuantum Technologies LLC",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0470618299",
+    "title" : "Data structures and algorithms using Python",
+    "author" : "Rance D. Necaise",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "100930190X",
+    "title" : "Data Structures and Algorithms Using Python",
+    "author" : "Subrata Saha",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9783319130729",
+    "title" : "Data Structures and Algorithms with Python",
+    "author" : "Kent D. D. Lee, Steve Hubbard",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1691372374",
+    "title" : "Data Structures and Algorithms in Python",
+    "author" : "D. S. Publishing",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "9781788991933",
+    "title" : "Hands-On Data Structures and Algorithms with Python",
+    "author" : "Basant Agarwal",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "0134855981",
+    "title" : "Data Structures and Algorithms in Python - Example Code",
+    "author" : "Robert Lafore, Alan Broder, John Canning",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1098963237",
+    "title" : "Problem Solving in Data Structures & Algorithms Using Python",
+    "author" : "Hemant Jain",
+    "source" : "open_library",
+    "relevance" : "3"
+  }, {
+    "isbn" : "1668471027",
+    "title" : "Advanced Applications of Python Data Structures and Algorithms",
+    "author" : "Mohammad Gouse Galety, Arul Kumar Natarajan, A. V. Sriharsha",
+    "source" : "open_library",
+    "relevance" : "3"
+  } ]
+} ]

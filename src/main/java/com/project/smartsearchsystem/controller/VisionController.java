@@ -5,6 +5,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Arrays;
 import java.util.List;
@@ -13,6 +15,7 @@ import java.util.List;
 @RequestMapping("/api/vision")
 @CrossOrigin(origins = "http://localhost:5173")
 public class VisionController {
+    private static final Logger log = LoggerFactory.getLogger(VisionController.class);
     @Autowired
     private VisionService visionService;
 
@@ -52,7 +55,7 @@ public class VisionController {
             return ResponseEntity.ok(extractedText);
 
         } catch (Exception e) {
-            System.err.println("Vision API Error: " + e.getMessage());
+            log.error("Vision API request failed", e);
             return ResponseEntity.status(500).body("Error analyzing image.");
         }
     }

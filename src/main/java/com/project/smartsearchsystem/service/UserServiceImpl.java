@@ -20,12 +20,15 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.CompletableFuture;
 
 @Service
 @Transactional
 public class UserServiceImpl implements UserService {
+    private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
 
     @Autowired
     private UserRepository userRepository;
@@ -111,10 +114,10 @@ public class UserServiceImpl implements UserService {
                 if (user != null) {
                     SearchHistory history = new SearchHistory(user.getId(), query);
                     historyRepository.save(history);
-                    System.out.println("Background Task: Saved '" + query + "' to history for user " + username);
+                    log.debug("Search history saved asynchronously for username={}, queryLength={}", username, query == null ? 0 : query.length());
                 }
             } catch (Exception e) {
-                System.err.println("Failed to save search history: " + e.getMessage());
+                log.warn("Failed to save search history asynchronously for username={}", username, e);
             }
         });
     }

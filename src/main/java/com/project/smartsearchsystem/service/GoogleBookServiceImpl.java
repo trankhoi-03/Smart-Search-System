@@ -9,6 +9,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -18,6 +20,7 @@ import java.util.List;
 @Service
 @Transactional
 public class GoogleBookServiceImpl implements GoogleBookService {
+    private static final Logger log = LoggerFactory.getLogger(GoogleBookServiceImpl.class);
     private final RestTemplate restTemplate = new RestTemplate();
     private static final String GOOGLE_BOOKS_API = "https://www.googleapis.com/books/v1/volumes?q=";
 
@@ -30,7 +33,7 @@ public class GoogleBookServiceImpl implements GoogleBookService {
             String modifiedQuery = URLEncoder.encode(cleaned, StandardCharsets.UTF_8);
             String requestUrl = GOOGLE_BOOKS_API + modifiedQuery.replace(" ", "+") + "&maxResults=10";
 
-            System.out.println("🔗 [GOOGLE BOOKS] REQUEST URL: " + requestUrl);
+            log.debug("Google Books request prepared");
 
             ResponseEntity<String> response = restTemplate.getForEntity(requestUrl, String.class);
             if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
@@ -40,7 +43,7 @@ public class GoogleBookServiceImpl implements GoogleBookService {
             JSONObject json = new JSONObject(response.getBody());
             int totalItems = json.optInt("totalItems", -1);
             JSONArray items = json.optJSONArray("items");
-            System.out.println("📊 [GOOGLE BOOKS] totalItems=" + totalItems + " | items.length=" + (items != null ? items.length() : 0));
+            log.debug("Google Books response received: totalItems={}, itemCount={}", totalItems, items != null ? items.length() : 0);
 
             if (items == null || items.isEmpty()) {
                 return List.of();
@@ -95,17 +98,16 @@ public class GoogleBookServiceImpl implements GoogleBookService {
 
                     results.add(dto);
 
-                    System.out.println("🟢 [GB] ADDED: " + title);
+                    log.debug("Google Books item added");
 
                 } catch (Exception e) {
-                    System.err.println("⚠️ [GB] Skipped bad item #" + i + " (" + e.getClass().getSimpleName() + ": " + e.getMessage() + ")");
+                    log.warn("Skipping invalid Google Books item at index={}", i, e);
                 }
             }
             return results;
 
         } catch (Exception e) {
-            System.err.println("❌ Google Books search failed completely: " + e.getMessage());
-            e.printStackTrace();
+            log.warn("Google Books search failed completely", e);
             return results;        // ← return partial results instead of empty
         }
     }
