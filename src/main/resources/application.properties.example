@@ -4,6 +4,9 @@
 # Database
 DB_PASSWORD=replace-with-your-postgres-password
 
+# CORS: comma-separated explicit frontend origins; do not use '*'
+APP_CORS_ALLOWED_ORIGINS=http://localhost:5173
+
 # JWT: use a random secret of at least 32 bytes (256 bits)
 JWT_SECRET=replace-with-a-random-256-bit-secret
 

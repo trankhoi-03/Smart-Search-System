@@ -20,7 +20,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/books")
-@CrossOrigin(origins = "*")
 public class BookController {
     private static final Logger log = LoggerFactory.getLogger(BookController.class);
 
