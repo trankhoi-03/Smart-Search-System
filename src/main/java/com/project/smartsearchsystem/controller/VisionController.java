@@ -1,12 +1,14 @@
 package com.project.smartsearchsystem.controller;
 
 import com.project.smartsearchsystem.service.VisionService;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.multipart.MultipartFile;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,6 +18,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/vision")
+@Validated
 public class VisionController {
     private static final Logger log = LoggerFactory.getLogger(VisionController.class);
     @Autowired
@@ -31,7 +34,12 @@ public class VisionController {
     private static final long MAX_FILE_SIZE = 5 * 1024 * 1024;
 
     @PostMapping("/analyze")
-    public ResponseEntity<String> analyzeImage(@RequestParam("image") MultipartFile image) {
+    public ResponseEntity<String> analyzeImage(
+            @RequestParam("image") @NotNull(message = "Image is required") MultipartFile image) {
+
+        if (image == null) {
+            return ResponseEntity.badRequest().body("No image provided.");
+        }
 
         // 1. Validation: Is the file completely empty?
         if (image.isEmpty()) {

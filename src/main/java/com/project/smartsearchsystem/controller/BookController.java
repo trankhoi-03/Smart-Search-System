@@ -7,6 +7,10 @@ import com.project.smartsearchsystem.service.BookService;
 import com.project.smartsearchsystem.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -20,6 +24,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/books")
+@Validated
 public class BookController {
     private static final Logger log = LoggerFactory.getLogger(BookController.class);
 
@@ -39,7 +44,10 @@ public class BookController {
     }
 
     @GetMapping("/search")
-    public BookSearchResponse search(@RequestParam String query, @RequestHeader("Authorization") String token) {
+    public BookSearchResponse search(
+            @RequestParam @NotBlank(message = "Search query is required")
+            @Size(max = 500, message = "Search query must not exceed 500 characters") String query,
+            @RequestHeader("Authorization") String token) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth != null && auth.isAuthenticated() && !"anonymousUser".equals(auth.getPrincipal())) {
             String currentUserName = auth.getName();
@@ -49,20 +57,23 @@ public class BookController {
     }
 
     @GetMapping("/search/amazon")
-    public ResponseEntity<List<AmazonBookDto>> amazonSearch(@RequestParam String query, @RequestHeader("Authorization") String token) {
+    public ResponseEntity<List<AmazonBookDto>> amazonSearch(
+            @RequestParam @NotBlank(message = "Search query is required")
+            @Size(max = 500, message = "Search query must not exceed 500 characters") String query,
+            @RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(localBookService.searchAmazonOnly(query));
     }
 
     @PostMapping("chat/recommend")
     public ResponseEntity<ChatResponseDto> aiRecommend(
-            @RequestBody Map<String, String> request,
+            @Valid @RequestBody ChatRequestDTO request,
             @RequestHeader("Authorization") String token) {
         Integer userId = jwtTokenProvider.getIdFromToken(token);
         if (userId == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        String message = request.get("message");
+        String message = request.getMessage();
         ChatResponseDto response = localBookService.getAIRecommendation(message, userId);
         return ResponseEntity.ok(response);
     }
@@ -111,7 +122,7 @@ public class BookController {
 
     @PutMapping("/add")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<String> insertBook(@RequestBody BookUpdateRequest request) {
+    public ResponseEntity<String> insertBook(@Valid @RequestBody BookUpdateRequest request) {
         try {
             Book savedBook = localBookService.insertBook(request);
             return ResponseEntity.ok(savedBook.getTitle());
