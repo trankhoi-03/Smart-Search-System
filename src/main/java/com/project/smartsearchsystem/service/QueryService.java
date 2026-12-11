@@ -1,5 +1,6 @@
 package com.project.smartsearchsystem.service;
 
+import com.project.smartsearchsystem.config.SearchProperties;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,16 +18,27 @@ import org.slf4j.LoggerFactory;
 public class QueryService {
     private static final Logger log = LoggerFactory.getLogger(QueryService.class);
     private final RestTemplate restTemplate = new RestTemplate();
+    private final SearchProperties searchProperties;
 
     @Value("${gemini.api.key}")
     private String geminiApiKey;
 
     private static final String GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=";
 
+    public QueryService(SearchProperties searchProperties) {
+        this.searchProperties = searchProperties;
+    }
+
     public String enhanceQuery(String rawQuery) {
         String query = rawQuery == null ? "" : rawQuery.trim();
         if (query.isEmpty()) {
             return "";
+        }
+
+        // Rewrite disabled by configuration → deterministic cleaner only (no LLM call)
+        if (!searchProperties.queryRewriteEnabled()) {
+            log.debug("Query rewrite disabled by configuration; using deterministic query cleaner");
+            return cleanQueryForAPI(query);
         }
 
         // Very short queries → fast path (no LLM cost)

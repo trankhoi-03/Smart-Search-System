@@ -1,5 +1,6 @@
 package com.project.smartsearchsystem.service;
 
+import com.project.smartsearchsystem.config.SearchProperties;
 import com.project.smartsearchsystem.dto.*;
 import com.project.smartsearchsystem.entity.Book;
 import com.project.smartsearchsystem.entity.SearchHistory;
@@ -18,6 +19,7 @@ import org.slf4j.LoggerFactory;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -38,12 +40,16 @@ public class BookServiceImpl implements BookService {
     private final EmbeddingService embeddingService;
     private final QueryService queryService;
     private final VisionService visionService;
+    private final SearchProperties searchProperties;
+
+    /** Number of uncached searchFastSources calls that took the local short-circuit path (instrumentation only). */
+    private final AtomicLong shortCircuitCount = new AtomicLong();
 
     @Autowired
     private CacheManager cacheManager;
 
     @Autowired
-    public BookServiceImpl(BookUtils bookUtils, SearchHistoryRepository historyRepository, BookRepository bookRepository, GoogleBookServiceImpl googleBookService, OpenLibraryServiceImpl openLibraryService, AmazonServiceImpl amazonService, EmbeddingService embeddingService, QueryService queryService, VisionService visionService) {
+    public BookServiceImpl(BookUtils bookUtils, SearchHistoryRepository historyRepository, BookRepository bookRepository, GoogleBookServiceImpl googleBookService, OpenLibraryServiceImpl openLibraryService, AmazonServiceImpl amazonService, EmbeddingService embeddingService, QueryService queryService, VisionService visionService, SearchProperties searchProperties) {
         this.bookUtils = bookUtils;
         this.historyRepository = historyRepository;
         this.bookRepository = bookRepository;
@@ -53,6 +59,11 @@ public class BookServiceImpl implements BookService {
         this.embeddingService = embeddingService;
         this.queryService = queryService;
         this.visionService = visionService;
+        this.searchProperties = searchProperties;
+    }
+
+    public long getShortCircuitCount() {
+        return shortCircuitCount.get();
     }
 
     @Override
@@ -94,7 +105,7 @@ public class BookServiceImpl implements BookService {
 
         // 2. Extract IDs and distances (Filtering out weak AI matches early)
         List<Integer> validIds = new ArrayList<>();
-        double threshold = 0.55;
+        double threshold = searchProperties.semanticDistanceThreshold();
 
         for (Object[] row : raw) {
             Double distance = (Double) row[row.length - 1];
@@ -163,7 +174,8 @@ public class BookServiceImpl implements BookService {
         for (Book book : localSemantic) uniqueBooksMap.put(book.getId(), book);
 
         // Re-Rank the unified list using Hybrid Scoring (Vector + Keyword Boost)
-        List<Book> finalLocalList = reRankLocal(new ArrayList<>(uniqueBooksMap.values()), queryVector, query, apiQuery);
+        List<Book> finalLocalList = reRankLocal(new ArrayList<>(uniqueBooksMap.values()), queryVector, query, apiQuery,
+                searchProperties.alpha(), searchProperties.lexicalFilterEnabled());
         log.debug("Hybrid ranking completed: resultCount={}", finalLocalList.size());
 
         boolean hasStrongLocalMatch = false;
@@ -176,16 +188,17 @@ public class BookServiceImpl implements BookService {
 
             double normalizedKeywordScore = Math.min(Math.max(keywordScore / 15000.0, 0.0), 1.0);
 
-            double alpha = 0.70;
+            double alpha = searchProperties.alpha();
             double topScore = (alpha * normalizedKeywordScore) + ((1 - alpha) * vectorScore);
 
 
             log.debug("Top local book score={}", topScore);
-            if (topScore >= 0.85) {
+            if (topScore >= searchProperties.shortCircuitScore()) {
                 hasStrongLocalMatch = true;
             }
         }
-        if (hasStrongLocalMatch && finalLocalList.size() >= 10) {
+        if (hasStrongLocalMatch && finalLocalList.size() >= searchProperties.shortCircuitMinResults()) {
+            shortCircuitCount.incrementAndGet();
             log.info("Strong local match found; skipping external APIs");
             return new BookSearchResponse(finalLocalList);
         }
@@ -202,7 +215,7 @@ public class BookServiceImpl implements BookService {
         });
 
         CompletableFuture<ExternalSearchResults> reRankedExternalFuture = externalFetchFuture
-                .thenApplyAsync(rawResults -> bookUtils.rankExternalResultsParallel(rawResults, queryVector, query, apiQuery));
+                .thenApplyAsync(rawResults -> bookUtils.rankExternalResultsParallel(rawResults, queryVector, query, apiQuery, searchProperties.alpha()));
 
         // Wait for the re-ranking to finish
         ExternalSearchResults finalExternalResults = reRankedExternalFuture.join();
