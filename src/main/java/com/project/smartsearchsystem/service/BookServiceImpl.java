@@ -228,7 +228,11 @@ public class BookServiceImpl implements BookService {
             if (finalExternalResults.openLibrary() != null) {
                 combinedSources.addAll(finalExternalResults.openLibrary());
             }
-            saveExternalBookToDatabase(combinedSources);
+            if (searchProperties.hydrateExternalResults()) {
+                saveExternalBookToDatabase(combinedSources);
+            } else {
+                log.debug("External hydration disabled by configuration; skipping database persistence");
+            }
 
             Cache searchCache = cacheManager.getCache("searchResults");
             if (searchCache != null) {

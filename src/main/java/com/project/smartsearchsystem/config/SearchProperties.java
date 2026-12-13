@@ -23,6 +23,11 @@ public record SearchProperties(
         /** When false, the Gemini query rewrite is skipped and the deterministic cleaner is used. */
         @DefaultValue("true") boolean queryRewriteEnabled,
         /** When false, the lexical trap filter (C++, C#, C, Go, .NET) is not applied to local candidates. */
-        @DefaultValue("true") boolean lexicalFilterEnabled
+        @DefaultValue("true") boolean lexicalFilterEnabled,
+        /**
+         * When false, external (Google Books / Open Library) results are still returned to the caller
+         * but are NOT persisted to the local database. Used to freeze the corpus during evaluation.
+         */
+        @DefaultValue("true") boolean hydrateExternalResults
 ) {
 }
