@@ -10,6 +10,12 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,6 +26,10 @@ public class QueryService {
     private final RestTemplate restTemplate = new RestTemplate();
     private final SearchProperties searchProperties;
 
+    // Record/replay of successful Gemini rewrites (evaluation only; disabled unless enableRewriteReplay is called).
+    private final Map<String, String> rewriteRecords = new ConcurrentHashMap<>();
+    private volatile Path rewriteReplayFile;
+
     @Value("${gemini.api.key}")
     private String geminiApiKey;
 
@@ -27,6 +37,35 @@ public class QueryService {
 
     public QueryService(SearchProperties searchProperties) {
         this.searchProperties = searchProperties;
+    }
+
+    /**
+     * Enables record/replay of successful Gemini rewrites (evaluation only). Entries already in
+     * {@code file} are returned without calling Gemini; new successful rewrites are added on {@link #saveRewriteReplay()}.
+     * Fallback outputs (LLM failure or unusable output) are never recorded.
+     */
+    public void enableRewriteReplay(Path file) throws IOException {
+        rewriteReplayFile = file;
+        if (Files.exists(file)) {
+            JSONObject saved = new JSONObject(Files.readString(file));
+            for (String key : saved.keySet()) {
+                rewriteRecords.put(key, saved.getString(key));
+            }
+        }
+    }
+
+    public void saveRewriteReplay() throws IOException {
+        Path file = rewriteReplayFile;
+        if (file == null) {
+            return;
+        }
+        Path parent = file.toAbsolutePath().getParent();
+        if (parent != null) {
+            Files.createDirectories(parent);
+        }
+        JSONObject out = new JSONObject();
+        new TreeMap<>(rewriteRecords).forEach(out::put);
+        Files.writeString(file, out.toString(2));
     }
 
     public String enhanceQuery(String rawQuery) {
@@ -39,6 +78,11 @@ public class QueryService {
         if (!searchProperties.queryRewriteEnabled()) {
             log.debug("Query rewrite disabled by configuration; using deterministic query cleaner");
             return cleanQueryForAPI(query);
+        }
+
+        // Replay: reuse a previously recorded successful rewrite for this exact query (no Gemini call)
+        if (rewriteReplayFile != null && rewriteRecords.containsKey(query)) {
+            return rewriteRecords.get(query);
         }
 
         // Very short queries → fast path (no LLM cost)
@@ -105,6 +149,9 @@ public class QueryService {
                             }
 
                             log.debug("LLM query rewrite completed: inputLength={}, outputLength={}", rawQuery.length(), enhanced.length());
+                            if (rewriteReplayFile != null) {
+                                rewriteRecords.put(query, enhanced);
+                            }
                             return enhanced;
                         }
                     }
