@@ -220,6 +220,23 @@ The frontend calls the backend at `http://localhost:8080`, which is hard-coded i
 
 ---
 
+### Book Dataset (planned move to a GitHub Release)
+
+`src/main/resources/BooksDataset.csv` (~69 MB) is currently tracked in git. The planned change is to stop tracking it in the repository and publish it as a **GitHub Release asset** instead (no history rewrite; the blob remains in existing history):
+
+1. Create a GitHub Release (e.g. `dataset-v1`) and upload `BooksDataset.csv` as an asset.
+2. Remove the file from the tree (`git rm --cached` + `.gitignore` entry) in a separate commit.
+3. Document the download in this README:
+
+```bash
+curl -L -o src/main/resources/BooksDataset.csv <RELEASE_ASSET_URL>
+echo "<SHA256>  src/main/resources/BooksDataset.csv" | sha256sum -c -
+```
+
+The CSV is only read by `EmbeddingMigrationRunner` when `RUN_CSV_IMPORT=true`; a database that is already populated does not need the file.
+
+> Status: **planned, not yet executed.** `<RELEASE_ASSET_URL>` and `<SHA256>` are placeholders until the asset is uploaded.
+
 ## Running the Application
 
 **Run the backend** (from the repository root):
