@@ -5,6 +5,7 @@ import com.project.smartsearchsystem.dto.GoogleBookDto;
 import com.project.smartsearchsystem.utils.BookUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +23,8 @@ import java.util.List;
 public class GoogleBookServiceImpl implements GoogleBookService {
     private static final Logger log = LoggerFactory.getLogger(GoogleBookServiceImpl.class);
     private final RestTemplate restTemplate = new RestTemplate();
+    @Autowired
+    private ExternalResponseCache externalCache;
     private static final String GOOGLE_BOOKS_API = "https://www.googleapis.com/books/v1/volumes?q=";
 
     @Override
@@ -35,7 +38,7 @@ public class GoogleBookServiceImpl implements GoogleBookService {
 
             log.debug("Google Books request prepared");
 
-            ResponseEntity<String> response = restTemplate.getForEntity(requestUrl, String.class);
+            ResponseEntity<String> response = externalCache.get("google", restTemplate, requestUrl);
             if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
                 ExternalSourceEvents.record("google", "http", "HTTP " + response.getStatusCode().value());
                 return List.of();

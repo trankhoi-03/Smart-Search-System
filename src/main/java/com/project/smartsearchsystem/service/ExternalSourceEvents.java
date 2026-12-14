@@ -1,5 +1,6 @@
 package com.project.smartsearchsystem.service;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.web.client.HttpStatusCodeException;
 
 import java.util.ArrayList;
@@ -58,7 +59,10 @@ public final class ExternalSourceEvents {
     /** Exception type and HTTP status only (no message, which may echo response bodies). */
     private static String describe(Throwable t) {
         if (t instanceof HttpStatusCodeException h) {
-            return t.getClass().getSimpleName() + " HTTP " + h.getStatusCode().value();
+            HttpHeaders headers = h.getResponseHeaders();
+            String retryAfter = headers == null ? null : headers.getFirst(HttpHeaders.RETRY_AFTER);
+            return t.getClass().getSimpleName() + " HTTP " + h.getStatusCode().value()
+                    + (retryAfter == null ? "" : " retryAfter=" + retryAfter);
         }
         return t.getClass().getSimpleName();
     }
