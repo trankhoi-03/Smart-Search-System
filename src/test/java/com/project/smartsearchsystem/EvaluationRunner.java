@@ -454,6 +454,94 @@ public class EvaluationRunner {
     }
 
     // =====================================================================
+    // Alpha sweep: HYBRID_LOCAL_NO_REWRITE only. No Gemini and no external HTTP calls.
+    // Alpha is chosen on the dev split only; the test split is reported once, at that alpha.
+    // Run: mvn test -Dtest=EvaluationRunner#runAlphaSweep -Deval.out=target/eval/alpha
+    // =====================================================================
+    @Test
+    public void runAlphaSweep() throws Exception {
+        Files.createDirectories(OUT);
+        requireDatabase();
+        requireEvaluationConfig();
+        List<Query> queries = loadQueries();
+        Set<String> devIds = devIds(queries, SPLIT_SEED);
+        List<Query> devQ = queries.stream().filter(q -> devIds.contains(q.id())).toList();
+        List<Query> testQ = queries.stream().filter(q -> !devIds.contains(q.id())).toList();
+
+        Map<Double, Map<String, Row>> sweep = new LinkedHashMap<>();
+        for (double a : SWEEP_ALPHAS) sweep.put(a, new LinkedHashMap<>());
+        Map<String, Row> production = new LinkedHashMap<>();   // production rankLocal at the configured alpha
+        for (Query q : queries) {
+            String cleaned = queryService.cleanQueryForAPI(q.text().trim());
+            Prep p = new Prep(q, BookUtils.normalize(q.text()), cleaned, null, 0);
+            Cand c = candidates(p, cleaned);
+            for (double a : SWEEP_ALPHAS) {
+                List<Book> ranked = BookUtils.reRankLocal(new ArrayList<>(c.books()), c.vector(),
+                        q.text(), cleaned, a, searchProperties.lexicalFilterEnabled());
+                sweep.get(a).put(q.id(), makeRow(q, Mode.HYBRID_LOCAL_NO_REWRITE,
+                        titlesOf(ranked, Book::getTitle), 0, false, null));
+            }
+            production.put(q.id(), makeRow(q, Mode.HYBRID_LOCAL_NO_REWRITE,
+                    titlesOf(rankLocal(p, cleaned), Book::getTitle), 0, false, null));
+            Thread.sleep(200);
+        }
+
+        Map<Double, Scores> devS = new LinkedHashMap<>(), testS = new LinkedHashMap<>(), allS = new LinkedHashMap<>();
+        for (double a : SWEEP_ALPHAS) {
+            devS.put(a, meanScores(rowsFor(sweep.get(a), devQ)));
+            testS.put(a, meanScores(rowsFor(sweep.get(a), testQ)));
+            allS.put(a, meanScores(rowsFor(sweep.get(a), queries)));
+        }
+        // Selection uses DEV ONLY: max dev NDCG@10, ties broken by closeness to the default alpha.
+        double chosen = SWEEP_ALPHAS[0];
+        for (double a : SWEEP_ALPHAS) {
+            int cmp = Double.compare(devS.get(a).ndcg10(), devS.get(chosen).ndcg10());
+            if (cmp > 0 || (cmp == 0 && Math.abs(a - DEFAULT_ALPHA_REF) < Math.abs(chosen - DEFAULT_ALPHA_REF))) {
+                chosen = a;
+            }
+        }
+        Scores prodAll = meanScores(new ArrayList<>(production.values()));
+
+        StringBuilder md = new StringBuilder("# Alpha sweep (HYBRID_LOCAL_NO_REWRITE)\n\n");
+        StringBuilder csv = new StringBuilder("benchmark,key,value\n");
+        md.append("Generated ").append(LocalDateTime.now()).append("\n\n");
+        md.append("Config: ").append(searchProperties).append("\n\n");
+        md.append("Retrieval: production semantic + keyword union, then `BookUtils.reRankLocal` with the swept alpha. Query = cleaned original text (no Gemini rewrite). No external API calls. Lexical filter: ")
+          .append(searchProperties.lexicalFilterEnabled()).append(".\n\n");
+        md.append(String.format(Locale.US, "Split: stratified by group, seed %d. Dev n=%d, test n=%d. Alpha selected on **dev** only (max NDCG@10; ties to 0.70). Test is reported once, at the selected alpha.%n%n",
+                SPLIT_SEED, devQ.size(), testQ.size()));
+        md.append("| alpha | dev NDCG@10 | dev MRR | dev P@10 | test NDCG@10 | test MRR | test P@10 | all-45 NDCG@10 | all-45 MRR | all-45 P@10 |\n");
+        md.append("|---|---|---|---|---|---|---|---|---|---|\n");
+        for (double a : SWEEP_ALPHAS) {
+            Scores d = devS.get(a), t = testS.get(a), al = allS.get(a);
+            md.append(String.format(Locale.US, "| %.1f | %s | %s | %s | %s | %s | %s | %s | %s | %s |%n", a,
+                    fmt(d.ndcg10()), fmt(d.mrr()), fmt(d.p10()), fmt(t.ndcg10()), fmt(t.mrr()), fmt(t.p10()),
+                    fmt(al.ndcg10()), fmt(al.mrr()), fmt(al.p10())));
+            csv.append(String.format(Locale.US, "alpha_sweep,%.1f,dev_ndcg10=%.4f,test_ndcg10=%.4f,all_ndcg10=%.4f,test_mrr=%.4f,all_mrr=%.4f%n",
+                    a, d.ndcg10(), t.ndcg10(), al.ndcg10(), t.mrr(), al.mrr()));
+        }
+        Scores testChosen = testS.get(chosen), testDefault = testS.get(DEFAULT_ALPHA_REF);
+        md.append(String.format(Locale.US, "%nSelected alpha (dev): **%.1f**. Test NDCG@10 at selected %s vs 0.70 %s (delta %+.4f). Test MRR at selected %s vs 0.70 %s.%n%n",
+                chosen, fmt(testChosen.ndcg10()), fmt(testDefault.ndcg10()), testChosen.ndcg10() - testDefault.ndcg10(),
+                fmt(testChosen.mrr()), fmt(testDefault.mrr())));
+        csv.append(String.format(Locale.US, "alpha_selected,%.1f,test_ndcg10=%.4f,default_test_ndcg10=%.4f%n",
+                chosen, testChosen.ndcg10(), testDefault.ndcg10()));
+        md.append("Sensitivity: the all-45 column is descriptive only (it includes the dev queries used for selection).\n\n");
+        md.append(String.format(Locale.US, "Cross-check: production `rankLocal` at config alpha %.2f, all-45 NDCG@10 = %s, MRR = %s. The sweep row at 0.70 should match when the config alpha is 0.70.%n",
+                searchProperties.alpha(), fmt(prodAll.ndcg10()), fmt(prodAll.mrr())));
+        csv.append(String.format(Locale.US, "production_all,%.2f,ndcg10=%.4f,mrr=%.4f%n",
+                searchProperties.alpha(), prodAll.ndcg10(), prodAll.mrr()));
+
+        Files.writeString(OUT.resolve("alpha_sweep.md"), md.toString(), StandardCharsets.UTF_8);
+        Files.writeString(OUT.resolve("alpha_sweep.csv"), csv.toString(), StandardCharsets.UTF_8);
+        new ObjectMapper().writerWithDefaultPrettyPrinter().writeValue(OUT.resolve("alpha_split.json").toFile(),
+                Map.of("seed", SPLIT_SEED,
+                        "dev", devQ.stream().map(Query::id).sorted().toList(),
+                        "test", testQ.stream().map(Query::id).sorted().toList()));
+        System.out.println(md);
+    }
+
+    // =====================================================================
     // Mode implementations
     // =====================================================================
     private Prep prepare(Query q) {
@@ -756,6 +844,12 @@ public class EvaluationRunner {
         return Math.min(10, r.titles().size()) - judged;
     }
 
+    /** Same ranked list with unjudged results (normalized title not in the relevance map) removed, then re-scored. */
+    static Row condensed(Row r) {
+        List<String> judged = r.titles().stream().filter(t -> r.q().relevance().containsKey(t)).toList();
+        return new Row(r.q(), r.mode(), judged, score(judged, r.q()), r.ms(), r.shortCircuit(), r.error());
+    }
+
     private static String meanUnjudged(List<Row> r) {
         return r.isEmpty() ? "" : String.format(Locale.US, "%.2f",
                 r.stream().mapToDouble(EvaluationRunner::unjudged10).average().orElse(0.0));
@@ -785,6 +879,21 @@ public class EvaluationRunner {
                 rewriteMs.size(), fmt1(percentile(rewriteMs, 0.5)), fmt1(percentile(rewriteMs, 0.95))));
         csv.append(String.format(Locale.US, "ALL,REWRITE,%d,,,,,,,,%.1f,%.1f,,%n",
                 rewriteMs.size(), percentile(rewriteMs, 0.5), percentile(rewriteMs, 0.95)));
+
+        md.append("\n## Condensed list (unjudged results removed before scoring)\n\n");
+        md.append("Same ranked lists as Overall, with results that have no ground-truth label dropped first; NDCG@10, P@10 and MRR are then computed on the condensed list. P@10 keeps denominator 10, so it is lower when fewer than 10 judged results exist. Full and condensed values are shown side by side.\n\n");
+        md.append("| Mode | P@10 full | P@10 condensed | NDCG@10 full | NDCG@10 condensed | MRR full | MRR condensed |\n");
+        md.append("|---|---|---|---|---|---|---|\n");
+        for (Mode m : rows.keySet()) {
+            List<Row> r = rows.get(m);
+            Scores full = meanScores(r);
+            Scores cond = meanScores(r.stream().map(EvaluationRunner::condensed).toList());
+            md.append(String.format(Locale.US, "| %s | %s | %s | %s | %s | %s | %s |%n", m.name(),
+                    fmt(full.p10()), fmt(cond.p10()), fmt(full.ndcg10()), fmt(cond.ndcg10()), fmt(full.mrr()), fmt(cond.mrr())));
+            csv.append(String.format(Locale.US, "CONDENSED_ALL,%s,%d,,%.4f,,,,%.4f,%.4f,,,,%n",
+                    m.name(), r.size(), cond.p10(), cond.ndcg10(), cond.mrr()));
+        }
+        md.append("\n");
 
         md.append("\n## Per group\n\n");
         for (String g : groups) {
