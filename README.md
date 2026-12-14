@@ -124,6 +124,21 @@ The system was evaluated on a 45-query ground truth dataset spanning six query c
 
 These results place the system in the "Good" performance range for standard Information Retrieval benchmarks — an MRR of 0.7556 means a relevant result typically appears within the top 1–2 positions. See [Known Limitations](#known-limitations) before interpreting these numbers.
 
+### Reproducibility: Vector Index and Data Coverage
+
+The semantic leg of retrieval uses cosine distance (`embedding <=> query_vector`) against a pgvector HNSW index. The application does **not** create this index (`spring.jpa.hibernate.ddl-auto` does not generate pgvector indexes), so it must be created manually on a fresh database:
+
+```sql
+CREATE INDEX books_embedding_hnsw_idx ON books USING hnsw (embedding vector_cosine_ops);
+```
+
+- Build parameters are pgvector defaults (no `WITH (...)` clause): `m = 16`, `ef_construction = 64`.
+- The query-time `hnsw.ef_search` setting was left at its pgvector default (40); this value was not verified in the evaluation database.
+- The planner uses this index for `ORDER BY embedding <=> ... LIMIT 30` (verified with `EXPLAIN ANALYZE` on the evaluation database; warm execution ≈ 2.5 ms for the top-30 semantic query).
+- HNSW is an **approximate** nearest-neighbour index. Its results can differ slightly from an exact scan, so rebuilding the index can change semantic rankings.
+
+**Data coverage:** only **62,984 of 104,466 books (~60%)** have an embedding in the evaluation database. Books without an embedding cannot be returned by the semantic leg, so semantic and hybrid scores reflect this subset. Full-text (keyword) search does not depend on embeddings.
+
 ---
 
 ## Prerequisites
