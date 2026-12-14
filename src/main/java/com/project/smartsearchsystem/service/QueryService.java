@@ -27,7 +27,8 @@ public class QueryService {
     private final SearchProperties searchProperties;
 
     // Record/replay of successful Gemini rewrites (evaluation only; disabled unless enableRewriteReplay is called).
-    private final Map<String, String> rewriteRecords = new ConcurrentHashMap<>();
+    private record Rewrite(String text, boolean fallback) {}
+    private final Map<String, Rewrite> rewriteRecords = new ConcurrentHashMap<>();
     private volatile Path rewriteReplayFile;
 
     @Value("${gemini.api.key}")
@@ -49,7 +50,8 @@ public class QueryService {
         if (Files.exists(file)) {
             JSONObject saved = new JSONObject(Files.readString(file));
             for (String key : saved.keySet()) {
-                rewriteRecords.put(key, saved.getString(key));
+                JSONObject entry = saved.getJSONObject(key);
+                rewriteRecords.put(key, new Rewrite(entry.getString("text"), entry.getBoolean("fallback")));
             }
         }
     }
@@ -64,8 +66,15 @@ public class QueryService {
             Files.createDirectories(parent);
         }
         JSONObject out = new JSONObject();
-        new TreeMap<>(rewriteRecords).forEach(out::put);
+        new TreeMap<>(rewriteRecords).forEach((key, r) ->
+                out.put(key, new JSONObject().put("text", r.text()).put("fallback", r.fallback())));
         Files.writeString(file, out.toString(2));
+    }
+
+    /** True if the recorded outcome for this query is an LLM fallback (failure or unusable output). */
+    public boolean wasRewriteFallback(String rawQuery) {
+        Rewrite r = rewriteRecords.get(rawQuery == null ? "" : rawQuery.trim());
+        return r != null && r.fallback();
     }
 
     public String enhanceQuery(String rawQuery) {
@@ -82,7 +91,7 @@ public class QueryService {
 
         // Replay: reuse a previously recorded successful rewrite for this exact query (no Gemini call)
         if (rewriteReplayFile != null && rewriteRecords.containsKey(query)) {
-            return rewriteRecords.get(query);
+            return rewriteRecords.get(query).text();
         }
 
         // Very short queries → fast path (no LLM cost)
@@ -145,12 +154,12 @@ public class QueryService {
 
                             if (enhanced.length() < 3) {
                                 log.debug("LLM returned empty or unusable rewrite; using fallback");
-                                return cleanQueryForAPI(query);
+                                return recordFallback(query);
                             }
 
                             log.debug("LLM query rewrite completed: inputLength={}, outputLength={}", rawQuery.length(), enhanced.length());
                             if (rewriteReplayFile != null) {
-                                rewriteRecords.put(query, enhanced);
+                                rewriteRecords.put(query, new Rewrite(enhanced, false));
                             }
                             return enhanced;
                         }
@@ -163,7 +172,16 @@ public class QueryService {
 
         // Ultimate fallback
         log.debug("Using deterministic query-cleaning fallback");
-        return cleanQueryForAPI(query);
+        return recordFallback(query);
+    }
+
+    /** Deterministic fallback for a failed LLM rewrite; recorded with fallback=true so replays reproduce it. */
+    private String recordFallback(String query) {
+        String cleaned = cleanQueryForAPI(query);
+        if (rewriteReplayFile != null) {
+            rewriteRecords.put(query, new Rewrite(cleaned, true));
+        }
+        return cleaned;
     }
 
     public String callGemini(String prompt) {
