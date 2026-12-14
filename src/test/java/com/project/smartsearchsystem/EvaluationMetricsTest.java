@@ -74,4 +74,23 @@ class EvaluationMetricsTest {
             assertEquals(4, inDev, "group " + g);
         }
     }
+
+    @Test
+    void bootstrapOfConstantDiffsHasZeroWidthCi() {
+        double[] r = EvaluationRunner.bootstrapCi(new double[]{0.25, 0.25, 0.25}, 500, 42L);
+        assertEquals(0.25, r[0], 1e-12);
+        assertEquals(0.25, r[1], 1e-12);
+        assertEquals(0.25, r[2], 1e-12);
+    }
+
+    @Test
+    void bootstrapIsDeterministicForFixedSeedAndBracketsMean() {
+        double[] diffs = {0.0, 1.0, 0.5, -0.5, 0.2, 0.8, 0.1, 0.0};
+        double[] a = EvaluationRunner.bootstrapCi(diffs, 2000, 42L);
+        double[] b = EvaluationRunner.bootstrapCi(diffs, 2000, 42L);
+        assertEquals(a[1], b[1]);
+        assertEquals(a[2], b[2]);
+        assertEquals(0.2625, a[0], 1e-12);
+        assertEquals(true, a[1] <= a[0] && a[0] <= a[2], "CI must bracket the mean");
+    }
 }

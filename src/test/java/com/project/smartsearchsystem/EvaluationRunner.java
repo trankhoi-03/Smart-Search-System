@@ -771,8 +771,63 @@ public class EvaluationRunner {
             Files.writeString(OUT.resolve("top10_" + m.name() + ".csv"), t10.toString(), StandardCharsets.UTF_8);
         }
 
+        writeBootstrap(rows);
         System.out.println(md);
         System.out.println("[eval] wrote " + OUT.toAbsolutePath());
+    }
+
+    // =====================================================================
+    // Paired bootstrap on per-query NDCG@10. Reference = HYBRID_LOCAL_NO_REWRITE.
+    // Offline: uses the rows already computed by evaluateAllModes.
+    // =====================================================================
+    static final int BOOTSTRAP_RESAMPLES = 10_000;
+    static final long BOOTSTRAP_SEED = 42L;
+
+    /** Returns {mean, lo95, hi95}: the mean of diffs and the 2.5/97.5 percentiles of resampled means. */
+    static double[] bootstrapCi(double[] diffs, int resamples, long seed) {
+        int n = diffs.length;
+        double observed = Arrays.stream(diffs).average().orElse(Double.NaN);
+        Random rnd = new Random(seed);
+        double[] means = new double[resamples];
+        for (int b = 0; b < resamples; b++) {
+            double sum = 0;
+            for (int i = 0; i < n; i++) sum += diffs[rnd.nextInt(n)];
+            means[b] = sum / n;
+        }
+        Arrays.sort(means);
+        return new double[]{observed,
+                means[(int) Math.round(0.025 * (resamples - 1))],
+                means[(int) Math.round(0.975 * (resamples - 1))]};
+    }
+
+    private void writeBootstrap(Map<Mode, List<Row>> rows) throws IOException {
+        Mode ref = Mode.HYBRID_LOCAL_NO_REWRITE;
+        if (!rows.containsKey(ref)) return;
+        Map<String, Row> refById = rows.get(ref).stream().collect(Collectors.toMap(r -> r.q().id(), r -> r));
+        StringBuilder md = new StringBuilder("# Paired bootstrap: NDCG@10 difference (HYBRID_LOCAL_NO_REWRITE minus comparison)\n\n");
+        md.append(String.format(Locale.US, "Resamples: %d, seed %d. Queries are resampled with replacement; both modes use the same resampled queries. 95%% CI = 2.5th and 97.5th percentiles of the resampled means. Positive = reference is higher.%n%n",
+                BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED));
+        md.append("| Comparison | n | Standard: mean diff [95% CI] | Condensed: mean diff [95% CI] |\n|---|---|---|---|\n");
+        StringBuilder csv = new StringBuilder("reference,comparison,list,n,mean_diff,ci_lo,ci_hi\n");
+        for (Mode o : List.of(Mode.FTS_ONLY, Mode.SEMANTIC_ONLY, Mode.HYBRID_LOCAL_REWRITE)) {
+            if (!rows.containsKey(o)) continue;
+            Map<String, Row> other = rows.get(o).stream().collect(Collectors.toMap(r -> r.q().id(), r -> r));
+            List<String> ids = refById.keySet().stream().filter(other::containsKey).sorted().toList();
+            double[] std = new double[ids.size()], con = new double[ids.size()];
+            for (int i = 0; i < ids.size(); i++) {
+                Row a = refById.get(ids.get(i)), b = other.get(ids.get(i));
+                std[i] = a.s().ndcg10() - b.s().ndcg10();
+                con[i] = condensed(a).s().ndcg10() - condensed(b).s().ndcg10();
+            }
+            double[] s = bootstrapCi(std, BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED);
+            double[] c = bootstrapCi(con, BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED);
+            md.append(String.format(Locale.US, "| %s − %s | %d | %+.2f [%+.2f, %+.2f] | %+.2f [%+.2f, %+.2f] |%n",
+                    ref.name(), o.name(), ids.size(), s[0], s[1], s[2], c[0], c[1], c[2]));
+            csv.append(String.format(Locale.US, "%s,%s,standard,%d,%.4f,%.4f,%.4f%n", ref.name(), o.name(), ids.size(), s[0], s[1], s[2]));
+            csv.append(String.format(Locale.US, "%s,%s,condensed,%d,%.4f,%.4f,%.4f%n", ref.name(), o.name(), ids.size(), c[0], c[1], c[2]));
+        }
+        Files.writeString(OUT.resolve("bootstrap.md"), md.toString(), StandardCharsets.UTF_8);
+        Files.writeString(OUT.resolve("bootstrap.csv"), csv.toString(), StandardCharsets.UTF_8);
     }
 
     private void appendOverall(StringBuilder md, StringBuilder csv, String scope, String mode, List<Row> r) {
