@@ -5,7 +5,7 @@ Saved outputs of the thesis evaluation harness (`src/test/java/com/project/smart
 | Path | Contents |
 |---|---|
 | `rewrites.json` | Recorded Gemini query rewrites for all 45 queries (42 `llm`, 3 `short_query`, 0 `llm_error`). Replay input. |
-| `pass3-condensed/` | Latest replay of the four local modes with the condensed-list section (unjudged results removed before scoring, shown beside the full metrics). Same file layout as the passes. |
+| `pass3-condensed/` | Latest replay of the four local modes with the condensed-list section (unjudged results removed before scoring, shown beside the full metrics). `bootstrap.md/csv`: paired bootstrap of per-query NDCG@10 (10,000 resamples, seed 42), standard and condensed. Same file layout as the passes. |
 | `alpha-sweep/` | Alpha sweep for `HYBRID_LOCAL_NO_REWRITE` (no rewrite, no external calls). `alpha_sweep.md/.csv`, and `alpha_split.json` with the stratified dev/test ids (seed 42). |
 
 
@@ -40,6 +40,16 @@ Notes:
 - `-Dsearch.hydrate-external-results=false` is required so the corpus does not change during a run.
 - `-Deval.requireReplay=true` aborts the run if any rewrite is missing or would call Gemini.
 - The alpha sweep is a separate test method (no rewrite, no external calls). Run it with `mvn test -Dtest=EvaluationRunner#runAlphaSweep -Dsurefire.failIfNoSpecifiedTests=false -Dsearch.hydrate-external-results=false -Deval.out=target/eval/alpha`. Alpha is chosen on the dev split only.
-- `EvaluationRunner#runBenchmarks` still contains an older copy of the alpha sweep (it also runs external-API benchmarks). Use `runAlphaSweep` instead.
+- `EvaluationRunner#runBenchmarks` was removed. The alpha sweep is `runAlphaSweep` only. The external-API timing benchmarks are not part of this evaluation.
 - `GOOGLE_BOOKS_API_KEY` (optional) is appended to Google Books request URLs only when non-empty. It is excluded from cache keys, the cache file and failure messages. It is not used by the local modes.
 - Metric definitions match `SearchEvaluator`: relevant titles are de-duplicated, DCG uses log2 discounting with gain 2^rel − 1, and MRR is computed over the full list.
+
+## Known nondeterminism: FTS tie ordering
+
+The keyword (`FTS_ONLY`) SQL orders by rank only, with no tiebreaker. Results with equal rank can come back in a different order between runs. Tied results at ranks 5–10 for query Q043 (group F) were the observed case.
+
+- Effect in the committed passes: FTS MRR (all 45 queries) is 0.48 in every pass at two decimals. At four decimals it varies between 0.4785 and 0.4786, because Q043's reciprocal rank moves between runs. Per-query NDCG@10 was identical in all three passes.
+- The ordering was deliberately **not** changed, so that results stay comparable with earlier runs. Adding a tiebreaker would change behavior.
+- To check a new run, diff `top10_FTS_ONLY.csv` against the committed copy. Expect small differences only among unjudged results.
+
+Values in this folder are reported to four decimals; the top-level README reports two.
