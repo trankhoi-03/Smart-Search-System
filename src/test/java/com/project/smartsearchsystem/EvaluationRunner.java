@@ -21,6 +21,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.jdbc.core.JdbcTemplate;
+import com.project.smartsearchsystem.service.ExternalSourceEvents;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import java.io.File;
 import java.io.IOException;
@@ -48,6 +51,14 @@ public class EvaluationRunner {
     private static final Path OUT = Paths.get(System.getProperty("eval.out", "target/eval"));
     private static final Path REWRITES = Paths.get(System.getProperty("eval.rewrites", "target/eval/rewrites.json"));
     private static final String EXPECTED_DB = "smart_search_eval";
+    /** Minimum gap between Gemini HTTP attempts made by the retry phase (-Deval.geminiGapMs). */
+    private static final long GEMINI_GAP_MS = Long.getLong("eval.geminiGapMs", 8000L);
+    private static final int MAX_RETRY_ATTEMPTS = 3;
+    private static final long MAX_BACKOFF_MS = 120_000L;
+    private static final Pattern RETRY_AFTER = Pattern.compile("retryAfter=(\\d+)");
+    private static long lastGeminiCallMs = 0L;
+    /** External source events recorded during the most recent runFull call. */
+    private List<ExternalSourceEvents.Event> lastExternal = List.of();
     private static final String GROUND_TRUTH = "src/test/resources/ground_truth_final.json";
     private static final double[] SWEEP_ALPHAS = {0.5, 0.6, 0.7, 0.8, 0.9};
     private static final int WARMUP_QUERIES = 3;
@@ -88,39 +99,150 @@ public class EvaluationRunner {
         String db = requireDatabase();
         requireEvaluationConfig();
         Set<Mode> modes = selectedModes();
+        boolean retryLlmErrors = Boolean.getBoolean("eval.retryLlmErrors");
+        boolean requireReplay = Boolean.getBoolean("eval.requireReplay");
         queryService.enableRewriteReplay(REWRITES);
         List<Query> queries = limited(loadQueries());
+        int callsAtStart = queryService.getGeminiCallCount();
         System.out.println("[eval] database=" + db + " queries=" + queries.size() + " modes=" + modes
-                + " rewrites=" + REWRITES.toAbsolutePath());
+                + " rewrites=" + REWRITES.toAbsolutePath() + " retryLlmErrors=" + retryLlmErrors
+                + " requireReplay=" + requireReplay);
 
-        // Warm-up (discarded) for local modes only: ONNX init, JIT, DB buffers.
-        if (modes.stream().anyMatch(m -> m != Mode.FULL)) {
-            for (Query q : queries.subList(0, Math.min(WARMUP_QUERIES, queries.size()))) {
-                Prep p = prepare(q);
-                for (Mode m : modes) if (m != Mode.FULL) runLocal(m, p);
+        if (requireReplay) {
+            List<String> pending = queries.stream()
+                    .filter(q -> "llm_error".equals(queryService.rewriteReason(q.text())))
+                    .map(Query::id).toList();
+            if (!pending.isEmpty()) {
+                throw new IllegalStateException("Replay run refused: llm_error records present: " + pending);
             }
         }
 
         Map<Mode, List<Row>> rows = new EnumMap<>(Mode.class);
         for (Mode m : modes) rows.put(m, new ArrayList<>());
         List<Double> rewriteMs = new ArrayList<>();
+        Map<String, List<ExternalSourceEvents.Event>> externalByQuery = new LinkedHashMap<>();
 
-        for (Query q : queries) {
-            Prep p = prepare(q);   // rewrite recorded (or replayed) here; FULL replays the same outcome
-            rewriteMs.add(p.rewriteMs());
-            for (Mode m : modes) {
-                rows.get(m).add(m == Mode.FULL ? runFull(q) : runLocal(m, p));
+        try {
+            if (retryLlmErrors) retryLlmErrors(queries);
+
+            // Warm-up (discarded) for local modes only: ONNX init, JIT, DB buffers.
+            if (modes.stream().anyMatch(m -> m != Mode.FULL)) {
+                for (Query q : queries.subList(0, Math.min(WARMUP_QUERIES, queries.size()))) {
+                    Prep p = prepare(q);
+                    for (Mode m : modes) if (m != Mode.FULL) runLocal(m, p);
+                }
             }
-            System.out.println("[eval] " + q.id() + " done");
-            Thread.sleep(500);
+
+            for (Query q : queries) {
+                Prep p = prepare(q);   // replays the recorded rewrite (no Gemini call for recorded queries)
+                rewriteMs.add(p.rewriteMs());
+                for (Mode m : modes) {
+                    if (m == Mode.FULL) {
+                        rows.get(m).add(runFull(q));   // its enhanceQuery call replays the same record
+                        externalByQuery.put(q.id(), lastExternal);
+                    } else {
+                        rows.get(m).add(runLocal(m, p));
+                    }
+                }
+                System.out.println("[eval] " + q.id() + " done");
+                Thread.sleep(500);
+            }
+        } finally {
+            queryService.saveRewriteReplay();   // successes so far are kept even if the run stops
         }
 
         // LLM-eligible = multi-word queries (single-word queries use the deterministic cleaner by design).
         long eligible = queries.stream().filter(q -> q.text().trim().split("\\s+").length > 1).count();
         int fallbacks = (int) queries.stream().filter(q -> queryService.wasRewriteFallback(q.text())).count();
-        System.out.println("[eval] rewrite fallbacks: " + fallbacks + " of " + eligible + " LLM-eligible queries");
-        queryService.saveRewriteReplay();
+        int geminiCalls = queryService.getGeminiCallCount() - callsAtStart;
+        System.out.println("[eval] rewrite llm_error records: " + fallbacks + " of " + eligible
+                + " LLM-eligible queries; Gemini HTTP calls this run: " + geminiCalls);
         writeEvaluationOutputs(queries, rows, rewriteMs, fallbacks, (int) eligible);
+        writeExternalReport(queries, externalByQuery, geminiCalls);
+        if (requireReplay && geminiCalls != 0) {
+            throw new IllegalStateException("Replay run made " + geminiCalls + " Gemini calls; expected 0.");
+        }
+    }
+
+    /**
+     * Retry phase (harness only): re-attempts every llm_error query, paced, with Retry-After or backoff.
+     * Successful retries overwrite the error record. A query that still fails after MAX_RETRY_ATTEMPTS
+     * stops the run; its error record is left as is (nothing new is recorded).
+     */
+    private void retryLlmErrors(List<Query> queries) throws InterruptedException {
+        int retried = 0;
+        for (Query q : queries) {
+            if (!"llm_error".equals(queryService.rewriteReason(q.text()))) continue;
+            retried++;
+            boolean ok = false;
+            String detail = "";
+            for (int attempt = 1; attempt <= MAX_RETRY_ATTEMPTS && !ok; attempt++) {
+                paceGemini();
+                queryService.enhanceQuery(q.text());
+                ok = !"llm_error".equals(queryService.rewriteReason(q.text()));
+                if (ok) break;
+                detail = String.valueOf(queryService.rewriteDetail(q.text()));
+                System.out.println("[retry] " + q.id() + " attempt " + attempt + " failed: " + detail);
+                if (attempt < MAX_RETRY_ATTEMPTS) Thread.sleep(backoffMs(detail, attempt));
+            }
+            if (!ok) {
+                throw new IllegalStateException("STOP: " + q.id() + " ('" + q.text() + "') still llm_error after "
+                        + MAX_RETRY_ATTEMPTS + " attempts (" + detail + "). Not recorded; run stopped.");
+            }
+            System.out.println("[retry] " + q.id() + " recorded as " + queryService.rewriteReason(q.text()));
+        }
+        System.out.println("[retry] llm_error queries retried: " + retried);
+    }
+
+    /** Waits so that consecutive Gemini HTTP attempts are at least GEMINI_GAP_MS apart. */
+    private static void paceGemini() throws InterruptedException {
+        long wait = lastGeminiCallMs + GEMINI_GAP_MS - System.currentTimeMillis();
+        if (wait > 0) Thread.sleep(wait);
+        lastGeminiCallMs = System.currentTimeMillis();
+    }
+
+    /** Retry-After seconds from the recorded detail if present, else exponential backoff 15s, 30s, ... */
+    static long backoffMs(String detail, int attempt) {
+        Matcher m = RETRY_AFTER.matcher(detail == null ? "" : detail);
+        long ms = m.find() ? Long.parseLong(m.group(1)) * 1000L : 15_000L << (attempt - 1);
+        return Math.min(Math.max(ms, GEMINI_GAP_MS), MAX_BACKOFF_MS);
+    }
+
+    /** Per-query external failures (Google Books, Open Library) for FULL runs. Report only. */
+    private void writeExternalReport(List<Query> queries, Map<String, List<ExternalSourceEvents.Event>> byQuery,
+                                     int geminiCalls) throws IOException {
+        Map<String, String> textById = new HashMap<>();
+        for (Query q : queries) textById.put(q.id(), q.text());
+        StringBuilder csv = new StringBuilder("query_id,query,source,kind,detail\n");
+        StringBuilder md = new StringBuilder("\n## External source failures (FULL)\n\n");
+        List<String> rowsMd = new ArrayList<>();
+        for (Query q : queries) {
+            List<ExternalSourceEvents.Event> ev = byQuery.getOrDefault(q.id(), List.of());
+            if (ev.isEmpty()) continue;
+            for (ExternalSourceEvents.Event e : ev) {
+                csv.append(csvCell(q.id())).append(',').append(csvCell(textById.get(q.id()))).append(',')
+                   .append(csvCell(e.source())).append(',').append(csvCell(e.kind())).append(',')
+                   .append(csvCell(e.detail())).append('\n');
+            }
+            rowsMd.add("| " + q.id() + " | " + q.text() + " | " + ev.stream()
+                    .map(e -> e.source() + " " + e.kind() + " (" + e.detail() + ")")
+                    .collect(java.util.stream.Collectors.joining("; ")) + " |");
+        }
+        Files.writeString(OUT.resolve("external_failures.csv"), csv.toString());
+        md.append("Queries with at least one Google Books or Open Library failure or timeout: **")
+          .append(rowsMd.size()).append(" of ").append(queries.size()).append("**.\n\n");
+        md.append("Gemini HTTP calls in this run: ").append(geminiCalls).append("\n\n");
+        if (!rowsMd.isEmpty()) {
+            md.append("| Query ID | Query | External events |\n|---|---|---|\n");
+            rowsMd.forEach(r -> md.append(r).append('\n'));
+        }
+        Files.writeString(OUT.resolve("evaluation_summary.md"), md.toString(),
+                java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+        System.out.println("[eval] external-failure flagged queries: " + rowsMd.size() + " of " + queries.size());
+    }
+
+    private static String csvCell(String v) {
+        return "\"" + (v == null ? "" : v.replace("\"", "\"\"")) + "\"";
     }
 
     // =====================================================================
@@ -351,6 +473,7 @@ public class EvaluationRunner {
     /** Production FULL path: searchFastSources with the cache cleared. Includes its own rewrite call. */
     private Row runFull(Query q) {
         clearSearchCache();
+        ExternalSourceEvents.drain();   // drop events from earlier calls
         long before = bookService.getShortCircuitCount();
         Row r = timed(Mode.FULL, q, () -> {
             BookSearchResponse resp = bookService.searchFastSources(q.text());
@@ -360,6 +483,7 @@ public class EvaluationRunner {
             titles.addAll(titlesOf(resp.getOpenLibraryBookResults(), OpenLibraryBookDto::getTitle));
             return titles;
         });
+        lastExternal = ExternalSourceEvents.drain();
         boolean sc = bookService.getShortCircuitCount() > before;
         return new Row(r.q(), r.mode(), r.titles(), r.s(), r.ms(), sc, r.error());
     }
