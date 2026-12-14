@@ -5,7 +5,9 @@ Saved outputs of the thesis evaluation harness (`src/test/java/com/project/smart
 | Path | Contents |
 |---|---|
 | `rewrites.json` | Recorded Gemini query rewrites for all 45 queries (42 `llm`, 3 `short_query`, 0 `llm_error`). Replay input. |
-| `pass1/`, `pass2/` | Two independent replay runs of the four local modes (`FTS_ONLY`, `SEMANTIC_ONLY`, `HYBRID_LOCAL_NO_REWRITE`, `HYBRID_LOCAL_REWRITE`). `evaluation_summary.md/.csv`, `per_query_<MODE>.csv`, `top10_<MODE>.csv` (qid, group, rank, title, judged), `external_failures.csv`. |
+| `pass3-condensed/` | Latest replay of the four local modes with the condensed-list section (unjudged results removed before scoring, shown beside the full metrics). Same file layout as the passes. |
+| `alpha-sweep/` | Alpha sweep for `HYBRID_LOCAL_NO_REWRITE` (no rewrite, no external calls). `alpha_sweep.md/.csv`, and `alpha_split.json` with the stratified dev/test ids (seed 42). |
+
 
 The external response cache is deliberately not included.
 
@@ -37,5 +39,7 @@ Outputs are written to `target/eval/local-run/`. Compare `evaluation_summary.csv
 Notes:
 - `-Dsearch.hydrate-external-results=false` is required so the corpus does not change during a run.
 - `-Deval.requireReplay=true` aborts the run if any rewrite is missing or would call Gemini.
-- The alpha sweep and benchmarks are separate test methods; see the top-level README.
+- The alpha sweep is a separate test method (no rewrite, no external calls). Run it with `mvn test -Dtest=EvaluationRunner#runAlphaSweep -Dsurefire.failIfNoSpecifiedTests=false -Dsearch.hydrate-external-results=false -Deval.out=target/eval/alpha`. Alpha is chosen on the dev split only.
+- `EvaluationRunner#runBenchmarks` still contains an older copy of the alpha sweep (it also runs external-API benchmarks). Use `runAlphaSweep` instead.
+- `GOOGLE_BOOKS_API_KEY` (optional) is appended to Google Books request URLs only when non-empty. It is excluded from cache keys, the cache file and failure messages. It is not used by the local modes.
 - Metric definitions match `SearchEvaluator`: relevant titles are de-duplicated, DCG uses log2 discounting with gain 2^rel − 1, and MRR is computed over the full list.

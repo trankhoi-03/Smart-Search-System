@@ -2,6 +2,7 @@ package com.project.smartsearchsystem.service;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.RestClientException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -56,8 +57,26 @@ public final class ExternalSourceEvents {
         }
     }
 
+    /**
+     * Carries only the description of a failure. Used to rethrow errors whose messages echo a request URL
+     * containing a secret (an API key); no cause is attached so the URL cannot surface through it.
+     */
+    public static final class Redacted extends RuntimeException {
+        public Redacted(String detail) {
+            super(detail);
+        }
+    }
+
+    /** Converts a RestTemplate failure into a {@link Redacted} with the same event detail and no URL. */
+    public static RuntimeException redact(RestClientException e) {
+        return new Redacted(describe(e));
+    }
+
     /** Exception type and HTTP status only (no message, which may echo response bodies). */
     private static String describe(Throwable t) {
+        if (t instanceof Redacted r) {
+            return r.getMessage();
+        }
         if (t instanceof HttpStatusCodeException h) {
             HttpHeaders headers = h.getResponseHeaders();
             String retryAfter = headers == null ? null : headers.getFirst(HttpHeaders.RETRY_AFTER);

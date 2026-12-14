@@ -67,10 +67,18 @@ public class ExternalResponseCache {
     }
 
     public ResponseEntity<String> get(String source, RestTemplate rt, String url) {
+        return get(source, rt, url, url);
+    }
+
+    /**
+     * Sends {@code liveUrl} but keys the cache by {@code cacheUrl}. Used when the live URL carries a secret
+     * (e.g. an API key) that must not reach cache keys or the cache file.
+     */
+    public ResponseEntity<String> get(String source, RestTemplate rt, String liveUrl, String cacheUrl) {
         if (mode == Mode.OFF) {
-            return rt.getForEntity(url, String.class);
+            return rt.getForEntity(liveUrl, String.class);
         }
-        return fetch(source, url, () -> rt.getForEntity(url, String.class));
+        return fetch(source, cacheUrl, () -> rt.getForEntity(liveUrl, String.class));
     }
 
     public ResponseEntity<String> get(String source, RestTemplate rt, URI uri) {
