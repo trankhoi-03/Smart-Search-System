@@ -21,6 +21,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.jdbc.core.JdbcTemplate;
+import com.project.smartsearchsystem.service.ExternalResponseCache;
 import com.project.smartsearchsystem.service.ExternalSourceEvents;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -89,6 +90,7 @@ public class EvaluationRunner {
     @Autowired private GoogleBookService googleBookService;
     @Autowired private OpenLibraryService openLibraryService;
     @Autowired private JdbcTemplate jdbcTemplate;
+    @Autowired private ExternalResponseCache externalCache;
 
     // =====================================================================
     // Evaluation: all five modes
@@ -104,10 +106,16 @@ public class EvaluationRunner {
         queryService.enableRewriteReplay(REWRITES);
         List<Query> queries = limited(loadQueries());
         int callsAtStart = queryService.getGeminiCallCount();
+        int externalAtStart = externalCache.liveCalls();
         System.out.println("[eval] database=" + db + " queries=" + queries.size() + " modes=" + modes
                 + " rewrites=" + REWRITES.toAbsolutePath() + " retryLlmErrors=" + retryLlmErrors
-                + " requireReplay=" + requireReplay);
+                + " requireReplay=" + requireReplay + " externalMode=" + externalCache.mode());
 
+        if (requireReplay && modes.contains(Mode.FULL)
+                && externalCache.mode() != ExternalResponseCache.Mode.REPLAY) {
+            throw new IllegalStateException("requireReplay with FULL needs -Deval.external.mode=replay (mode is "
+                    + externalCache.mode() + ")");
+        }
         if (requireReplay) {
             List<String> pending = queries.stream()
                     .filter(q -> "llm_error".equals(queryService.rewriteReason(q.text())))
@@ -138,17 +146,19 @@ public class EvaluationRunner {
                 rewriteMs.add(p.rewriteMs());
                 for (Mode m : modes) {
                     if (m == Mode.FULL) {
-                        rows.get(m).add(runFull(q));   // its enhanceQuery call replays the same record
+                        rows.get(m).add(runFullWithExternalPolicy(q));   // its enhanceQuery call replays the same record
                         externalByQuery.put(q.id(), lastExternal);
                     } else {
                         rows.get(m).add(runLocal(m, p));
                     }
                 }
                 System.out.println("[eval] " + q.id() + " done");
+                externalCache.save();   // no-op unless recording
                 Thread.sleep(500);
             }
         } finally {
             queryService.saveRewriteReplay();   // successes so far are kept even if the run stops
+            externalCache.save();
         }
 
         // LLM-eligible = multi-word queries (single-word queries use the deterministic cleaner by design).
@@ -162,9 +172,41 @@ public class EvaluationRunner {
         String corpus = String.format(Locale.US, "Corpus: %d books in `books`; %d with embedding (%.1f%%).",
                 books, withEmb, books == 0 ? 0.0 : 100.0 * withEmb / books);
         writeEvaluationOutputs(queries, rows, rewriteMs, fallbacks, (int) eligible, corpus);
-        writeExternalReport(queries, externalByQuery, geminiCalls);
+        int externalCalls = externalCache.liveCalls() - externalAtStart;
+        System.out.println("[eval] live external HTTP attempts this run: " + externalCalls
+                + " (external mode " + externalCache.mode() + ", cached entries " + externalCache.entryCount() + ")");
+        writeExternalReport(queries, externalByQuery, geminiCalls, externalCalls);
         if (requireReplay && geminiCalls != 0) {
             throw new IllegalStateException("Replay run made " + geminiCalls + " Gemini calls; expected 0.");
+        }
+        if (requireReplay && externalCalls != 0) {
+            throw new IllegalStateException("Replay run made " + externalCalls + " external HTTP calls; expected 0.");
+        }
+    }
+
+    /**
+     * External policy for FULL. OFF: one run, unchanged. RECORD: a query with any Google/Open Library event is
+     * re-run after backoff (successful responses are already cached, so only failed calls are repeated); after
+     * MAX_RETRY_ATTEMPTS it STOPs. REPLAY: any event is a STOP (no live calls are expected).
+     */
+    private Row runFullWithExternalPolicy(Query q) throws InterruptedException {
+        ExternalResponseCache.Mode mode = externalCache.mode();
+        for (int attempt = 1; ; attempt++) {
+            Row row = runFull(q);
+            if (lastExternal.isEmpty() || mode == ExternalResponseCache.Mode.OFF) {
+                return row;
+            }
+            String summary = lastExternal.stream()
+                    .map(e -> e.source() + " " + e.kind() + " (" + e.detail() + ")")
+                    .collect(Collectors.joining("; "));
+            if (mode == ExternalResponseCache.Mode.REPLAY || attempt >= MAX_RETRY_ATTEMPTS) {
+                throw new IllegalStateException("STOP: " + q.id() + " still has external failures after "
+                        + attempt + " attempt(s) (" + mode + "): " + summary);
+            }
+            long wait = backoffMs(summary, attempt);
+            System.out.println("[external] " + q.id() + " attempt " + attempt + " had failures; waiting "
+                    + wait + " ms: " + summary);
+            Thread.sleep(wait);
         }
     }
 
@@ -214,7 +256,7 @@ public class EvaluationRunner {
 
     /** Per-query external failures (Google Books, Open Library) for FULL runs. Report only. */
     private void writeExternalReport(List<Query> queries, Map<String, List<ExternalSourceEvents.Event>> byQuery,
-                                     int geminiCalls) throws IOException {
+                                     int geminiCalls, int externalCalls) throws IOException {
         Map<String, String> textById = new HashMap<>();
         for (Query q : queries) textById.put(q.id(), q.text());
         StringBuilder csv = new StringBuilder("query_id,query,source,kind,detail\n");
@@ -236,6 +278,9 @@ public class EvaluationRunner {
         md.append("Queries with at least one Google Books or Open Library failure or timeout: **")
           .append(rowsMd.size()).append(" of ").append(queries.size()).append("**.\n\n");
         md.append("Gemini HTTP calls in this run: ").append(geminiCalls).append("\n\n");
+        md.append("Live external HTTP attempts in this run: ").append(externalCalls)
+          .append(" (external mode ").append(externalCache.mode()).append(", cached responses ")
+          .append(externalCache.entryCount()).append(")\n\n");
         if (!rowsMd.isEmpty()) {
             md.append("| Query ID | Query | External events |\n|---|---|---|\n");
             rowsMd.forEach(r -> md.append(r).append('\n'));
