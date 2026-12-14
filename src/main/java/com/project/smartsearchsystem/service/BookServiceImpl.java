@@ -131,6 +131,7 @@ public class BookServiceImpl implements BookService {
                 }).orTimeout(5, TimeUnit.SECONDS)
                 .exceptionally(ex -> {
                     log.warn("Google Books search failed", ex);
+                    ExternalSourceEvents.record("google", ex);
                     return Collections.emptyList();
                 });
 
@@ -140,6 +141,7 @@ public class BookServiceImpl implements BookService {
                 .orTimeout(15, TimeUnit.SECONDS)
                 .exceptionally(ex -> {
                     log.warn("Open Library search failed", ex);
+                    ExternalSourceEvents.record("openlibrary", ex);
                     return Collections.emptyList();
                 });
 

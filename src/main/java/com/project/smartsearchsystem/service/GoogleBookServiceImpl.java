@@ -37,6 +37,7 @@ public class GoogleBookServiceImpl implements GoogleBookService {
 
             ResponseEntity<String> response = restTemplate.getForEntity(requestUrl, String.class);
             if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
+                ExternalSourceEvents.record("google", "http", "HTTP " + response.getStatusCode().value());
                 return List.of();
             }
 
@@ -108,6 +109,7 @@ public class GoogleBookServiceImpl implements GoogleBookService {
 
         } catch (Exception e) {
             log.warn("Google Books search failed completely", e);
+            ExternalSourceEvents.record("google", e);
             return results;        // ← return partial results instead of empty
         }
     }

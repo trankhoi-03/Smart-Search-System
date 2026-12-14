@@ -45,6 +45,7 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
             log.debug("Open Library response received: status={}", response.getStatusCode());
 
             if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
+                ExternalSourceEvents.record("openlibrary", "http", "HTTP " + response.getStatusCode().value());
                 return List.of();
             }
 
@@ -144,6 +145,7 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
 
         } catch (Exception e) {
             log.warn("Open Library search failed completely", e);
+            ExternalSourceEvents.record("openlibrary", e);
             return results;        // ← return partial results instead of empty
         }
     }
