@@ -157,7 +157,11 @@ public class EvaluationRunner {
         int geminiCalls = queryService.getGeminiCallCount() - callsAtStart;
         System.out.println("[eval] rewrite llm_error records: " + fallbacks + " of " + eligible
                 + " LLM-eligible queries; Gemini HTTP calls this run: " + geminiCalls);
-        writeEvaluationOutputs(queries, rows, rewriteMs, fallbacks, (int) eligible);
+        Long books = jdbcTemplate.queryForObject("SELECT count(*) FROM books", Long.class);
+        Long withEmb = jdbcTemplate.queryForObject("SELECT count(*) FROM books WHERE embedding IS NOT NULL", Long.class);
+        String corpus = String.format(Locale.US, "Corpus: %d books in `books`; %d with embedding (%.1f%%).",
+                books, withEmb, books == 0 ? 0.0 : 100.0 * withEmb / books);
+        writeEvaluationOutputs(queries, rows, rewriteMs, fallbacks, (int) eligible, corpus);
         writeExternalReport(queries, externalByQuery, geminiCalls);
         if (requireReplay && geminiCalls != 0) {
             throw new IllegalStateException("Replay run made " + geminiCalls + " Gemini calls; expected 0.");
@@ -700,8 +704,20 @@ public class EvaluationRunner {
         return out;
     }
 
+    /** Top-10 results with no ground-truth label (normalized title not in the query's relevance map). */
+    static double unjudged10(Row r) {
+        long judged = r.titles().stream().limit(10)
+                .filter(t -> r.q().relevance().containsKey(normalizeTitle(t))).count();
+        return Math.min(10, r.titles().size()) - judged;
+    }
+
+    private static String meanUnjudged(List<Row> r) {
+        return r.isEmpty() ? "" : String.format(Locale.US, "%.2f",
+                r.stream().mapToDouble(EvaluationRunner::unjudged10).average().orElse(0.0));
+    }
+
     private void writeEvaluationOutputs(List<Query> queries, Map<Mode, List<Row>> rows, List<Double> rewriteMs,
-                                        int fallbacks, int eligible) throws IOException {
+                                        int fallbacks, int eligible, String corpus) throws IOException {
         List<String> groups = queries.stream().map(Query::group).distinct().sorted().toList();
         StringBuilder md = new StringBuilder();
         StringBuilder csv = new StringBuilder("scope,mode,n,p5,p10,r5,r10,ndcg5,ndcg10,mrr,p50_ms,p95_ms,errors,short_circuits\n");
@@ -710,6 +726,7 @@ public class EvaluationRunner {
         md.append("Generated ").append(LocalDateTime.now()).append(" | ground truth: `ground_truth_final.json` (")
           .append(queries.size()).append(" queries)\n\n");
         md.append("Config: ").append(searchProperties).append("\n\n");
+        md.append(corpus).append("\n\n");
         md.append("Latency: FULL = end-to-end `searchFastSources` (includes its own rewrite, external APIs). Local modes = retrieval only, excluding the rewrite call. Rewrite latency reported separately. Cache cleared before each FULL call.\n\n");
 
         md.append("## Overall\n\n");
@@ -736,6 +753,18 @@ public class EvaluationRunner {
             md.append("\n");
         }
 
+        md.append("\n## Unjudged@10 (mean per query: top-10 results with no ground-truth label)\n\n");
+        md.append("| Group | ").append(rows.keySet().stream().map(Enum::name).collect(Collectors.joining(" | "))).append(" |\n");
+        md.append("|---|").append("---|".repeat(rows.size())).append("\n");
+        for (String g : groups) {
+            md.append("| ").append(g);
+            for (Mode m : rows.keySet()) md.append(" | ").append(meanUnjudged(rows.get(m).stream().filter(x -> x.q().group().equals(g)).toList()));
+            md.append(" |\n");
+        }
+        md.append("| ALL");
+        for (Mode m : rows.keySet()) md.append(" | ").append(meanUnjudged(rows.get(m)));
+        md.append(" |\n\n");
+
         md.append("## Notes\n\n");
         md.append("- FULL's rewrite is called once by the harness (for `REWRITE` latency) and again inside `searchFastSources`; Gemini output may differ between calls.\n");
         md.append("- SEMANTIC_ONLY ranks the DB top-30 ANN candidates by cosine similarity computed in Java; no distance threshold is applied.\n");
@@ -756,6 +785,18 @@ public class EvaluationRunner {
                         r.error() == null ? "" : r.error().replace(",", ";")));
             }
             Files.writeString(OUT.resolve("per_query_" + m.name() + ".csv"), pq.toString(), StandardCharsets.UTF_8);
+
+            StringBuilder t10 = new StringBuilder("qid,group,rank,title,judged\n");
+            for (Row r : rows.get(m)) {
+                List<String> top = r.titles();
+                for (int i = 0; i < Math.min(10, top.size()); i++) {
+                    String t = top.get(i);
+                    boolean judged = r.q().relevance().containsKey(normalizeTitle(t));
+                    t10.append(r.q().id()).append(',').append(r.q().group()).append(',').append(i + 1).append(',')
+                       .append(csvCell(t)).append(',').append(judged ? 1 : 0).append('\n');
+                }
+            }
+            Files.writeString(OUT.resolve("top10_" + m.name() + ".csv"), t10.toString(), StandardCharsets.UTF_8);
         }
 
         System.out.println(md);
