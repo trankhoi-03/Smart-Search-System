@@ -4,7 +4,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.project.smartsearchsystem.config.SearchProperties;
 import com.project.smartsearchsystem.dto.BookSearchResponse;
-import com.project.smartsearchsystem.dto.ExternalSearchResults;
 import com.project.smartsearchsystem.dto.GoogleBookDto;
 import com.project.smartsearchsystem.dto.OpenLibraryBookDto;
 import com.project.smartsearchsystem.entity.Book;
@@ -295,165 +294,6 @@ public class EvaluationRunner {
     }
 
     // =====================================================================
-    // Benchmarks: (a) sequential vs parallel external, (b) cache miss vs hit,
-    //             (c) alpha sweep on local hybrid rerank
-    // =====================================================================
-    @Test
-    public void runBenchmarks() throws Exception {
-        Files.createDirectories(OUT);
-        requireDatabase();
-        requireEvaluationConfig();
-        queryService.enableRewriteReplay(REWRITES);
-        List<Query> queries = loadQueries();
-        StringBuilder md = new StringBuilder();
-        StringBuilder csv = new StringBuilder("benchmark,key,value\n");
-        md.append("# Benchmarks\n\nGenerated ").append(LocalDateTime.now()).append("\n\n");
-        md.append("Config: ").append(searchProperties).append("\n\n");
-
-        // ---- (a) external sequential vs parallel ----
-        List<Double> seqMs = new ArrayList<>();
-        List<Double> parMs = new ArrayList<>();
-        List<Double> pairRatio = new ArrayList<>();
-        int seqErr = 0, parErr = 0;
-        for (int i = 0; i < queries.size(); i++) {
-            String text = queries.get(i).text();
-            double s, p;
-            // Alternate order per query to reduce warm-up / network-state bias.
-            if (i % 2 == 0) {
-                double[] a = timeSequential(text); double[] b = timeParallel(text);
-                s = a[0]; p = b[0]; seqErr += (int) a[1]; parErr += (int) b[1];
-            } else {
-                double[] b = timeParallel(text); double[] a = timeSequential(text);
-                s = a[0]; p = b[0]; seqErr += (int) a[1]; parErr += (int) b[1];
-            }
-            seqMs.add(s); parMs.add(p);
-            if (p > 0) pairRatio.add(s / p);
-            Thread.sleep(500);
-        }
-        md.append("## (a) External APIs: sequential (Google then Open Library) vs parallel (`searchGoogleAndOpenLib`)\n\n");
-        md.append("Order alternated per query. Sequential path has no timeouts; parallel path uses the production 5s/15s timeouts.\n\n");
-        md.append("| Path | n | p50 ms | p95 ms | mean ms | errors |\n|---|---|---|---|---|---|\n");
-        md.append(benchRow("Sequential", seqMs, seqErr)).append(benchRow("Parallel", parMs, parErr));
-        md.append("\nMedian of per-query paired ratio (seq/par): ").append(fmt(percentile(pairRatio, 0.5))).append("\n\n");
-        csv.append(String.format(Locale.US, "external_seq,p50_ms,%.1f%n", percentile(seqMs, 0.5)));
-        csv.append(String.format(Locale.US, "external_seq,p95_ms,%.1f%n", percentile(seqMs, 0.95)));
-        csv.append(String.format(Locale.US, "external_par,p50_ms,%.1f%n", percentile(parMs, 0.5)));
-        csv.append(String.format(Locale.US, "external_par,p95_ms,%.1f%n", percentile(parMs, 0.95)));
-        csv.append(String.format(Locale.US, "external_par,median_paired_ratio_seq_over_par,%.4f%n", percentile(pairRatio, 0.5)));
-
-        // ---- (b) searchFastSources cache miss vs hit ----
-        List<Double> missMs = new ArrayList<>();
-        List<Double> hitMsCached = new ArrayList<>();
-        List<Double> hitMsCachedSc = new ArrayList<>();
-        int cachedCount = 0, scCount = 0, scCachedCount = 0, missErr = 0;
-        for (Query q : queries) {
-            clearSearchCache();
-            long before = bookService.getShortCircuitCount();
-            long t0 = System.nanoTime();
-            boolean missFailed = false;
-            try { bookService.searchFastSources(q.text()); } catch (RuntimeException e) { missFailed = true; missErr++; }
-            double miss = (System.nanoTime() - t0) / 1e6;
-            boolean sc = bookService.getShortCircuitCount() > before;
-            if (sc) scCount++;
-            if (!missFailed) missMs.add(miss);
-
-            Cache cache = cacheManager.getCache(CACHE_NAME);
-            boolean cachedBeforeHit = cache != null && cache.get(q.text()) != null;
-            t0 = System.nanoTime();
-            try { bookService.searchFastSources(q.text()); } catch (RuntimeException e) { missErr++; }
-            double hit = (System.nanoTime() - t0) / 1e6;
-            if (cachedBeforeHit) {
-                cachedCount++;
-                hitMsCached.add(hit);
-                if (sc) { scCachedCount++; hitMsCachedSc.add(hit); }
-            }
-            Thread.sleep(500);
-        }
-        md.append("## (b) `searchFastSources` cache miss vs hit\n\n");
-        md.append("Miss = cache cleared, then one call. Hit = immediate second call. A hit is only counted when the cache entry is present before the second call (the async eviction after external persistence can remove it for non-short-circuit queries).\n\n");
-        md.append("| Series | n | p50 ms | p95 ms | mean ms |\n|---|---|---|---|---|\n");
-        md.append(String.format(Locale.US, "| Miss (all queries) | %d | %s | %s | %s |%n", missMs.size(),
-                fmt1(percentile(missMs, 0.5)), fmt1(percentile(missMs, 0.95)), fmt1(mean(missMs))));
-        md.append(String.format(Locale.US, "| Hit (entry present before 2nd call) | %d | %s | %s | %s |%n", hitMsCached.size(),
-                fmt1(percentile(hitMsCached, 0.5)), fmt1(percentile(hitMsCached, 0.95)), fmt1(mean(hitMsCached))));
-        md.append(String.format(Locale.US, "| Hit, short-circuit queries only | %d | %s | %s | %s |%n", hitMsCachedSc.size(),
-                fmt1(percentile(hitMsCachedSc, 0.5)), fmt1(percentile(hitMsCachedSc, 0.95)), fmt1(mean(hitMsCachedSc))));
-        md.append(String.format(Locale.US, "%nShort-circuit queries on miss: %d / %d. Hits with entry present: %d / %d. Errors: %d.%n%n",
-                scCount, queries.size(), cachedCount, queries.size(), missErr));
-        csv.append(String.format(Locale.US, "cache_miss,p50_ms,%.1f%n", percentile(missMs, 0.5)));
-        csv.append(String.format(Locale.US, "cache_hit_present,p50_ms,%.1f%n", percentile(hitMsCached, 0.5)));
-        csv.append(String.format(Locale.US, "cache_hit_present,n,%d%n", hitMsCached.size()));
-        csv.append(String.format(Locale.US, "cache_hit_sc,p50_ms,%.1f%n", percentile(hitMsCachedSc, 0.5)));
-        csv.append(String.format(Locale.US, "cache_hit_sc,n,%d%n", hitMsCachedSc.size()));
-        csv.append(String.format(Locale.US, "short_circuit_on_miss,count,%d%n", scCount));
-
-        // ---- (c) alpha sweep: stratified dev/test split; alpha chosen on dev only ----
-        Set<String> devIds = devIds(queries, SPLIT_SEED);
-        Map<Double, Map<String, Row>> sweep = new LinkedHashMap<>();
-        for (double a : SWEEP_ALPHAS) sweep.put(a, new LinkedHashMap<>());
-        for (Query q : queries) {
-            Prep p = prepare(q);
-            Cand c = candidates(p, p.rewritten());
-            for (double a : SWEEP_ALPHAS) {
-                List<Book> ranked = BookUtils.reRankLocal(new ArrayList<>(c.books()), c.vector(),
-                        q.text(), p.rewritten(), a, searchProperties.lexicalFilterEnabled());
-                sweep.get(a).put(q.id(), makeRow(q, Mode.HYBRID_LOCAL_REWRITE,
-                        titlesOf(ranked, Book::getTitle), 0, false, null));
-            }
-            Thread.sleep(200);
-        }
-        List<Query> devQ = queries.stream().filter(q -> devIds.contains(q.id())).toList();
-        List<Query> testQ = queries.stream().filter(q -> !devIds.contains(q.id())).toList();
-        Map<Double, Scores> devS = new LinkedHashMap<>(), testS = new LinkedHashMap<>(), allS = new LinkedHashMap<>();
-        for (double a : SWEEP_ALPHAS) {
-            devS.put(a, meanScores(rowsFor(sweep.get(a), devQ)));
-            testS.put(a, meanScores(rowsFor(sweep.get(a), testQ)));
-            allS.put(a, meanScores(rowsFor(sweep.get(a), queries)));
-        }
-        // Selection uses DEV ONLY: max dev NDCG@10, ties broken by closeness to the default alpha.
-        double chosen = SWEEP_ALPHAS[0];
-        for (double a : SWEEP_ALPHAS) {
-            int cmp = Double.compare(devS.get(a).ndcg10(), devS.get(chosen).ndcg10());
-            if (cmp > 0 || (cmp == 0 && Math.abs(a - DEFAULT_ALPHA_REF) < Math.abs(chosen - DEFAULT_ALPHA_REF))) {
-                chosen = a;
-            }
-        }
-
-        md.append("## (c) Alpha sweep (local hybrid rerank only; candidates precomputed per query; rewrite replayed)\n\n");
-        md.append("Lexical filter kept at configured value. FULL mode also uses alpha for its short-circuit path and external rerank; this sweep does not cover that.\n\n");
-        md.append(String.format(Locale.US, "Split: stratified by group, seed %d. Dev n=%d, test n=%d. Alpha selected on **dev** (max NDCG@10; ties to 0.70). Test is reported once, at the chosen alpha.%n%n",
-                SPLIT_SEED, devQ.size(), testQ.size()));
-        md.append("| alpha | dev NDCG@10 | dev MRR | dev P@10 | test NDCG@10 | test MRR | test P@10 | all-45 NDCG@10 | all-45 MRR | all-45 P@10 |\n");
-        md.append("|---|---|---|---|---|---|---|---|---|---|\n");
-        for (double a : SWEEP_ALPHAS) {
-            Scores d = devS.get(a), t = testS.get(a), al = allS.get(a);
-            md.append(String.format(Locale.US, "| %.1f | %s | %s | %s | %s | %s | %s | %s | %s | %s |%n", a,
-                    fmt(d.ndcg10()), fmt(d.mrr()), fmt(d.p10()), fmt(t.ndcg10()), fmt(t.mrr()), fmt(t.p10()),
-                    fmt(al.ndcg10()), fmt(al.mrr()), fmt(al.p10())));
-            csv.append(String.format(Locale.US, "alpha_sweep,%.1f,dev_ndcg10=%.4f,test_ndcg10=%.4f,all_ndcg10=%.4f,test_mrr=%.4f,all_mrr=%.4f%n",
-                    a, d.ndcg10(), t.ndcg10(), al.ndcg10(), t.mrr(), al.mrr()));
-        }
-        Scores testChosen = testS.get(chosen), testDefault = testS.get(DEFAULT_ALPHA_REF);
-        md.append(String.format(Locale.US, "%nSelected alpha (dev): **%.1f**. Test NDCG@10 at selected %s vs default 0.70 %s (delta %+.4f). Test MRR at selected %s vs 0.70 %s.%n%n",
-                chosen, fmt(testChosen.ndcg10()), fmt(testDefault.ndcg10()), testChosen.ndcg10() - testDefault.ndcg10(),
-                fmt(testChosen.mrr()), fmt(testDefault.mrr())));
-        csv.append(String.format(Locale.US, "alpha_selected,%.1f,test_ndcg10=%.4f,default_test_ndcg10=%.4f%n",
-                chosen, testChosen.ndcg10(), testDefault.ndcg10()));
-        new ObjectMapper().writerWithDefaultPrettyPrinter().writeValue(OUT.resolve("alpha_split.json").toFile(),
-                Map.of("seed", SPLIT_SEED, "dev", devQ.stream().map(Query::id).sorted().toList(),
-                        "test", testQ.stream().map(Query::id).sorted().toList()));
-        queryService.saveRewriteReplay();
-        md.append("Sensitivity: the all-45 column is descriptive only (it includes the dev queries used for selection).\n\n");
-
-        md.append("\nSanity: alpha=").append(searchProperties.alpha())
-          .append(" row should equal HYBRID_LOCAL_REWRITE in evaluation_summary.md when the config alpha is 0.70 (same code path).\n");
-
-        Files.writeString(OUT.resolve("benchmarks.md"), md.toString(), StandardCharsets.UTF_8);
-        Files.writeString(OUT.resolve("benchmarks.csv"), csv.toString(), StandardCharsets.UTF_8);
-        System.out.println(md);
-    }
-
-    // =====================================================================
     // Alpha sweep: HYBRID_LOCAL_NO_REWRITE only. No Gemini and no external HTTP calls.
     // Alpha is chosen on the dev split only; the test split is reported once, at that alpha.
     // Run: mvn test -Dtest=EvaluationRunner#runAlphaSweep -Deval.out=target/eval/alpha
@@ -623,28 +463,6 @@ public class EvaluationRunner {
         lastExternal = ExternalSourceEvents.drain();
         boolean sc = bookService.getShortCircuitCount() > before;
         return new Row(r.q(), r.mode(), r.titles(), r.s(), r.ms(), sc, r.error());
-    }
-
-    /** Timed (external) calls for the parallel vs sequential benchmark. Returns {ms, errorFlag}. */
-    private double[] timeSequential(String text) {
-        long t0 = System.nanoTime();
-        try {
-            googleBookService.searchGoogleBooks(text);
-            openLibraryService.searchOpenLibraryBooks(text);
-            return new double[]{(System.nanoTime() - t0) / 1e6, 0};
-        } catch (RuntimeException e) {
-            return new double[]{(System.nanoTime() - t0) / 1e6, 1};
-        }
-    }
-
-    private double[] timeParallel(String text) {
-        long t0 = System.nanoTime();
-        try {
-            ExternalSearchResults r = bookService.searchGoogleAndOpenLib(text);
-            return new double[]{(System.nanoTime() - t0) / 1e6, 0};
-        } catch (RuntimeException e) {
-            return new double[]{(System.nanoTime() - t0) / 1e6, 1};
-        }
     }
 
     private void clearSearchCache() {
@@ -969,11 +787,6 @@ public class EvaluationRunner {
         csv.append(String.format(Locale.US, "%s,%s,%d,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.1f,%.1f,%d,%d%n",
                 scope, mode, r.size(), s.p5(), s.p10(), s.r5(), s.r10(), s.ndcg5(), s.ndcg10(), s.mrr(),
                 percentile(ms, 0.5), percentile(ms, 0.95), errors, sc));
-    }
-
-    private static String benchRow(String name, List<Double> xs, int errors) {
-        return String.format(Locale.US, "| %s | %d | %s | %s | %s | %d |%n", name, xs.size(),
-                fmt1(percentile(xs, 0.5)), fmt1(percentile(xs, 0.95)), fmt1(mean(xs)), errors);
     }
 
     private static String fmt(double x) { return String.format(Locale.US, "%.4f", x); }
