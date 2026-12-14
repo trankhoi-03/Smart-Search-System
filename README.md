@@ -12,7 +12,7 @@ This project was developed as a university thesis: _"Smart System for Advanced B
 - [Key Features](#key-features)
 - [System Architecture](#system-architecture)
 - [Tech Stack](#tech-stack)
-- [Evaluation Results](#evaluation-results)
+- [Evaluation](#evaluation)
 - [Prerequisites](#prerequisites)
 - [Installation & Setup](#installation--setup)
   - [1. Clone the Repository](#1-clone-the-repository)
@@ -111,18 +111,58 @@ Amazon (Selenium) is a separate endpoint (`/books/search/amazon`) and is not par
 
 ---
 
-## Evaluation Results
+## Evaluation
 
-The system was evaluated on a 45-query ground truth dataset spanning six query categories (special characters, ambiguous terms, standard topics, author+topic, version-specific, and edge cases), measured at cutoff K = 10:
+The evaluation uses a 45-query ground truth in six groups (A–F: special characters, ambiguous terms, standard topics, author+topic, version-specific, edge cases) with graded relevance, scored at cutoff 10. The numbers below come from the **local modes**: they replay stored Gemini rewrites and make no external API calls, so they can be reproduced from the committed artifacts in [`docs/evaluation/`](docs/evaluation/README.md). Google Books and Open Library are not part of these numbers.
 
-| Metric            | Score  |
-| ----------------- | ------ |
-| Mean Precision@10 | 0.6567 |
-| Mean Recall@10    | 0.5225 |
-| Mean NDCG@10      | 0.7027 |
-| MRR               | 0.7556 |
+Modes: `FTS_ONLY` (PostgreSQL full-text search), `SEMANTIC_ONLY` (pgvector ANN), `HYBRID_LOCAL_NO_REWRITE` (production 70/30 fusion, no rewrite), `HYBRID_LOCAL_REWRITE` (the same with the Gemini rewrite).
 
-These results place the system in the "Good" performance range for standard Information Retrieval benchmarks — an MRR of 0.7556 means a relevant result typically appears within the top 1–2 positions. See [Known Limitations](#known-limitations) before interpreting these numbers.
+### Results (mean over 45 queries)
+
+"Condensed" drops unjudged results before scoring, so it measures ranking among judged results only. Values are shown to two decimals; the four-decimal tables are in `docs/evaluation/pass3-condensed/`.
+
+| Mode | P@10 | P@10 condensed | NDCG@10 | NDCG@10 condensed | MRR | MRR condensed |
+| --- | --- | --- | --- | --- | --- | --- |
+| `FTS_ONLY` | 0.33 | 0.56 | 0.41 | 0.70 | 0.48 | 0.80 |
+| `SEMANTIC_ONLY` | 0.43 | 0.60 | 0.47 | 0.68 | 0.67 | 0.91 |
+| `HYBRID_LOCAL_NO_REWRITE` | 0.60 | 0.68 | 0.74 | 0.82 | 0.86 | 0.93 |
+| `HYBRID_LOCAL_REWRITE` | 0.53 | 0.63 | 0.66 | 0.76 | 0.82 | 0.93 |
+
+**Paired bootstrap on per-query NDCG@10** (10,000 resamples of the 45 queries, seed 42). Each cell is the mean difference, reference minus comparison, with its 95% CI:
+
+| Comparison | Standard | Condensed |
+| --- | --- | --- |
+| `HYBRID_LOCAL_NO_REWRITE` − `FTS_ONLY` | +0.34 [+0.25, +0.42] | +0.12 [+0.01, +0.23] |
+| `HYBRID_LOCAL_NO_REWRITE` − `SEMANTIC_ONLY` | +0.27 [+0.19, +0.35] | +0.14 [+0.07, +0.22] |
+| `HYBRID_LOCAL_NO_REWRITE` − `HYBRID_LOCAL_REWRITE` | +0.08 [+0.03, +0.15] | +0.06 [+0.02, +0.11] |
+
+The condensed FTS interval excludes zero only just (lower bound +0.01).
+
+**Rewrite finding (local modes only).** In the local modes, adding the Gemini query rewrite lowered NDCG@10 from 0.74 to 0.66, and the bootstrap interval excludes zero. The rewrite also feeds the external searches in the full pipeline, which was not measured here, so this finding does not describe the deployed system.
+
+### Alpha sweep (`HYBRID_LOCAL_NO_REWRITE`, no rewrite, no external calls)
+
+The 45 queries were split by group, stratified with seed 42 (23 dev, 22 test). Alpha was chosen on the dev split only. The all-45 column is descriptive only, since it includes the dev queries.
+
+| α | Dev NDCG@10 | Test NDCG@10 | Test MRR | All-45 NDCG@10 |
+| --- | --- | --- | --- | --- |
+| 0.5 | 0.68 | 0.80 | 0.94 | 0.74 |
+| 0.6 | 0.68 | 0.80 | 0.94 | 0.74 |
+| 0.7 (default) | 0.68 | 0.81 | 0.96 | 0.74 |
+| 0.8 | 0.68 | 0.81 | 0.96 | 0.74 |
+| 0.9 | 0.68 | 0.81 | 0.96 | 0.74 |
+
+Dev selected α = 0.5, which was **not** better than the default 0.70 on the held-out test queries (test NDCG@10 0.7992 vs 0.8076; a difference of 0.0085, shown as −0.01 above). The dev curve is flat (0.6822 at 0.5 vs 0.6820 at 0.70), so the choice is within noise. The default α = 0.70 is kept, and this evaluation does not show that a tuned alpha improves results.
+
+Mean unjudged results in the top 10 per query: 3.13 for `HYBRID_LOCAL_NO_REWRITE`, 3.96 for `HYBRID_LOCAL_REWRITE`, 3.93 for `FTS_ONLY`, 5.36 for `SEMANTIC_ONLY`.
+
+### Limitations of this evaluation
+
+- **Pooled ground truth.** The judgments were pooled from this system's own output, so the scores favour its retrieval behaviour. Use them to compare configurations of this system, not as absolute accuracy. Condensed scores remove unjudged results but do not fix this bias.
+- **Partial embedding coverage (~60%).** Only 62,984 of 104,466 books have an embedding, so the semantic leg can never return the other ~40%. Semantic and hybrid scores reflect this subset. Keyword search does not depend on embeddings.
+- **FULL pipeline not reproduced.** An earlier full-pipeline run could not be reproduced: live Google Books and Open Library responses and the daily Google quota change results. No full-pipeline numbers are reported here.
+- **Tie ordering in FTS is not deterministic.** The keyword SQL has no tiebreaker, so tied results can appear in a different order between runs. In the committed passes this changed FTS MRR by 0.0001 and did not change NDCG@10. It is documented, not fixed, to keep behavior unchanged.
+- **Small sample.** 45 queries; bootstrap intervals and the alpha split reflect this, and the alpha split has 22 test queries.
 
 ### Reproducibility: Vector Index and Data Coverage
 
