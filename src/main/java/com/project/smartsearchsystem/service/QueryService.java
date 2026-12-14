@@ -34,6 +34,7 @@ public class QueryService {
     private record Rewrite(String text, String reason, String detail) {}
     private final Map<String, Rewrite> rewriteRecords = new ConcurrentHashMap<>();
     private volatile Path rewriteReplayFile;
+    private final java.util.concurrent.atomic.AtomicInteger geminiCalls = new java.util.concurrent.atomic.AtomicInteger();
 
     @Value("${gemini.api.key}")
     private String geminiApiKey;
@@ -78,6 +79,17 @@ public class QueryService {
                 out.put(key, new JSONObject().put("text", r.text()).put("reason", r.reason())
                         .put("detail", r.detail())));
         Files.writeString(file, out.toString(2));
+    }
+
+    /** Number of Gemini HTTP attempts made by enhanceQuery (instrumentation only). */
+    public int getGeminiCallCount() {
+        return geminiCalls.get();
+    }
+
+    /** Failure detail recorded for this query (e.g. "HttpClientErrorException HTTP 429 retryAfter=12"), or null. */
+    public String rewriteDetail(String rawQuery) {
+        Rewrite r = rewriteRecords.get(rawQuery == null ? "" : rawQuery.trim());
+        return r == null ? null : r.detail();
     }
 
     /** True if the recorded outcome for this query is an LLM error fallback (not the by-design short-query path). */
@@ -152,6 +164,7 @@ public class QueryService {
             headers.setContentType(MediaType.APPLICATION_JSON);
             HttpEntity<String> requestEntity = new HttpEntity<>(requestBody.toString(), headers);
 
+            geminiCalls.incrementAndGet();
             ResponseEntity<String> response = restTemplate.postForEntity(
                     GEMINI_URL + geminiApiKey,
                     requestEntity,
@@ -191,14 +204,22 @@ public class QueryService {
             }
         } catch (Exception e) {
             log.warn("LLM query enhancement failed; using deterministic fallback", e);
-            errorDetail = e instanceof HttpStatusCodeException h
-                    ? e.getClass().getSimpleName() + " HTTP " + h.getStatusCode().value()
-                    : e.getClass().getSimpleName();
+            errorDetail = describeLlmError(e);
         }
 
         // Ultimate fallback (error, timeout, or no usable body)
         log.debug("Using deterministic query-cleaning fallback");
         return recordFallback(query, errorDetail);
+    }
+
+    /** Failure detail for records: exception type, HTTP status and Retry-After (no URL, no key). */
+    private static String describeLlmError(Exception e) {
+        if (e instanceof HttpStatusCodeException h) {
+            String retryAfter = h.getResponseHeaders() == null ? null : h.getResponseHeaders().getFirst(HttpHeaders.RETRY_AFTER);
+            return e.getClass().getSimpleName() + " HTTP " + h.getStatusCode().value()
+                    + (retryAfter == null ? "" : " retryAfter=" + retryAfter);
+        }
+        return e.getClass().getSimpleName();
     }
 
     /** Deterministic fallback for a failed LLM rewrite; recorded as llm_error with the failure detail. */
