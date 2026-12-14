@@ -220,26 +220,26 @@ public class BookServiceImpl implements BookService {
         // Wait for the re-ranking to finish
         ExternalSearchResults finalExternalResults = reRankedExternalFuture.join();
 
-        CompletableFuture.runAsync(() -> {
-            List<ExternalBookSource> combinedSources = new ArrayList<>();
-            if (finalExternalResults.google() != null) {
-                combinedSources.addAll(finalExternalResults.google());
-            }
-            if (finalExternalResults.openLibrary() != null) {
-                combinedSources.addAll(finalExternalResults.openLibrary());
-            }
-            if (searchProperties.hydrateExternalResults()) {
+        if (searchProperties.hydrateExternalResults()) {
+            CompletableFuture.runAsync(() -> {
+                List<ExternalBookSource> combinedSources = new ArrayList<>();
+                if (finalExternalResults.google() != null) {
+                    combinedSources.addAll(finalExternalResults.google());
+                }
+                if (finalExternalResults.openLibrary() != null) {
+                    combinedSources.addAll(finalExternalResults.openLibrary());
+                }
                 saveExternalBookToDatabase(combinedSources);
-            } else {
-                log.debug("External hydration disabled by configuration; skipping database persistence");
-            }
 
-            Cache searchCache = cacheManager.getCache("searchResults");
-            if (searchCache != null) {
-                searchCache.evict(query);
-                log.debug("Search cache cleared after external books were persisted");
-            }
-        });
+                Cache searchCache = cacheManager.getCache("searchResults");
+                if (searchCache != null) {
+                    searchCache.evict(query);
+                    log.debug("Search cache cleared after external books were persisted");
+                }
+            });
+        } else {
+            log.debug("External hydration disabled by configuration; nothing persisted, so no cache eviction");
+        }
 
         // 4. Return the Unified List
         return new BookSearchResponse(
