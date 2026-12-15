@@ -17,6 +17,9 @@ import java.util.stream.Collectors;
 public class BookUtils {
     private static final Logger log = LoggerFactory.getLogger(BookUtils.class);
 
+    /** Default keyword weight; mirrors the default of {@code search.alpha}. */
+    public static final double DEFAULT_ALPHA = 0.70;
+
     private final EmbeddingService embeddingService;
 
     @Autowired
@@ -284,15 +287,19 @@ public class BookUtils {
     }
 
     public static List<Book> reRankLocal(List<Book> finalList, float[] queryVector, String originalQuery, String apiQuery) {
+        return reRankLocal(finalList, queryVector, originalQuery, apiQuery, DEFAULT_ALPHA, true);
+    }
+
+    public static List<Book> reRankLocal(List<Book> finalList, float[] queryVector, String originalQuery, String apiQuery,
+                                         double alpha, boolean lexicalFilterEnabled) {
         String lowerQuery = apiQuery.toLowerCase().trim();
-        double alpha = 0.70; // 70% Keyword, 30% Semantic
 
         List<ScoredExternal<Book>> scoredBooks = finalList.stream()
                 .map(book -> {
                     String lowerTitle = book.getTitle().toLowerCase();
 
                     // 1. Lexical Filter
-                    if (!passesLexicalFilter(lowerQuery, lowerTitle)) {
+                    if (lexicalFilterEnabled && !passesLexicalFilter(lowerQuery, lowerTitle)) {
                         log.debug("Lexical filter removed a candidate");
                         return new ScoredExternal<>(book, -1.0);
                     }
@@ -367,10 +374,13 @@ public class BookUtils {
     private record ScoredExternal<T>(T item, double similarity) {}
 
     public static <T extends SearchableItem> List<T> reRankExternal(List<T> items, float[] queryVector, String originalQuery, String apiQuery) {
+        return reRankExternal(items, queryVector, originalQuery, apiQuery, DEFAULT_ALPHA);
+    }
+
+    public static <T extends SearchableItem> List<T> reRankExternal(List<T> items, float[] queryVector, String originalQuery, String apiQuery,
+                                                                    double alpha) {
 
         log.debug("Starting hybrid external reranking: candidateCount={}", items.size());
-
-        double alpha = 0.70; // Consistent 70/30 split
 
         List<ScoredExternal<T>> scoredList = items.stream()
                 .filter(item -> item.getEmbedding() != null)
@@ -412,6 +422,11 @@ public class BookUtils {
 
     // Helper method: Takes existing results and re-ranks them
     public ExternalSearchResults rankExternalResultsParallel(ExternalSearchResults rawResults, float[] queryVector, String originalQuery, String apiQuery) {
+        return rankExternalResultsParallel(rawResults, queryVector, originalQuery, apiQuery, DEFAULT_ALPHA);
+    }
+
+    public ExternalSearchResults rankExternalResultsParallel(ExternalSearchResults rawResults, float[] queryVector, String originalQuery, String apiQuery,
+                                                             double alpha) {
         if (rawResults == null) return new ExternalSearchResults(List.of(), List.of());
 
         // Normalize query vector once
@@ -447,8 +462,8 @@ public class BookUtils {
 
         // 4. Re-rank (Fast CPU calculation)
         // Now that items have embeddings, we can sort them
-        List<GoogleBookDto> rankedGoogle = reRankExternal(googleCandidates, normalizedVector, originalQuery, apiQuery).stream().limit(10).toList();
-        List<OpenLibraryBookDto> rankedOpenLib = reRankExternal(openLibCandidates, normalizedVector, originalQuery, apiQuery).stream().limit(10).toList();
+        List<GoogleBookDto> rankedGoogle = reRankExternal(googleCandidates, normalizedVector, originalQuery, apiQuery, alpha).stream().limit(10).toList();
+        List<OpenLibraryBookDto> rankedOpenLib = reRankExternal(openLibCandidates, normalizedVector, originalQuery, apiQuery, alpha).stream().limit(10).toList();
 
         return new ExternalSearchResults(rankedGoogle, rankedOpenLib);
     }

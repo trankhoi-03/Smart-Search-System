@@ -1,0 +1,451 @@
+qid,group,rank,title,judged
+Q001,A,1,"practical c programming nutshell handbooks",1
+Q001,A,2,"problem solving and program design in c 3rd edition",0
+Q001,A,3,"an introduction to objectoriented programming in c",0
+Q001,A,4,"c primer 2nd edition",0
+Q001,A,5,"fundamentals of c understanding programming and problem solving",0
+Q001,A,6,"c for dummies 3rd ed",0
+Q001,A,7,"programming in c",1
+Q001,A,8,"c programming language the",1
+Q001,A,9,"learn c quickly a complete beginners guide to learning c even if youre new to programming crash course with handson project",0
+Q001,A,10,"beginning programming with c for dummies for dummies series",0
+Q002,A,1,"learn c quickly a complete beginners guide to learning c even if youre new to programming crash course with handson project",0
+Q002,A,2,"teach yourself c",0
+Q002,A,3,"beginning programming with c for dummies for dummies series",0
+Q002,A,4,"c for beginners an introduction to c programming and object oriented programming with tutorials and handson examples programming for beginners",0
+Q002,A,5,"practical c programming nutshell handbooks",1
+Q002,A,6,"problem solving and program design in c 3rd edition",0
+Q002,A,7,"c for dummies 3rd ed",0
+Q002,A,8,"an introduction to objectoriented programming in c",1
+Q002,A,9,"c programming for absolute beginners",0
+Q002,A,10,"fundamentals of c understanding programming and problem solving",0
+Q003,A,1,"practical c programming nutshell handbooks",0
+Q003,A,2,"c primer 2nd edition",0
+Q003,A,3,"c strategies and tactics",0
+Q003,A,4,"cc for expert systems unleashes the power of artificial intelligence",0
+Q003,A,5,"an introduction to objectoriented programming in c",0
+Q003,A,6,"fundamentals of c understanding programming and problem solving",0
+Q003,A,7,"data structures with c",0
+Q003,A,8,"learn c quickly a complete beginners guide to learning c even if youre new to programming crash course with handson project",0
+Q003,A,9,"c weekend crash course",0
+Q003,A,10,"c software design",0
+Q004,A,1,"c fundamentals",0
+Q004,A,2,"programming with c net",0
+Q004,A,3,"visual basic programming with code examples a practical guide for beginners and intermediate developers",0
+Q004,A,4,"visual basic programming real world code explanations for beginners visual basic reference visual basic for application 2 books in 1 visual basic book learn visual basicnet vb compiler",0
+Q004,A,5,"visual basic programming by examples",0
+Q004,A,6,"introduction to programming using visual basic",0
+Q004,A,7,"c 13 programming essentials net 9 edition learn c and net 9 programming using visual studio code",0
+Q004,A,8,"net programming",0
+Q004,A,9,"clean code with c refactor your legacy c code base and improve application performance using best practices",0
+Q004,A,10,"learn professional programming in net using c visual basic and aspnet",0
+Q005,A,1,"design patterns",0
+Q005,A,2,"head first design patterns building extensible and maintainable objectoriented software 2nd edition",0
+Q005,A,3,"erich gamma design patterns elements of reusable objectoriented software",0
+Q005,A,4,"by gamma erich author design patterns elements of reusable objectoriented software addisonwesley professional computing hardcover nov1994 hardcover",0
+Q005,A,5,"by erich gamma design patterns elements of reusable objectoriented software paperback2018 by erich gamma author paperback",0
+Q005,A,6,"design patterns elements of reusable objectoriented software",0
+Q005,A,7,"the pattern library patchwork and applique",0
+Q005,A,8,"refactoring to patterns",0
+Q005,A,9,"design patterns and best practices in java",0
+Q005,A,10,"refactoring to patterns",0
+Q006,A,1,"net framework",1
+Q006,A,2,"programming in the net environment",1
+Q006,A,3,"net framework essentials introducing the net framework",1
+Q006,A,4,"developing applications with visual studionet",1
+Q006,A,5,"pro net framework with the base class library",1
+Q006,A,6,"introduction to visual basic using net",1
+Q006,A,7,"applied microsoftnet framework programming",1
+Q006,A,8,"the microsoftnet framework",1
+Q006,A,9,"net framework 100 professional notes",1
+Q006,A,10,"mastering c and net framework",1
+Q007,A,1,"aspnet core in action third edition",1
+Q007,A,2,"modern fullstack web development with aspnet core a projectbased guide to building web applications with aspnet core 9 and javascript frameworks",1
+Q007,A,3,"aspnet core 8 and angular",1
+Q007,A,4,"building web applications with visual studio 2017 using net core and modern javascript frameworks",0
+Q007,A,5,"aspnet core and angular 2",1
+Q007,A,6,"professional aspnet 20",1
+Q007,A,7,"beginning active server pages 20",0
+Q007,A,8,"aspnet core 8 with angular 14 prodev web app series",1
+Q007,A,9,"c and net core testdriven development",0
+Q007,A,10,"learn professional programming in net using c visual basic and aspnet",1
+Q008,A,1,"c fundamentals",1
+Q008,A,2,"introduction to visual basic using net",0
+Q008,A,3,"programming with c net",0
+Q008,A,4,"net framework",0
+Q008,A,5,"pro net framework with the base class library",0
+Q008,A,6,"net programming",0
+Q008,A,7,"essential c net for absolute beginners a comprehensive guide to mastering c net fundamentals for beginners the essential python workbooks book 17",0
+Q008,A,8,"learn professional programming in net using c visual basic and aspnet",0
+Q008,A,9,"programming in the net environment",0
+Q008,A,10,"learning visual basic net",0
+Q009,B,1,"c programming in easy steps",0
+Q009,B,2,"the c programming language",1
+Q009,B,3,"c programming language the",0
+Q009,B,4,"c for absolute beginners a practical introduction to the c programming language",0
+Q009,B,5,"c programming for absolute beginners",0
+Q009,B,6,"c programming in easy steps master c fundamentals",0
+Q009,B,7,"c programming",1
+Q009,B,8,"book 1 c programming for absolute beginners c for beginners master the fundamentals of c programming",0
+Q009,B,9,"c programming",1
+Q009,B,10,"c programming for absolute beginners a complete stepbystep guide to learning c from scratch",0
+Q010,B,1,"c c coding from zero to hero in 8 hours c programming learn programming in easy way an ultimate beginners guide 2403 cookbooks in 8 hours book 19",0
+Q010,B,2,"c programming language the",0
+Q010,B,3,"c for dummies volume 1",0
+Q010,B,4,"c programming in easy steps",0
+Q010,B,5,"c programming",0
+Q010,B,6,"c programming for dummies",0
+Q010,B,7,"c programming",0
+Q010,B,8,"programming principles and practice using c",0
+Q010,B,9,"c for absolute beginners a practical introduction to the c programming language",0
+Q010,B,10,"c programming in easy steps 6th edition",0
+Q011,B,1,"go programming",1
+Q011,B,2,"golang go programming in 8 hours for beginners learn coding fast go language crash course textbook exercises",0
+Q011,B,3,"the go programming language",1
+Q011,B,4,"go programming language for dummies",1
+Q011,B,5,"go golang programming in 8 hours for beginners quick start guide go language crash course tutorial exercises go programming textbook isbn 7359",0
+Q011,B,6,"the go programming language a guide to modern golang programming sylvanity essential dev book series",0
+Q011,B,7,"the essential go golang programming 2025 guide for beginners master modern programming with a complete step by step guide to building efficient and scalable software using the go language",0
+Q011,B,8,"go programming from beginner to professional",1
+Q011,B,9,"the go programming language phrasebook",1
+Q011,B,10,"sams teach yourself go in 24 hours next generation systems programming with golang next generation systems programming with golang",0
+Q012,B,1,"practical golang",1
+Q012,B,2,"go golang programming in 8 hours for beginners quick start guide go language crash course tutorial exercises go programming textbook isbn 7359",0
+Q012,B,3,"golang",1
+Q012,B,4,"golang",1
+Q012,B,5,"the go programming language a guide to modern golang programming sylvanity essential dev book series",0
+Q012,B,6,"mastering golang",1
+Q012,B,7,"foundations of debugging for golang",0
+Q012,B,8,"the essential go golang programming 2025 guide for beginners master modern programming with a complete step by step guide to building efficient and scalable software using the go language",0
+Q012,B,9,"pro go the complete guide to programming reliable and efficient software using golang",0
+Q012,B,10,"golang go programming in 8 hours for beginners learn coding fast go language crash course textbook exercises",0
+Q013,B,1,"rust programming in easy steps",1
+Q013,B,2,"rust programming",1
+Q013,B,3,"rust programming a fasttrack guide learn the fundamentals of rust programming language",1
+Q013,B,4,"rust programming for beginners the complete guide to mastering rust in 30 days with handson projects quizzes and practice exercises",1
+Q013,B,5,"programming rust fast safe systems development",1
+Q013,B,6,"beginning rust programming",1
+Q013,B,7,"programming rust",1
+Q013,B,8,"rust programming language",1
+Q013,B,9,"practical system programming for rust developers",1
+Q013,B,10,"programming rust fast safe systems development",1
+Q014,B,1,"swift programming language for beginners",1
+Q014,B,2,"programming in swift",1
+Q014,B,3,"swift programming",1
+Q014,B,4,"beginning swift programming",1
+Q014,B,5,"swift programming for ios development",1
+Q014,B,6,"learning swift programming",1
+Q014,B,7,"mastering ios game development with spritekit a complete guide to native swift coding",0
+Q014,B,8,"swift programming cookbook",1
+Q014,B,9,"ios 15 programming fundamentals with swift swift xcode and cocoa basics",0
+Q014,B,10,"learning swift 2 programming",1
+Q015,C,1,"clean code",1
+Q015,C,2,"clean code",1
+Q015,C,3,"the art of clean code best practices to eliminate complexity and simplify your life",0
+Q015,C,4,"clean code in c",1
+Q015,C,5,"clean code a handbook of agile software craftsmanship robert c martin series",1
+Q015,C,6,"clean code",1
+Q015,C,7,"the clean coder a code of conduct for professional programmers",0
+Q015,C,8,"clean code refactoring patterns testen und techniken fr sauberen code deutsche ausgabe german edition",1
+Q015,C,9,"art of clean code",0
+Q015,C,10,"clean code",1
+Q016,C,1,"design patterns",1
+Q016,C,2,"head first design patterns building extensible and maintainable objectoriented software 2nd edition",1
+Q016,C,3,"design patterns and best practices in java",0
+Q016,C,4,"gang of four design patterns simplified",0
+Q016,C,5,"by gamma erich author design patterns elements of reusable objectoriented software addisonwesley professional computing hardcover nov1994 hardcover",1
+Q016,C,6,"design patterns elements of reusable objectoriented software",1
+Q016,C,7,"erich gamma design patterns elements of reusable objectoriented software",1
+Q016,C,8,"by erich gamma design patterns elements of reusable objectoriented software paperback2018 by erich gamma author paperback",1
+Q016,C,9,"design patterns",1
+Q016,C,10,"the pattern library patchwork and applique",0
+Q017,C,1,"the pragmatic programmer",1
+Q017,C,2,"pragmatic programmers",1
+Q017,C,3,"summary of david thomass the pragmatic programmer",1
+Q017,C,4,"pragmatic programmer for machine learning",1
+Q017,C,5,"programming clojure the pragmatic programmers",1
+Q017,C,6,"best of ruby quiz pragmatic programmers",1
+Q017,C,7,"java coding problems become an expert java programmer by solving over 250 brandnew modern realworld problems",0
+Q017,C,8,"walkthrough databasedriven programming with python gui for pragmatic programmers",1
+Q017,C,9,"programming perl",0
+Q017,C,10,"the art of computer programming vols 13",0
+Q018,C,1,"algorithms",1
+Q018,C,2,"algorithms a quickstudy laminated reference guide 2",1
+Q018,C,3,"introduction to algorithms",1
+Q018,C,4,"algorithms",1
+Q018,C,5,"mathematics the science of algorithms",1
+Q018,C,6,"the art of computer programming the classic work newly updated and revised 1 fundamental algorithms the classic work newly uptaded and revised",1
+Q018,C,7,"algorithms illuminated omnibus edition",1
+Q018,C,8,"the art of computer programming vol 1 fundamental algorithms 3rd edition",1
+Q018,C,9,"data structures and algorithms",1
+Q018,C,10,"the art of computer programming volume 1 fundamental algorithms third edition",1
+Q019,C,1,"machine learning for absolute beginners a plain english introduction third edition learn machine learning for beginners",1
+Q019,C,2,"applied machine learning",0
+Q019,C,3,"machine learning by tutorials",1
+Q019,C,4,"machine learning for absolute beginners",1
+Q019,C,5,"introduction to machine learning",0
+Q019,C,6,"machine learning for beginners a plain english introduction to artificial intelligence and machine learning",1
+Q019,C,7,"machine learning",1
+Q019,C,8,"machine learning for dummies",1
+Q019,C,9,"probabilistic machine learning an introduction adaptive computation and machine learning series",0
+Q019,C,10,"machine learning for beginners machine learning books series book 1",1
+Q020,C,1,"the deep learning revolution",1
+Q020,C,2,"deep learning",1
+Q020,C,3,"deep learning",1
+Q020,C,4,"machine learning and deep learning for beginners",0
+Q020,C,5,"fundamentals of deep learning",1
+Q020,C,6,"learning deep learning",1
+Q020,C,7,"grokking deep learning",1
+Q020,C,8,"neural networks and deep learning",1
+Q020,C,9,"generative deep learning",1
+Q020,C,10,"machine learning for absolute beginners",0
+Q021,C,1,"data structures and algorithms",1
+Q021,C,2,"data structures and algorithms in c",1
+Q021,C,3,"data structures and algorithms",1
+Q021,C,4,"data structures and algorithms",1
+Q021,C,5,"data structures and algorithms made easy",1
+Q021,C,6,"data structures and algorithms",1
+Q021,C,7,"data structures and algorithms made easy data structures and algorithmic puzzles fifth edition",1
+Q021,C,8,"data structures and algorithms in python",1
+Q021,C,9,"handson data structures and algorithms with python",0
+Q021,C,10,"data structures and algorithms made easy data structures and algorithmic puzzles",1
+Q022,C,1,"refactoring improving the design of existing code addisonwesley object technology series",1
+Q022,C,2,"refactoring with c explore modern ways of developing maintainable and efficient applications",1
+Q022,C,3,"clean code refactoring patterns testen und techniken fr sauberen code deutsche ausgabe german edition",1
+Q022,C,4,"clean code refactoring patterns testen und techniken fr deutsche ausgabe german edition",1
+Q022,C,5,"refactoring improving the design of existing code 2nd edition addisonwesley signature series fowler",1
+Q022,C,6,"refactoring in large software projects",1
+Q022,C,7,"refactoring for software design smells",1
+Q022,C,8,"refactoring at scale regaining control of your codebase",1
+Q022,C,9,"clean code with c refactor your legacy c code base and improve application performance using best practices",0
+Q022,C,10,"refactoring javascript turning bad code into good code",1
+Q023,C,1,"machine learning with python a practical beginners guide learn machine learning for beginners book 2",1
+Q023,C,2,"python machine learning",1
+Q023,C,3,"machine learning with python the absolute guide for beginners and faster way to learn python machine learning intermediate advanced to expert concepts",1
+Q023,C,4,"python machine learning for beginners",1
+Q023,C,5,"python machine learning",1
+Q023,C,6,"python machine learning for beginners",1
+Q023,C,7,"machine learning with python for beginners a stepbystep guide with handson projects learn coding fast with handson project book 7",1
+Q023,C,8,"introduction to machine learning with python a guide for data scientists",0
+Q023,C,9,"machine learning with python tutorial az steps to mastering machine learning with python",0
+Q023,C,10,"machine learning using python",1
+Q024,C,1,"java concurrency in practice",1
+Q024,C,2,"java concurrency in practice",1
+Q024,C,3,"java concurrency in practice",1
+Q024,C,4,"java 9 high performance practical techniques and best practices for optimizing java applications through concurrency reactive programming and more",0
+Q024,C,5,"java programming intermediate to advanced java programming intermediate to advanced master objectoriented programming concurrency and professional java spring programming book 2",0
+Q024,C,6,"effective java best practices fr die javaplattform",0
+Q024,C,7,"objectoriented programming with java second edition",0
+Q024,C,8,"design patterns and best practices in java",0
+Q024,C,9,"computer programming using java core java short and long questions",0
+Q024,C,10,"introduction to java programming and data structures",0
+Q025,C,1,"database management systems designing and building business applications",0
+Q025,C,2,"database systems design implementation and management",1
+Q025,C,3,"database systems a practical approach to design implementation and management",1
+Q025,C,4,"database processing fundamentals design and implementation",0
+Q025,C,5,"designing relational database systems",1
+Q025,C,6,"database systems a practical approach to design implementation and management",1
+Q025,C,7,"systems design in a database environment",1
+Q025,C,8,"using database management systems database design and use",1
+Q025,C,9,"an introduction to database systems",0
+Q025,C,10,"database processing fundamentals design and implementation",0
+Q026,C,1,"computer networks and distributed processing software techniques architecture",0
+Q026,C,2,"computer networks",1
+Q026,C,3,"how networks work",0
+Q026,C,4,"data communication and computer networks",1
+Q026,C,5,"computer networks",1
+Q026,C,6,"computer networks and internets",1
+Q026,C,7,"computing networks",1
+Q026,C,8,"computer networking",1
+Q026,C,9,"computer networking",1
+Q026,C,10,"local area networks an introduction to the technology",0
+Q027,D,1,"clean code",1
+Q027,D,2,"clean code",1
+Q027,D,3,"the art of clean code best practices to eliminate complexity and simplify your life",1
+Q027,D,4,"clean code in c",1
+Q027,D,5,"clean code a handbook of agile software craftsmanship robert c martin series",1
+Q027,D,6,"clean code",1
+Q027,D,7,"the clean coder a code of conduct for professional programmers",1
+Q027,D,8,"clean code refactoring patterns testen und techniken fr sauberen code deutsche ausgabe german edition",0
+Q027,D,9,"art of clean code",1
+Q027,D,10,"clean code",1
+Q028,D,1,"refactoring with c explore modern ways of developing maintainable and efficient applications",1
+Q028,D,2,"refactoring for software design smells",1
+Q028,D,3,"clean code refactoring patterns testen und techniken fr deutsche ausgabe german edition",1
+Q028,D,4,"refactoring at scale regaining control of your codebase",1
+Q028,D,5,"clean code refactoring patterns testen und techniken fr sauberen code deutsche ausgabe german edition",1
+Q028,D,6,"refactoring to patterns",1
+Q028,D,7,"refactoring to patterns",1
+Q028,D,8,"refactoring",1
+Q028,D,9,"refactoring in large software projects",1
+Q028,D,10,"refactoring databases",1
+Q029,D,1,"the art of computer programming vols 13",0
+Q029,D,2,"the art of computer programming",0
+Q029,D,3,"the art of computer programming volume 1",0
+Q029,D,4,"the art of computer programming the classic work newly updated and revised 1 fundamental algorithms the classic work newly uptaded and revised",1
+Q029,D,5,"the art of computer programming",0
+Q029,D,6,"the art of computer programming",0
+Q029,D,7,"mmix supplement the supplement to the art of computer programming volumes 1 2 3 by donald e knuth",1
+Q029,D,8,"the art of computer programming volumes 14a boxed set",0
+Q029,D,9,"art of computer programming the volumes 14b boxed set",0
+Q029,D,10,"how computer programming works",0
+Q030,D,1,"machine learning for absolute beginners a plain english introduction third edition learn machine learning for beginners",1
+Q030,D,2,"applied machine learning",1
+Q030,D,3,"machine learning by tutorials",0
+Q030,D,4,"machine learning for absolute beginners",1
+Q030,D,5,"introduction to machine learning",1
+Q030,D,6,"machine learning for beginners a plain english introduction to artificial intelligence and machine learning",0
+Q030,D,7,"machine learning",1
+Q030,D,8,"machine learning for dummies",1
+Q030,D,9,"probabilistic machine learning an introduction adaptive computation and machine learning series",0
+Q030,D,10,"machine learning for beginners machine learning books series book 1",0
+Q031,D,1,"c primer 2nd edition",0
+Q031,D,2,"practical c programming nutshell handbooks",0
+Q031,D,3,"an introduction to objectoriented programming in c",1
+Q031,D,4,"c strategies and tactics",0
+Q031,D,5,"fundamentals of c understanding programming and problem solving",0
+Q031,D,6,"cc for expert systems unleashes the power of artificial intelligence",0
+Q031,D,7,"c for dummies 3rd ed",0
+Q031,D,8,"c programming language the",1
+Q031,D,9,"data structures with c",0
+Q031,D,10,"learn c quickly a complete beginners guide to learning c even if youre new to programming crash course with handson project",0
+Q032,D,1,"practical c programming nutshell handbooks",0
+Q032,D,2,"c primer 2nd edition",0
+Q032,D,3,"c strategies and tactics",0
+Q032,D,4,"cc for expert systems unleashes the power of artificial intelligence",0
+Q032,D,5,"an introduction to objectoriented programming in c",0
+Q032,D,6,"fundamentals of c understanding programming and problem solving",0
+Q032,D,7,"data structures with c",0
+Q032,D,8,"learn c quickly a complete beginners guide to learning c even if youre new to programming crash course with handson project",0
+Q032,D,9,"c weekend crash course",0
+Q032,D,10,"c software design",0
+Q033,D,1,"erich gamma design patterns elements of reusable objectoriented software",0
+Q033,D,2,"design patterns elements of reusable objectoriented software",1
+Q033,D,3,"by erich gamma design patterns elements of reusable objectoriented software paperback2018 by erich gamma author paperback",0
+Q033,D,4,"by gamma erich author design patterns elements of reusable objectoriented software addisonwesley professional computing hardcover nov1994 hardcover",0
+Q033,D,5,"head first design patterns building extensible and maintainable objectoriented software 2nd edition",0
+Q033,D,6,"objectoriented programming with c",0
+Q033,D,7,"object solutions managing the objectoriented project",0
+Q033,D,8,"design patterns",0
+Q033,D,9,"objectoriented programming languages interpretation",0
+Q033,D,10,"objectoriented technology a managers guide",0
+Q034,D,1,"c programming language the",0
+Q034,D,2,"the c programming language",1
+Q034,D,3,"the c programming language",1
+Q034,D,4,"c for absolute beginners a practical introduction to the c programming language",0
+Q034,D,5,"c programming",0
+Q034,D,6,"csimpler concepts of c language including programming challenges",0
+Q034,D,7,"programming in c",0
+Q034,D,8,"the c programming language special edition 3rd edition",0
+Q034,D,9,"the c programming language",1
+Q034,D,10,"c programming absolute beginners guide 3rd edition",0
+Q035,E,1,"python 3 for beginners",0
+Q035,E,2,"python 3 for absolute beginners",1
+Q035,E,3,"python 3 for absolute beginners",1
+Q035,E,4,"python 3 programming",1
+Q035,E,5,"python 3 0 for beginners",0
+Q035,E,6,"beginning python 3 with claude 3",1
+Q035,E,7,"python 3 learning in one day for absolute beginners",0
+Q035,E,8,"python 3 for absolute beginners experts voice in open source",0
+Q035,E,9,"a beginners guide to python 3 programming",0
+Q035,E,10,"python for beginners 2018 edition learn to code with python",0
+Q036,E,1,"learn java 17 programming",1
+Q036,E,2,"java 17 for absolute beginners",1
+Q036,E,3,"more java 17",1
+Q036,E,4,"beginning java 17 fundamentals",1
+Q036,E,5,"java 17 programacin avanzada",1
+Q036,E,6,"java 17 for absolute beginners learn the fundamentals of java programming",0
+Q036,E,7,"java 23 for absolute beginners learn the fundamentals of java programming",0
+Q036,E,8,"effective java",0
+Q036,E,9,"java a beginners guide tenth edition",0
+Q036,E,10,"java programming",0
+Q037,E,1,"learning spring boot 3 0",1
+Q037,E,2,"pro spring boot 3",1
+Q037,E,3,"beginning spring boot 3",1
+Q037,E,4,"spring boot 3 and spring framework 6 build scalable modern java applications with spring and spring bootfrom fundamentals to advanced techniques rheinwerk computing",0
+Q037,E,5,"spring boot made easy a beginners guide",0
+Q037,E,6,"spring boot intermediate microservices resilient microservices with spring boot 2 and spring cloud brief books for developers book 3",0
+Q037,E,7,"java spring boot",0
+Q037,E,8,"hacking with spring boot 2 3",1
+Q037,E,9,"pro spring boot 3 with kotlin",1
+Q037,E,10,"spring boot 3 and spring framework 6",1
+Q038,E,1,"react js",0
+Q038,E,2,"react 18 design patterns and best practices 4e",1
+Q038,E,3,"react 18 design patterns and best practices",1
+Q038,E,4,"web development crash course next js the full stack react js framework",0
+Q038,E,5,"react web development building declarative efficient and flexible ui javascript frameworks",0
+Q038,E,6,"learning react a handson guide to building web applications using react and redux",0
+Q038,E,7,"react application architecture for production a handson guide to architecting building and delivering enterpriseready modern react apps",0
+Q038,E,8,"reactjs for web development building interactive and dynamic user interfaces",0
+Q038,E,9,"mastering testdriven development with react",0
+Q038,E,10,"react agent in action building aipowered frontend applications with react and intelligent components",0
+Q039,E,1,"opera a concise history world of art",0
+Q039,E,2,"the prayer of jabez for teens breakthrough series",0
+Q039,E,3,"the harmony illustrated encyclopedia of classical music",0
+Q039,E,4,"keeping your teen in touch with god why teens turn away from the church and how you can prevent it",0
+Q039,E,5,"when a teenager chooses you as friend confidante confirmation sponsor practical advice for any adult",0
+Q039,E,6,"a prayer for katerina horovitzova",0
+Q039,E,7,"magnificence onstage at the met twenty great opera productions",0
+Q039,E,8,"where are you spirits style and theme in berawan prayer",0
+Q039,E,9,"prayers for everyday",0
+Q039,E,10,"north american atlas for teens",0
+Q040,E,1,"machine learning with python 3 in 1",1
+Q040,E,2,"machine learning with python a practical beginners guide learn machine learning for beginners book 2",0
+Q040,E,3,"python machine learning",0
+Q040,E,4,"machine learning with python the absolute guide for beginners and faster way to learn python machine learning intermediate advanced to expert concepts",0
+Q040,E,5,"python 3 for machine learning",1
+Q040,E,6,"machine learning with python tutorial az steps to mastering machine learning with python",0
+Q040,E,7,"python machine learning for beginners",0
+Q040,E,8,"python machine learning",0
+Q040,E,9,"introduction to machine learning with python a guide for data scientists",0
+Q040,E,10,"python machine learning for beginners",0
+Q041,F,1,"python programming for beginners",0
+Q041,F,2,"learn python",1
+Q041,F,3,"python",0
+Q041,F,4,"python programming for beginners the stepbystep guide to learning python programming with practical examples and exercises for everyone with little or no coding background",0
+Q041,F,5,"python programming techniques",0
+Q041,F,6,"python programming for beginners the complete guide to mastering python in 7 days with handson exercises top secret coding tips to get an unfair advantage and land your dream job",0
+Q041,F,7,"python programming an introduction to computer science fourth edition",0
+Q041,F,8,"python for beginners 2018 edition learn to code with python",0
+Q041,F,9,"python programming for beginners the complete python coding crash course boost your growth with an innovative ultrafast learning framework and exclusive handson interactive exercises projects",0
+Q041,F,10,"python programming for beginners",0
+Q042,F,1,"java programming for the absolute beginner",0
+Q042,F,2,"java programming a studentfriendly approach",0
+Q042,F,3,"introduction to java programming comprehensive",0
+Q042,F,4,"java programming basics for absolute beginners stepbystep java",0
+Q042,F,5,"introduction to java programming and data structures",0
+Q042,F,6,"java for absolute beginners a stepbystep guide to core programming concepts",0
+Q042,F,7,"java programming for beginners",0
+Q042,F,8,"java for absolute beginners learn to program the fundamentals the java 9 way",0
+Q042,F,9,"java how to program",0
+Q042,F,10,"java the comprehensive guide to java programming for professionals rheinwerk computing",0
+Q043,F,1,"a laboratory course for programming in java jones and bartlett books in computer science jones and bartlett books in computer science",0
+Q043,F,2,"c c coding from zero to hero in 8 hours c programming learn programming in easy way an ultimate beginners guide 2403 cookbooks in 8 hours book 19",0
+Q043,F,3,"how computer programming works",0
+Q043,F,4,"c programming for absolute beginners master coding concepts build practical applications and launch your path in software development",0
+Q043,F,5,"the art of computer programming vols 13",0
+Q043,F,6,"extended prelude to programming concepts and design 2nd edition",0
+Q043,F,7,"objectoriented programming with c",0
+Q043,F,8,"c programming from zero to proficiency introduction learning c made easy for beginners",0
+Q043,F,9,"the c programming yellow book learn to program in c from first principles",0
+Q043,F,10,"visual basic programming in 8 hours for beginners learn coding fast visual basic language crash course textbook exercises cookbooks in 8 hours 18",0
+Q044,F,1,"head first java a brainfriendly guide",0
+Q044,F,2,"head first java 2nd edition",0
+Q044,F,3,"head first java",1
+Q044,F,4,"head first java",1
+Q044,F,5,"head first java",1
+Q044,F,6,"head first java practice 3rd editionchinese edition",0
+Q044,F,7,"java head",1
+Q044,F,8,"head first java your brain on java a learners guide",0
+Q044,F,9,"head first java",1
+Q044,F,10,"head first java atama to karada de oboeru java no kihon",0
+Q045,F,1,"data structures and algorithms in python",1
+Q045,F,2,"handson data structures and algorithms with python",1
+Q045,F,3,"data structures and algorithms in python example code",1
+Q045,F,4,"data structures and algorithms using python",1
+Q045,F,5,"algorithms data structures in python",1
+Q045,F,6,"data structures and algorithms in python",1
+Q045,F,7,"problem solving in data structures algorithms using python",1
+Q045,F,8,"advanced applications of python data structures and algorithms",1
+Q045,F,9,"data structures and algorithms using python",1
+Q045,F,10,"data structures and algorithms with python",1

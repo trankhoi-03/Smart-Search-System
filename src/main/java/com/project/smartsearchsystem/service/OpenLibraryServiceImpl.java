@@ -4,6 +4,7 @@ import com.project.smartsearchsystem.dto.OpenLibraryBookDto;
 import com.project.smartsearchsystem.utils.BookUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +27,8 @@ import static com.project.smartsearchsystem.utils.BookUtils.sanitizeForOpenLibra
 public class OpenLibraryServiceImpl implements OpenLibraryService {
     private static final Logger log = LoggerFactory.getLogger(OpenLibraryServiceImpl.class);
     private final RestTemplate restTemplate = new RestTemplate();
+    @Autowired
+    private ExternalResponseCache externalCache;
     private static final String OPEN_LIBRARY_API = "https://openlibrary.org/search.json?title=";
 
     @Override
@@ -41,10 +44,11 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
 
             log.debug("Open Library request prepared");
 
-            ResponseEntity<String> response = restTemplate.getForEntity(uri, String.class);
+            ResponseEntity<String> response = externalCache.get("openlibrary", restTemplate, uri);
             log.debug("Open Library response received: status={}", response.getStatusCode());
 
             if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
+                ExternalSourceEvents.record("openlibrary", "http", "HTTP " + response.getStatusCode().value());
                 return List.of();
             }
 
@@ -144,6 +148,7 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
 
         } catch (Exception e) {
             log.warn("Open Library search failed completely", e);
+            ExternalSourceEvents.record("openlibrary", e);
             return results;        // ← return partial results instead of empty
         }
     }
@@ -157,7 +162,7 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
         String url = "https://openlibrary.org/api/books?bibkeys=" + ids + "&jscmd=details&format=json";
 
         try {
-            ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+            ResponseEntity<String> response = externalCache.get("openlibrary", restTemplate, url);
             if (response.getBody() != null) {
                 JSONObject json = new JSONObject(response.getBody());
 
@@ -196,6 +201,7 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
             }
         } catch (Exception e) {
             log.warn("Failed to batch fetch Open Library descriptions", e);
+            ExternalSourceEvents.record("openlibrary", e);   // instrumentation only
             // Do nothing, just leave descriptions empty
         }
     }

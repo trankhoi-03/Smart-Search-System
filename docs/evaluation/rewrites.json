@@ -1,0 +1,227 @@
+{
+  "asp.net core": {
+    "reason": "llm",
+    "text": "ASP.NET Core",
+    "detail": ""
+  },
+  "martin fowler refactoring": {
+    "reason": "llm",
+    "text": "Refactoring",
+    "detail": ""
+  },
+  "angular 16": {
+    "reason": "llm",
+    "text": "Angular 16",
+    "detail": ""
+  },
+  "golang": {
+    "reason": "short_query",
+    "text": "golang",
+    "detail": ""
+  },
+  "java concurrency in practice": {
+    "reason": "llm",
+    "text": "Java Concurrency in Practice",
+    "detail": ""
+  },
+  "the pragmatic programmer": {
+    "reason": "llm",
+    "text": "The Pragmatic Programmer",
+    "detail": ""
+  },
+  "introduction to algorithms": {
+    "reason": "llm",
+    "text": "Introduction to Algorithms",
+    "detail": ""
+  },
+  "scott meyers effective c++": {
+    "reason": "llm",
+    "text": "Effective C++",
+    "detail": ""
+  },
+  "deep learning": {
+    "reason": "llm",
+    "text": "Deep Learning",
+    "detail": ""
+  },
+  "design patterns": {
+    "reason": "llm",
+    "text": "Design Patterns",
+    "detail": ""
+  },
+  ".net framework": {
+    "reason": "llm",
+    "text": ".NET Framework",
+    "detail": ""
+  },
+  "database systems design": {
+    "reason": "llm",
+    "text": "database systems design",
+    "detail": ""
+  },
+  "best java book": {
+    "reason": "llm",
+    "text": "Java Programming",
+    "detail": ""
+  },
+  "swift programming": {
+    "reason": "llm",
+    "text": "Swift Programming",
+    "detail": ""
+  },
+  "python 3": {
+    "reason": "llm",
+    "text": "Python 3",
+    "detail": ""
+  },
+  "clean code": {
+    "reason": "llm",
+    "text": "Clean Code",
+    "detail": ""
+  },
+  "programming": {
+    "reason": "short_query",
+    "text": "programming",
+    "detail": ""
+  },
+  "c# and .net": {
+    "reason": "llm",
+    "text": "C# and .NET",
+    "detail": ""
+  },
+  "gang of four design patterns": {
+    "reason": "llm",
+    "text": "Design Patterns: Elements of Reusable Object-Oriented Software",
+    "detail": ""
+  },
+  "head first java": {
+    "reason": "llm",
+    "text": "Head First Java",
+    "detail": ""
+  },
+  "react 18": {
+    "reason": "llm",
+    "text": "React 18",
+    "detail": ""
+  },
+  "java 17": {
+    "reason": "llm",
+    "text": "Java 17",
+    "detail": ""
+  },
+  "c": {
+    "reason": "short_query",
+    "text": "c",
+    "detail": ""
+  },
+  "c++ programming": {
+    "reason": "llm",
+    "text": "C++ Programming",
+    "detail": ""
+  },
+  "refactoring improving the design of existing code": {
+    "reason": "llm",
+    "text": "Refactoring: Improving the Design of Existing Code",
+    "detail": ""
+  },
+  "rust programming": {
+    "reason": "llm",
+    "text": "Rust Programming",
+    "detail": ""
+  },
+  "computer networks": {
+    "reason": "llm",
+    "text": "Computer Networks",
+    "detail": ""
+  },
+  "go programming": {
+    "reason": "llm",
+    "text": "Go Programming",
+    "detail": ""
+  },
+  "python machine learning": {
+    "reason": "llm",
+    "text": "Python Machine Learning",
+    "detail": ""
+  },
+  "spring boot 3": {
+    "reason": "llm",
+    "text": "Spring Boot 3",
+    "detail": ""
+  },
+  "andrew ng machine learning": {
+    "reason": "llm",
+    "text": "Machine Learning",
+    "detail": ""
+  },
+  "donald knuth algorithms": {
+    "reason": "llm",
+    "text": "The Art of Computer Programming",
+    "detail": ""
+  },
+  "machine learning": {
+    "reason": "llm",
+    "text": "Machine Learning",
+    "detail": ""
+  },
+  "algorithms data structure python": {
+    "reason": "llm",
+    "text": "algorithms data structures python",
+    "detail": ""
+  },
+  "effective c++": {
+    "reason": "llm",
+    "text": "Effective C++",
+    "detail": ""
+  },
+  "c++ for beginners": {
+    "reason": "llm",
+    "text": "C++ Programming for Beginners",
+    "detail": ""
+  },
+  "c# programming": {
+    "reason": "llm",
+    "text": "C# Programming",
+    "detail": ""
+  },
+  "python 3 machine learning": {
+    "reason": "llm",
+    "text": "Python 3 Machine Learning",
+    "detail": ""
+  },
+  "c# design patterns": {
+    "reason": "llm",
+    "text": "C# design patterns",
+    "detail": ""
+  },
+  "kernighan ritchie c programming": {
+    "reason": "llm",
+    "text": "C Programming Language",
+    "detail": ""
+  },
+  "learn python": {
+    "reason": "llm",
+    "text": "Python Programming",
+    "detail": ""
+  },
+  "bjarne stroustrup c++": {
+    "reason": "llm",
+    "text": "C++",
+    "detail": ""
+  },
+  "data structures and algorithms": {
+    "reason": "llm",
+    "text": "Data Structures and Algorithms",
+    "detail": ""
+  },
+  "c programming": {
+    "reason": "llm",
+    "text": "C Programming",
+    "detail": ""
+  },
+  "robert martin clean code": {
+    "reason": "llm",
+    "text": "Clean Code",
+    "detail": ""
+  }
+}

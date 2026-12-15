@@ -5,9 +5,12 @@ import com.project.smartsearchsystem.dto.GoogleBookDto;
 import com.project.smartsearchsystem.utils.BookUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,7 +25,32 @@ import java.util.List;
 public class GoogleBookServiceImpl implements GoogleBookService {
     private static final Logger log = LoggerFactory.getLogger(GoogleBookServiceImpl.class);
     private final RestTemplate restTemplate = new RestTemplate();
+    @Autowired
+    private ExternalResponseCache externalCache;
+    /** Optional. Read from the GOOGLE_BOOKS_API_KEY environment variable; empty means no key is sent. */
+    @Value("${GOOGLE_BOOKS_API_KEY:}")
+    private String apiKey;
     private static final String GOOGLE_BOOKS_API = "https://www.googleapis.com/books/v1/volumes?q=";
+
+    private boolean hasApiKey() {
+        return apiKey != null && !apiKey.isBlank();
+    }
+
+    /**
+     * Sends liveUrl (which carries the key when one is configured) and caches by requestUrl (never the key).
+     * Without a key this is exactly the previous call. With a key, RestTemplate failure messages echo the
+     * URL, so they are replaced by a redacted failure with the same event detail.
+     */
+    private ResponseEntity<String> callGoogle(String requestUrl, String liveUrl) {
+        if (liveUrl.equals(requestUrl)) {
+            return externalCache.get("google", restTemplate, requestUrl);
+        }
+        try {
+            return externalCache.get("google", restTemplate, liveUrl, requestUrl);
+        } catch (RestClientException e) {
+            throw ExternalSourceEvents.redact(e);
+        }
+    }
 
     @Override
     public List<GoogleBookDto> searchGoogleBooks(String query) {
@@ -33,10 +61,13 @@ public class GoogleBookServiceImpl implements GoogleBookService {
             String modifiedQuery = URLEncoder.encode(cleaned, StandardCharsets.UTF_8);
             String requestUrl = GOOGLE_BOOKS_API + modifiedQuery.replace(" ", "+") + "&maxResults=10";
 
+            String liveUrl = hasApiKey() ? requestUrl + "&key=" + URLEncoder.encode(apiKey.trim(), StandardCharsets.UTF_8) : requestUrl;
+
             log.debug("Google Books request prepared");
 
-            ResponseEntity<String> response = restTemplate.getForEntity(requestUrl, String.class);
+            ResponseEntity<String> response = callGoogle(requestUrl, liveUrl);
             if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
+                ExternalSourceEvents.record("google", "http", "HTTP " + response.getStatusCode().value());
                 return List.of();
             }
 
@@ -108,6 +139,7 @@ public class GoogleBookServiceImpl implements GoogleBookService {
 
         } catch (Exception e) {
             log.warn("Google Books search failed completely", e);
+            ExternalSourceEvents.record("google", e);
             return results;        // ← return partial results instead of empty
         }
     }
